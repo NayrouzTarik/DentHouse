@@ -47,23 +47,29 @@ export const Hero: React.FC<HeroProps> = () => {
         {/* Original CTAs & Brand Colors */}
         <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto">
           <a
-            href={getWhatsAppUrl("Hello, I would like to request a free consultation at Dent House Marrakech.")}
+            href={getWhatsAppUrl("Hello, I would like to request a free smile assessment and tailored quote at Dent House Marrakech.")}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-xs sm:text-sm font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1] active:scale-[0.98] rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer whitespace-nowrap"
           >
             <MessageCircle className="w-4 h-4 fill-white/20" />
-            <span>Book Your Free Consultation</span>
+            <span>Get Free Smile Quote</span>
           </a>
 
           <Link
             to="/treatments"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-xs sm:text-sm font-semibold text-[#0284C7] bg-white hover:bg-sky-50/90 border border-sky-200 hover:border-sky-300 rounded-xl transition-all cursor-pointer whitespace-nowrap shadow-2xs"
           >
-            <span>Explore Our Treatments</span>
+            <span>Explore Treatments (From £1,299)</span>
             <ArrowRight className="w-4 h-4 text-[#0284C7]" />
           </Link>
         </div>
+        <p className="mt-3 text-xs text-slate-300">
+          Prefer email or callback?{' '}
+          <Link to="/consultation" className="text-sky-300 hover:text-white font-semibold underline underline-offset-2 transition-colors">
+            Request your tailored quote online →
+          </Link>
+        </p>
       </div>
     </section>
   );

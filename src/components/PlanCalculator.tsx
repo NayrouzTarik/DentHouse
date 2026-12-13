@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   TREATMENTS,
   EXTRAS_OPTIONS,
@@ -169,16 +170,16 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
       : 'Treatment Only · No accommodation or transfers';
 
     return [
-      'Hello Dent House Marrakech, I configured my smile plan on your website calculator:',
+      'Hello Dent House Marrakech, I configured my starting smile plan on your website calculator:',
       '',
       `• Package: ${getPackageDisplayName()}`,
       `• Treatment: ${selectedTreatment.name} (Up to 20 teeth per person)`,
       `• Party Size: ${partyText}`,
       `• Inclusions: ${stayText}`,
       extrasNames.length > 0 ? `• Excursions: ${extrasNames.join(', ')}` : '',
-      `• Investment: £${perPersonPrice.toLocaleString()} / person (Total: £${grandTotal.toLocaleString()})`,
+      `• Starting Guide Estimate: From £${perPersonPrice.toLocaleString()} / person (Est. Total: From £${grandTotal.toLocaleString()})`,
       '',
-      'Could you please confirm next available dates and doctor review?',
+      'Could you please review my smile photos and send my exact tailored quote & available dates?',
     ]
       .filter(Boolean)
       .join('\n');
@@ -214,15 +215,15 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
         <div className="max-w-3xl">
           <div className="flex items-center gap-2 mb-2">
             <span className="text-xs font-bold tracking-widest text-[#0284C7] uppercase font-sans">
-              INSTANT PRICE CALCULATOR
+              INSTANT ESTIMATE CALCULATOR
             </span>
             <span className="w-8 h-px bg-[#0284C7]/40" />
           </div>
           <h2 className="text-3xl sm:text-4xl font-serif font-bold text-slate-900 tracking-tight">
-            Calculate your exact dental package.
+            Estimate your starting smile package.
           </h2>
           <p className="mt-2 text-base text-slate-600">
-            Compare Standard Packages (Treatment only, no accommodation, no transport) vs Full Packages (2 Nights Luxury Stay & chauffeur transfers).
+            Compare Standard Packages (Treatment only, no accommodation, no transport) vs Full Packages ({baseNights} Nights Luxury Stay &amp; chauffeur transfers). Every price shown is a starting guide—your exact quote is tailored free after photo review.
           </p>
         </div>
 
@@ -356,7 +357,7 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                   </div>
                   <p className="mt-1 text-xs text-slate-500">1 patient</p>
                   <div className="mt-2 text-[11px] font-semibold text-slate-600">
-                    {isBonding ? '£1,299 standard' : '£3,450 standard'}
+                    {isBonding ? 'From £1,299' : 'From £3,450'}
                   </div>
                 </button>
 
@@ -371,7 +372,7 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                   }`}
                 >
                   <div className="absolute -top-2.5 right-2 bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs">
-                    {isBonding ? 'Save £199' : '15% Off'}
+                    {isBonding ? 'Save up to £199' : '15% Off'}
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-bold text-slate-900">Duo</span>
@@ -379,7 +380,7 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                   </div>
                   <p className="mt-1 text-xs text-slate-500">2 patients</p>
                   <div className="mt-2 text-[11px] text-emerald-700 font-semibold">
-                    {isBonding ? '£1,199.50/pers' : '£2,933/pers'}
+                    {isBonding ? 'From £1,199.50/pers' : 'From £2,933/pers'}
                   </div>
                 </button>
 
@@ -394,7 +395,7 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                   }`}
                 >
                   <div className="absolute -top-2.5 right-2 bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs">
-                    {isBonding ? 'Save £398' : '20% Off'}
+                    {isBonding ? 'Save up to £398' : '20% Off'}
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-bold text-slate-900">Trio</span>
@@ -402,7 +403,7 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                   </div>
                   <p className="mt-1 text-xs text-slate-500">3 patients</p>
                   <div className="mt-2 text-[11px] text-emerald-700 font-semibold">
-                    {isBonding ? '£1,166.33/pers' : '£2,760/pers'}
+                    {isBonding ? 'From £1,166.33/pers' : 'From £2,760/pers'}
                   </div>
                 </button>
               </div>
@@ -476,15 +477,15 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                   </div>
 
                   <div className="mt-4 pt-3 border-t border-slate-100 flex items-baseline justify-between">
-                    <span className="text-xs text-slate-500">Standard fee:</span>
+                    <span className="text-xs text-slate-500">Starting from:</span>
                     <div className="text-right">
                       <span className="text-lg font-bold text-slate-900">
-                        £{treatmentCostPerPerson.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}
+                        From £{treatmentCostPerPerson.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}
                       </span>
                       <span className="text-xs text-slate-500 font-medium"> / person</span>
                       {partyCount > 1 && (
                         <div className="text-[11px] font-semibold text-slate-600">
-                          Total: £{baseTreatmentCost.toLocaleString()}
+                          Est. Total: From £{baseTreatmentCost.toLocaleString()}
                         </div>
                       )}
                     </div>
@@ -501,7 +502,7 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                   }`}
                 >
                   <div className="absolute -top-2.5 right-3 bg-[#0284C7] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-2xs">
-                    ★ +£200 ONLY
+                    ★ FROM +£200
                   </div>
 
                   <div>
@@ -524,7 +525,7 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                         : 'E.max Full Smile Holiday'}
                     </h4>
                     <p className="text-xs text-slate-500 mt-0.5">
-                      2 nights luxury stay & private transfers included
+                      {baseNights} nights luxury stay &amp; private transfers included
                     </p>
 
                     {/* Attractive offer badge */}
@@ -532,38 +533,38 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                       <Sparkles className="w-4 h-4 shrink-0 mt-0.5" />
                       <div className="leading-tight font-medium">
                         <strong className="block font-bold">
-                          Special Upgrade Offer:
+                          Most Popular Upgrade:
                         </strong>
-                        For only £200 extra total, we handle your 2-night luxury stay & private chauffeur transfers completely!
+                        Starting from £200 extra total, we handle your {baseNights}-night luxury stay &amp; private chauffeur transfers completely!
                       </div>
                     </div>
 
                     <ul className="mt-3 space-y-1.5 text-xs text-slate-600">
                       <li className="flex items-center gap-2">
                         <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
-                        <span>Full Set Composite Bonding (20 Teeth)</span>
+                        <span>{isBonding ? 'Full Set Composite Bonding (Up to 20 Teeth)' : 'Handcrafted E.max Veneers (Up to 20 Teeth)'}</span>
                       </li>
                       <li className="flex items-center gap-2">
                         <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
-                        <span>2 Nights Luxury Stay in Marrakech</span>
+                        <span>{baseNights} Nights Luxury Stay in Marrakech</span>
                       </li>
                       <li className="flex items-center gap-2">
                         <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
-                        <span>Private Airport & Clinic Chauffeur Transfers</span>
+                        <span>Private Airport &amp; Clinic Chauffeur Transfers</span>
                       </li>
                     </ul>
                   </div>
 
                   <div className="mt-4 pt-3 border-t border-slate-100 flex items-baseline justify-between">
-                    <span className="text-xs text-slate-500">Full package:</span>
+                    <span className="text-xs text-slate-500">Full package from:</span>
                     <div className="text-right">
                       <span className="text-lg font-bold text-[#0284C7]">
-                        £{fullPackagePerPerson.toLocaleString()}
+                        From £{fullPackagePerPerson.toLocaleString()}
                       </span>
                       <span className="text-xs text-slate-500 font-medium"> / person</span>
                       {partyCount > 1 && (
                         <div className="text-[11px] font-semibold text-slate-600">
-                          Total: £{fullPackageTotalCost.toLocaleString()}
+                          Est. Total: From £{fullPackageTotalCost.toLocaleString()}
                         </div>
                       )}
                     </div>
@@ -579,7 +580,7 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                       Want to extend your Marrakech stay?
                     </span>
                     <span className="text-slate-500">
-                      2 nights luxury stay are included. Extra nights are 50% OFF (£50/night)!
+                      {baseNights} nights luxury stay are included. Extra nights from 50% OFF (from £50/night)!
                     </span>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
@@ -589,10 +590,10 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                       onChange={(e) => setExtraNights(Number(e.target.value))}
                       className="border border-slate-200 rounded-lg px-2.5 py-1.5 font-bold text-slate-800 bg-white"
                     >
-                      <option value={0}>2 Nights (Included in package)</option>
-                      <option value={1}>3 Nights (+£50 extra night)</option>
-                      <option value={2}>4 Nights (+£100 extra nights)</option>
-                      <option value={3}>5 Nights (+£150 extra nights)</option>
+                      <option value={0}>{baseNights} Nights (Included in package)</option>
+                      <option value={1}>{baseNights + 1} Nights (from +£50 extra night)</option>
+                      <option value={2}>{baseNights + 2} Nights (from +£100 extra nights)</option>
+                      <option value={3}>{baseNights + 3} Nights (from +£150 extra nights)</option>
                     </select>
                   </div>
                 </div>
@@ -638,7 +639,7 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                       <strong className="text-slate-900 block font-semibold">
                         Standard Package (Treatment Only):
                       </strong>
-                      Airport and clinic transfers are not included. You can arrange your own transport, or switch to the Full Package for just £200 total!
+                      Airport and clinic transfers are not included. You can arrange your own transport, or switch to the Full Package from just £200 total!
                     </p>
                   )}
                 </div>
@@ -689,7 +690,7 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                         </p>
                       </div>
                       <div className="mt-3 pt-2 border-t border-slate-100 text-xs font-semibold text-slate-800">
-                        +£{e.priceGBP} / person
+                        From +£{e.priceGBP} / person
                       </div>
                     </div>
                   );
@@ -721,9 +722,12 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
               {/* Per-Person Big Price */}
               <div className="mt-5 text-center p-4 rounded-xl bg-slate-50 border border-slate-100">
                 <div className="text-xs text-slate-500 font-medium">
-                  {isFullPackage ? 'Full package price per person:' : 'Standard treatment only per person:'}
+                  {isFullPackage ? 'Estimated starting package per person:' : 'Estimated starting treatment per person:'}
                 </div>
-                <div className="mt-1 flex items-baseline justify-center gap-1">
+                <span className="mt-1 inline-block text-[11px] font-bold uppercase tracking-wider text-[#0284C7]">
+                  Starting from
+                </span>
+                <div className="mt-0.5 flex items-baseline justify-center gap-1">
                   <span className="text-4xl sm:text-5xl font-extrabold text-slate-900 font-sans tracking-tight">
                     £{typeof perPersonPrice === 'number' && perPersonPrice % 1 !== 0 ? perPersonPrice.toFixed(2) : perPersonPrice.toLocaleString()}
                   </span>
@@ -731,9 +735,12 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                 </div>
                 {partyCount > 1 && (
                   <div className="mt-1.5 text-xs text-slate-700 font-bold">
-                    Total for {partyCount} people: £{grandTotal.toLocaleString()}
+                    Estimated total for {partyCount} people: From £{grandTotal.toLocaleString()}
                   </div>
                 )}
+                <p className="mt-2 text-[11px] text-slate-500">
+                  Guide estimate only — exact tailored quote confirmed free within 2 hours (and can be lower if you need fewer than 20 teeth).
+                </p>
               </div>
 
               {/* Comparison Box vs UK Harley Street */}
@@ -746,10 +753,10 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                 </div>
                 <div className="mt-2 pt-2 border-t border-sky-200/60 flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-800">
-                    Your Savings vs UK:
+                    Typical Savings vs UK:
                   </span>
                   <span className="text-sm font-extrabold text-emerald-700">
-                    Save £{totalSavings.toLocaleString()}
+                    Save up to £{totalSavings.toLocaleString()}
                   </span>
                 </div>
                 <p className="mt-2 text-[10px] text-slate-500 leading-relaxed">
@@ -760,9 +767,9 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
               {/* Summary Items breakdown */}
               <div className="mt-5 space-y-2.5 text-xs text-slate-600">
                 <div className="flex items-center justify-between">
-                  <span>Full Smile Set (20 teeth):</span>
+                  <span>Full Smile Set (Up to 20 teeth):</span>
                   <span className="font-semibold text-slate-800">
-                    £{baseTreatmentCost.toLocaleString()} ({partyCount} {partyCount === 1 ? 'person' : 'people'})
+                    From £{baseTreatmentCost.toLocaleString()} ({partyCount} {partyCount === 1 ? 'person' : 'people'})
                   </span>
                 </div>
 
@@ -770,7 +777,7 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                   <span>Accommodation:</span>
                   <span className="font-semibold text-slate-800">
                     {isFullPackage
-                      ? `2 Nights Luxury Stay (${extraNights > 0 ? `${totalNights} nights total` : 'Included'})`
+                      ? `${baseNights} Nights Luxury Stay (${extraNights > 0 ? `${totalNights} nights total` : 'Included'})`
                       : 'Not included (£0)'}
                   </span>
                 </div>
@@ -784,8 +791,8 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
 
                 {isFullPackage && (
                   <div className="flex items-center justify-between text-[#0284C7] font-semibold">
-                    <span>Stay & Transfers Surcharge:</span>
-                    <span>+£{stayAndTransfersCost} total</span>
+                    <span>Stay & Transfers Guide:</span>
+                    <span>From +£{stayAndTransfersCost} total</span>
                   </div>
                 )}
 
@@ -793,16 +800,16 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                   <div className="flex items-center justify-between">
                     <span>Selected Excursions:</span>
                     <span className="font-semibold text-slate-800">
-                      +£{totalExtrasCost}
+                      From +£{totalExtrasCost}
                     </span>
                   </div>
                 )}
 
                 {isBonding && partyCount > 1 && (
                   <div className="flex items-center justify-between text-emerald-700 font-semibold pt-1 border-t border-slate-100">
-                    <span>Group Rate Discount:</span>
+                    <span>Group Rate Guide:</span>
                     <span>
-                      {partyType === 'duo' ? 'Save £199 (£1,199.50/pers)' : 'Save £398 (£1,166.33/pers)'}
+                      {partyType === 'duo' ? 'Save up to £199 (from £1,199.50/pers)' : 'Save up to £398 (from £1,166.33/pers)'}
                     </span>
                   </div>
                 )}
@@ -817,7 +824,7 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                 </div>
                 <div className="flex items-center gap-1.5">
                   <Check className="w-3.5 h-3.5 text-[#0284C7]" />
-                  <span>All high-grade dental materials included</span>
+                  <span>£0 deposit required to get your exact tailored quote</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <Check className="w-3.5 h-3.5 text-[#0284C7]" />
@@ -826,7 +833,7 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
               </div>
 
               {/* Primary Action Button */}
-              <div className="mt-6 space-y-2">
+              <div className="mt-6 space-y-2.5">
                 <a
                   href={getWhatsAppUrl(buildWhatsAppPlanMessage())}
                   target="_blank"
@@ -834,22 +841,32 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                   className="w-full py-3.5 px-4 rounded-xl text-sm font-bold text-white bg-[#0284C7] hover:bg-[#0369A1] shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
                 >
                   <MessageCircle className="w-4 h-4 fill-white/20" />
-                  <span>Send Plan to WhatsApp</span>
+                  <span>Get My Exact Quote on WhatsApp</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
+
+                <Link
+                  to={`/consultation?treatment=${encodeURIComponent(
+                    isBonding ? 'Composite Bonding (Up to 20 Teeth)' : 'E.max Porcelain Veneers (Set of 20 Teeth)'
+                  )}&party=${partyType}&package=${encodeURIComponent(getPackageDisplayName())}&estimate=${perPersonPrice}`}
+                  className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-[#0284C7] bg-sky-50 hover:bg-sky-100 border border-sky-200 transition-all flex items-center justify-center gap-1.5"
+                >
+                  <span>Request Exact Quote Online (No WhatsApp Needed)</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
 
                 {onOpenConsultationWithPlan && (
                   <button
                     type="button"
                     onClick={handleBookCurrentPlan}
-                    className="w-full py-1.5 px-3 text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors text-center cursor-pointer"
+                    className="w-full py-1 px-3 text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors text-center cursor-pointer"
                   >
-                    Preview or edit plan note first
+                    Preview or edit WhatsApp note first
                   </button>
                 )}
 
                 <p className="mt-1 text-center text-[11px] text-slate-400">
-                  Direct WhatsApp with our Marrakech clinical team · No upfront fee
+                  Direct reply within 2 hours · 30-day quote lock · No upfront fee
                 </p>
               </div>
             </div>

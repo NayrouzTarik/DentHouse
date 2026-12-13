@@ -74,7 +74,7 @@ export const TREATMENTS: TreatmentOption[] = [
       'Completed in One Visit (Approx. 2–3 Hours)',
       'Your New Smile in Just One Day',
       '1-Year Treatment Warranty',
-      'Standard Package (£1,299) or Full Package with 2-Night Luxury Stay (£1,499)'
+      'Standard Package (from £1,299) or Full Package with 2-Night Luxury Stay (from £1,499)'
     ]
   },
   {
@@ -117,7 +117,7 @@ export const STAY_OPTIONS: StayOption[] = [
     basePricePerNightGBP: 70,
     freeGuestsIncluded: 0,
     description: 'Modern, private 1-room residence in Marrakech city center, 5–10 minutes from the clinic and restaurants.',
-    perks: ['Private 1-room city home', 'Central Marrakech location', 'Extra nights at 50% OFF (£35/nt)']
+    perks: ['Private 1-room city home', 'Central Marrakech location', 'Extra nights at 50% OFF (from £35/nt)']
   },
   {
     id: 'city-center-2room',
@@ -130,7 +130,7 @@ export const STAY_OPTIONS: StayOption[] = [
       '★ Bring 2 people to stay with you for FREE',
       'Spacious 2-room city residence',
       'Prime central location near clinic',
-      'Extra nights at 50% OFF (£55/nt)'
+      'Extra nights at 50% OFF (from £55/nt)'
     ]
   }
 ];
@@ -206,7 +206,7 @@ export const EMAX_PACKAGES = [
     rideName: 'All Private Chauffeur Transfers Included',
     perks: [
       '20 E.max Porcelain Veneers for EACH person (2 patients)',
-      'Save £570/person by traveling together',
+      'Save up to £570/person by traveling together',
       '4 Night luxury stay for precision laboratory crafting',
       '4 Nights Private City Center House Included',
       'Dedicated Aftercare & Clinical Follow-Up'
@@ -228,7 +228,7 @@ export const EMAX_PACKAGES = [
     rideName: 'All Private Chauffeur Transfers Included',
     perks: [
       '20 E.max Porcelain Veneers for EACH person (3 patients)',
-      'Save £840/person with group rate',
+      'Save up to £840/person with group rate',
       '4 Night luxury stay for precision laboratory crafting',
       'Deluxe 2-Room City House (Guests stay free)',
       'Dedicated Aftercare & Clinical Follow-Up'
@@ -241,7 +241,7 @@ export const BONDING_PACKAGES = [
     id: 'bonding-pkg1-treatment-only',
     badge: 'Solo · Standard',
     name: 'Standard Package',
-    subtitle: 'treatment only full set of composite veneers',
+    subtitle: 'Treatment-only full set of Composite Bonding (up to 20 teeth)',
     treatmentType: 'Composite Bonding',
     duration: 'Treatment Only',
     partyType: 'solo',
@@ -267,7 +267,7 @@ export const BONDING_PACKAGES = [
     id: 'bonding-pkg2-treatment-accommodation',
     badge: 'Solo · Full Package',
     name: 'Package 2 · Full Package',
-    subtitle: 'full set of composite veneers with 2 nights luxury stay & transfers',
+    subtitle: 'Full set of Composite Bonding with 2 nights luxury stay & VIP transfers',
     treatmentType: 'Composite Bonding',
     duration: '2 Nights Luxury Stay',
     partyType: 'solo',
@@ -279,7 +279,7 @@ export const BONDING_PACKAGES = [
     totalSaving: 5001,
     stayName: '2 Nights Luxury Stay in Marrakech Included',
     rideName: 'Private Airport & Clinic Transfers Included',
-    upgradeNote: 'Upgrade for only £200 extra — don\'t bother yourself with accommodation or taxis, we handle your entire 2-night luxury stay & private transfers!',
+    upgradeNote: 'Upgrade from only £200 extra — don\'t bother yourself with accommodation or taxis, we handle your entire 2-night luxury stay & private transfers!',
     clinicalNote: 'Treatment subject to the dentist’s clinical assessment',
     perks: [
       'Full Set Composite Bonding (20 Teeth)',
@@ -296,7 +296,7 @@ export const BONDING_PACKAGES = [
     id: 'bonding-duo-standard',
     badge: 'Duo · Standard',
     name: 'Standard Duo Package',
-    subtitle: 'treatment only full set of composite veneers',
+    subtitle: 'Treatment-only full set of Composite Bonding for 2 patients',
     treatmentType: 'Composite Bonding',
     duration: 'Treatment Only · 2 People',
     partyType: 'duo',
@@ -322,7 +322,7 @@ export const BONDING_PACKAGES = [
     id: 'bonding-duo-accommodation',
     badge: 'Duo · Full Package',
     name: 'Duo Full Package',
-    subtitle: 'full set of composite veneers for 2 with 2 nights luxury stay & transfers',
+    subtitle: 'Full set of Composite Bonding for 2 with 2 nights luxury stay & VIP transfers',
     treatmentType: 'Composite Bonding',
     duration: '2 Nights Luxury Stay · 2 People',
     partyType: 'duo',
@@ -334,7 +334,7 @@ export const BONDING_PACKAGES = [
     totalSaving: 10401,
     stayName: '2 Nights Luxury Stay in Marrakech Included',
     rideName: 'Private Airport & Clinic Transfers Included',
-    upgradeNote: 'Upgrade for just £200 extra for both people — no accommodation or transfer hassle, we handle everything for you!',
+    upgradeNote: 'Upgrade from just £200 extra for both people — no accommodation or transfer hassle, we handle everything for you!',
     clinicalNote: 'Treatment subject to the dentist’s clinical assessment',
     perks: [
       'Full Set Composite Bonding (20 Teeth per person)',
@@ -351,7 +351,7 @@ export const BONDING_PACKAGES = [
     id: 'bonding-trio-standard',
     badge: 'Trio · Standard',
     name: 'Standard Trio Package',
-    subtitle: 'treatment only full set of composite veneers',
+    subtitle: 'Treatment-only full set of Composite Bonding for 3 patients',
     treatmentType: 'Composite Bonding',
     duration: 'Treatment Only · 3 People',
     partyType: 'trio',
@@ -377,7 +377,7 @@ export const BONDING_PACKAGES = [
     id: 'bonding-trio-accommodation',
     badge: 'Trio · Full Package',
     name: 'Trio Full Package',
-    subtitle: 'full set of composite veneers for 3 with 2 nights luxury stay & transfers',
+    subtitle: 'Full set of Composite Bonding for 3 with 2 nights luxury stay & VIP transfers',
     treatmentType: 'Composite Bonding',
     duration: '2 Nights Luxury Stay · 3 People',
     partyType: 'trio',
@@ -389,7 +389,7 @@ export const BONDING_PACKAGES = [
     totalSaving: 15801,
     stayName: '2 Nights Luxury Stay in Marrakech Included',
     rideName: 'Private Airport & Clinic Transfers Included',
-    upgradeNote: 'Upgrade for just £200 extra for the whole group — no accommodation or transfer hassle, we handle everything for you!',
+    upgradeNote: 'Upgrade from just £200 extra for the whole group — no accommodation or transfer hassle, we handle everything for you!',
     clinicalNote: 'Treatment subject to the dentist’s clinical assessment',
     perks: [
       'Full Set Composite Bonding (20 Teeth per person)',
@@ -503,8 +503,8 @@ export const MARRAKECH_SEASONALITY_DATA = [
     dentHouseGBP: 110,
     savingGBP: 250,
     demand: 'Peak',
-    status: 'Airbnb Surge Pricing (Dent House Locks Flat £110)',
-    note: 'Ideal 25°C weather. Standard Marrakech Airbnbs surge past £350+/night; Dent House keeps fixed rate.'
+    status: 'Airbnb Surge Pricing (Dent House From £110)',
+    note: 'Ideal 25°C weather. Standard Marrakech Airbnbs surge past £350+/night; Dent House keeps member rates from £110.'
   },
   {
     month: 'April',
@@ -592,7 +592,7 @@ export const MARRAKECH_SEASONALITY_DATA = [
     savingGBP: 240,
     demand: 'Peak',
     status: 'Peak City Center Season',
-    note: 'High season travel (£350+/nt). Dent House locks in £110 flat rate + 2 Free Guests.'
+    note: 'High season travel (£350+/nt). Dent House rates start from £110 + 2 Free Guests.'
   },
   {
     month: 'December',
@@ -631,12 +631,12 @@ export const DOS_AND_DONTS = {
     },
     {
       title: 'Send clear smile photos before flying to Marrakech',
-      desc: 'Take 2 simple smartphone photos (smiling and teeth slightly parted) so our clinical team can design your 3D digital smile mockup and confirm your fixed quote beforehand.',
+      desc: 'Take 2 simple smartphone photos (smiling and teeth slightly parted) so our clinical team can design your 3D digital smile mockup and confirm your tailored quote beforehand.',
       tag: 'Preparation'
     },
     {
       title: 'Bring up to 2 companions to stay with you for £0 FREE',
-      desc: 'Select our Mid-Level (£110) or Luxury (£180) city center stay and bring 2 companions at no extra lodging cost. Extra nights are 50% OFF (£55 or £90/night).',
+      desc: 'Select our Mid-Level (from £110) or Luxury (from £180) city center stay and bring 2 companions at no extra lodging cost. Extra nights are 50% OFF (from £55 or £90/night).',
       tag: 'City Center Stay'
     }
   ],
@@ -973,7 +973,7 @@ export const PATIENT_STORIES = [
     treatment: 'Composite Bonding',
     saving: 'Natural Aesthetic Bonding',
     rating: 5,
-    quote: 'I compared London clinic options for bonding before choosing Dent House. At £1,299 for up to 20 teeth with zero drilling, combined with the Marrakech city stay and chauffeur, the transparent package and aftercare documentation were outstanding.'
+    quote: 'I compared London clinic options for bonding before choosing Dent House. Starting from £1,299 for up to 20 teeth with zero drilling, combined with the Marrakech city stay and chauffeur, the guide pricing and aftercare documentation were outstanding.'
   }
 ];
 
@@ -988,7 +988,7 @@ export const FAQS = [
   },
   {
     q: 'How much is a full set of composite bonding or E.max veneers in Marrakech?',
-    a: 'A full set of Direct Composite Bonding (up to 20 teeth) starts from £1,299 (approx. €1,520) for treatment only, or £1,499 (approx. €1,755) with a 2-night central Marrakech luxury stay and VIP chauffeur transfers. Handcrafted E.max Porcelain Veneers (20 teeth) start from £3,450 (approx. €4,040) including a 4-night luxury stay and private transfers—saving up to 70% compared to UK (£5,500–£14,500) and Irish (€6,000–€16,000) private clinic prices.'
+    a: 'A full set of Direct Composite Bonding (up to 20 teeth) starts from £1,299 (approx. €1,520) for treatment only, or from £1,499 (approx. €1,755) with a 2-night central Marrakech luxury stay and VIP chauffeur transfers. Handcrafted E.max Porcelain Veneers (20 teeth) start from £3,450 (approx. €4,040) including a 4-night luxury stay and private transfers—saving up to 70% compared to UK (£5,500–£14,500) and Irish (€6,000–€16,000) private clinic prices. Your exact tailored quote is confirmed free after clinical photo review.'
   },
   {
     q: 'How many nights do I need in Marrakech from London, Manchester, or Dublin?',

@@ -75,7 +75,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation }) => {
               </li>
               <li>
                 <Link to="/calculator" className="hover:text-white transition-colors">
-                  Instant Price & Stay Calculator
+                  Instant Estimate &amp; Stay Calculator
                 </Link>
               </li>
               <li>

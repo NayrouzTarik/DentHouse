@@ -37,9 +37,9 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
       veneers: '10–15 years (100% stain-resistant medical ceramic)',
     },
     {
-      feature: 'Fixed Price (£ GBP / € EUR)',
-      bonding: 'From £1,299 (€1,520) · £1,499 (€1,755) with 2-night stay',
-      veneers: 'From £3,450 (€4,040) including 4-night stay & transfers',
+      feature: 'Starting Price (£ GBP / € EUR)',
+      bonding: 'Starting from £1,299 (~€1,520) · From £1,499 (~€1,755) with 2-night stay',
+      veneers: 'Starting from £3,450 (~€4,040) including 4-night stay & transfers',
     },
     {
       feature: 'Written Clinical Warranty',
@@ -155,41 +155,54 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
               </div>
 
               {/* Starting Price */}
-              <div className="mt-6 pt-4 border-t border-slate-100 flex items-baseline justify-between">
-                <div>
-                  <span className="text-xs text-slate-400 block">Up to 20 Teeth</span>
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="text-xs text-slate-500 font-medium">Starting from</span>
-                    <span className="text-2xl sm:text-3xl font-extrabold text-[#0284C7] font-sans">
-                      £1,299
-                    </span>
-                    <span className="text-xs text-slate-500 font-medium">(~€1,520)</span>
+              <div className="mt-6 pt-4 border-t border-slate-100">
+                <div className="flex items-baseline justify-between">
+                  <div>
+                    <span className="text-xs text-slate-400 block">Up to 20 Teeth</span>
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-xs text-slate-500 font-medium">Starting from</span>
+                      <span className="text-2xl sm:text-3xl font-extrabold text-[#0284C7] font-sans">
+                        £1,299
+                      </span>
+                      <span className="text-xs text-slate-500 font-medium">(~€1,520)</span>
+                    </div>
+                  </div>
+                  <div className="text-right text-xs text-slate-500">
+                    <span className="block font-medium">Treatment Only or With Stay</span>
+                    <span className="text-emerald-700 font-semibold">Full Stay Package from £1,499 (~€1,755)</span>
                   </div>
                 </div>
-                <div className="text-right text-xs text-slate-500">
-                  <span className="block font-medium">Treatment Only or With Stay</span>
-                  <span className="text-emerald-700 font-semibold">Full Stay Package £1,499 (~€1,755)</span>
-                </div>
+                <p className="mt-2 text-[11px] text-slate-500">
+                  Guide price — exact tailored quote confirmed free within 2 hours after reviewing your smile photos (many patients require fewer than 20 teeth).
+                </p>
               </div>
             </div>
 
             {/* CTAs */}
-            <div className="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row gap-3">
-              <a
-                href={getWhatsAppUrl("Hello, I would like to ask questions about Composite Bonding (2 night luxury stay) at Dent House Marrakech.")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-[#0284C7] hover:bg-[#0369A1] text-white shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <MessageCircle className="w-4 h-4 fill-white/20" />
-                <span>Ask Us on WhatsApp</span>
-              </a>
+            <div className="mt-8 pt-6 border-t border-slate-100 space-y-2.5">
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a
+                  href={getWhatsAppUrl("Hello, I would like a free photo assessment and exact tailored quote for Composite Bonding (2 night luxury stay) at Dent House Marrakech.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-[#0284C7] hover:bg-[#0369A1] text-white shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <MessageCircle className="w-4 h-4 fill-white/20" />
+                  <span>Get Exact Quote on WhatsApp</span>
+                </a>
+                <Link
+                  to="/packages"
+                  className="py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:text-[#0284C7] transition-all flex items-center justify-center gap-1.5"
+                >
+                  <span>Packages from £1,299</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
               <Link
-                to="/packages"
-                className="py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:text-[#0284C7] transition-all flex items-center justify-center gap-1.5"
+                to="/consultation?treatment=Composite%20Bonding%20(Up%20to%2020%20Teeth)"
+                className="block text-center text-xs font-semibold text-slate-600 hover:text-[#0284C7] transition-colors pt-1"
               >
-                <span>View fixed £1,299 &amp; £3,450 packages</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                Prefer email or callback? Request your tailored quote online →
               </Link>
             </div>
           </section>
@@ -256,41 +269,54 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
               </div>
 
               {/* Starting Price */}
-              <div className="mt-6 pt-4 border-t border-slate-100 flex items-baseline justify-between">
-                <div>
-                  <span className="text-xs text-slate-400 block">Full Smile Set (20 Teeth)</span>
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="text-xs text-slate-500 font-medium">Starting from</span>
-                    <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-sans">
-                      £3,450
-                    </span>
-                    <span className="text-xs text-slate-500 font-medium">(~€4,040)</span>
+              <div className="mt-6 pt-4 border-t border-slate-100">
+                <div className="flex items-baseline justify-between">
+                  <div>
+                    <span className="text-xs text-slate-400 block">Full Smile Set (20 Teeth)</span>
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-xs text-slate-500 font-medium">Starting from</span>
+                      <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-sans">
+                        £3,450
+                      </span>
+                      <span className="text-xs text-slate-500 font-medium">(~€4,040)</span>
+                    </div>
+                  </div>
+                  <div className="text-right text-xs text-slate-500">
+                    <span className="block font-medium">Includes 4-Night Stay &amp; Transfers</span>
+                    <span className="text-emerald-700 font-semibold">Save up to 70% vs UK &amp; Ireland</span>
                   </div>
                 </div>
-                <div className="text-right text-xs text-slate-500">
-                  <span className="block font-medium">Includes 4-Night Stay &amp; Transfers</span>
-                  <span className="text-emerald-700 font-semibold">Save up to 70% vs UK &amp; Ireland</span>
-                </div>
+                <p className="mt-2 text-[11px] text-slate-500">
+                  Guide price — exact tailored quote confirmed free within 2 hours before you book any flights.
+                </p>
               </div>
             </div>
 
             {/* CTAs */}
-            <div className="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row gap-3">
-              <a
-                href={getWhatsAppUrl("Hello, I would like to ask questions about E.max Porcelain Veneers (4 night luxury stay) at Dent House Marrakech.")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <MessageCircle className="w-4 h-4 fill-white/20" />
-                <span>Ask Us on WhatsApp</span>
-              </a>
+            <div className="mt-8 pt-6 border-t border-slate-100 space-y-2.5">
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a
+                  href={getWhatsAppUrl("Hello, I would like a free photo assessment and exact tailored quote for E.max Porcelain Veneers (4 night luxury stay) at Dent House Marrakech.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <MessageCircle className="w-4 h-4 fill-white/20" />
+                  <span>Get Exact Quote on WhatsApp</span>
+                </a>
+                <Link
+                  to="/packages"
+                  className="py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:text-[#0284C7] transition-all flex items-center justify-center gap-1.5"
+                >
+                  <span>Packages from £3,450</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
               <Link
-                to="/packages"
-                className="py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:text-[#0284C7] transition-all flex items-center justify-center gap-1.5"
+                to="/consultation?treatment=E.max%20Porcelain%20Veneers%20(Set%20of%2020%20Teeth)"
+                className="block text-center text-xs font-semibold text-slate-600 hover:text-[#0284C7] transition-colors pt-1"
               >
-                <span>View Packages</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                Prefer email or callback? Request your tailored quote online →
               </Link>
             </div>
           </section>
@@ -349,9 +375,9 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
               className="p-4 rounded-xl bg-sky-50/70 border border-sky-100 hover:border-[#0284C7] transition-all flex items-center justify-between gap-3 group"
             >
               <div>
-                <div className="text-xs font-bold text-[#0284C7] uppercase">All-Inclusive Pricing</div>
+                <div className="text-xs font-bold text-[#0284C7] uppercase">All-Inclusive Guide Pricing</div>
                 <div className="text-sm font-bold text-slate-900 mt-0.5">
-                  View fixed £1,299 &amp; £3,450 packages
+                  Packages starting from £1,299 &amp; £3,450
                 </div>
               </div>
               <ArrowRight className="w-4 h-4 text-[#0284C7] shrink-0 group-hover:translate-x-0.5 transition-transform" />
@@ -400,16 +426,25 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
             </p>
           </div>
 
-          <a
-            href={getWhatsAppUrl("Hello, I would like to send photos of my teeth and ask your dentists which treatment is best for me.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0 px-6 py-3.5 rounded-xl text-xs sm:text-sm font-bold bg-[#0284C7] hover:bg-[#0369A1] text-white flex items-center gap-2 shadow-md transition-all cursor-pointer whitespace-nowrap"
-          >
-            <MessageCircle className="w-4 h-4 fill-white/20" />
-            <span>Send Photos on WhatsApp ({CLINIC_WHATSAPP_DISPLAY})</span>
-            <ArrowRight className="w-4 h-4" />
-          </a>
+          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+            <a
+              href={getWhatsAppUrl("Hello, I would like to send photos of my teeth and ask your dentists which treatment is best for me.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 py-3.5 rounded-xl text-xs sm:text-sm font-bold bg-[#0284C7] hover:bg-[#0369A1] text-white flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer whitespace-nowrap"
+            >
+              <MessageCircle className="w-4 h-4 fill-white/20" />
+              <span>Send Photos on WhatsApp ({CLINIC_WHATSAPP_DISPLAY})</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+            <Link
+              to="/consultation"
+              className="px-5 py-3.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 flex items-center justify-center gap-2 transition-all whitespace-nowrap"
+            >
+              <span>Request Quote Online</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </div>
     </div>

@@ -31,11 +31,27 @@ export const PackagesPage: React.FC<PackagesPageProps> = () => {
           ALL-INCLUSIVE PACKAGES · GBP (£) &amp; EUR (€)
         </span>
         <h1 className="text-3xl sm:text-5xl font-serif font-bold text-slate-900 mt-2 tracking-tight">
-          Marrakech Smile Makeover Packages &amp; Prices (UK vs. Morocco)
+          Marrakech Smile Makeover Packages &amp; Guide Prices
         </h1>
         <p className="mt-3 text-base text-slate-600 max-w-2xl mx-auto">
-          Transparent fixed prices for UK &amp; Irish patients including your cosmetic treatment, central Marrakech stay, and dedicated private chauffeur. Flights arranged independently.
+          Starting guide prices for UK &amp; Irish patients including your cosmetic treatment, central Marrakech stay, and dedicated private chauffeur. Flights arranged independently — exact tailored quote confirmed free before you travel.
         </p>
+
+        {/* High-Intent Trust & Tailored Quote Strip */}
+        <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-2 px-4 py-2.5 rounded-2xl bg-sky-50/90 border border-sky-100 text-xs text-slate-700 font-medium">
+          <span className="flex items-center gap-1.5">
+            <Check className="w-3.5 h-3.5 text-[#0284C7]" />
+            <span>£0 deposit for your tailored quote</span>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Check className="w-3.5 h-3.5 text-[#0284C7]" />
+            <span>Pay only for the teeth you actually need</span>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Check className="w-3.5 h-3.5 text-[#0284C7]" />
+            <span>30-day direct clinic quote lock</span>
+          </span>
+        </div>
 
         {/* Treatment Tab Switcher */}
         <div className="mt-8 inline-flex p-1.5 rounded-2xl bg-slate-100 border border-slate-200/80 max-w-lg w-full">
@@ -143,6 +159,9 @@ export const PackagesPage: React.FC<PackagesPageProps> = () => {
                   </h3>
 
                   <div className="mt-4 pt-4 border-t border-slate-100">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">
+                      Starting from
+                    </span>
                     <div className="flex items-baseline gap-1">
                       <span className="text-3xl font-extrabold text-slate-900 font-sans">
                         £{pkg.pricePerPersonGBP.toLocaleString()}
@@ -150,7 +169,10 @@ export const PackagesPage: React.FC<PackagesPageProps> = () => {
                       <span className="text-xs text-slate-500 font-medium">/ person</span>
                     </div>
                     <div className="text-xs text-emerald-600 font-semibold mt-1">
-                      Save £{pkg.totalSaving.toLocaleString()} vs UK Private
+                      Save up to £{pkg.totalSaving.toLocaleString()} vs UK Private
+                    </div>
+                    <div className="text-[11px] text-slate-500 mt-1">
+                      Exact tailored quote confirmed after photo review
                     </div>
                   </div>
 
@@ -169,16 +191,22 @@ export const PackagesPage: React.FC<PackagesPageProps> = () => {
                   </ul>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-slate-100">
+                <div className="mt-6 pt-4 border-t border-slate-100 space-y-2">
                   <a
-                    href={getWhatsAppUrl(`Hello, I would like to book the ${pkg.name} (${pkg.duration}) package at Dent House Marrakech.`)}
+                    href={getWhatsAppUrl(`Hello, I would like a tailored quote for the ${pkg.name} (${pkg.duration}) package at Dent House Marrakech.`)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-[#0284C7] hover:bg-[#0369A1] text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
                   >
                     <MessageCircle className="w-3.5 h-3.5 fill-white/20" />
-                    <span>Book {pkg.partyType.toUpperCase()} Package</span>
+                    <span>Get Tailored {pkg.partyType.toUpperCase()} Quote</span>
                   </a>
+                  <Link
+                    to={`/consultation?treatment=${encodeURIComponent('E.max Porcelain Veneers (Set of 20 Teeth)')}&party=${pkg.partyType}&package=${encodeURIComponent(pkg.name)}`}
+                    className="block text-center text-[11px] font-semibold text-slate-500 hover:text-[#0284C7] transition-colors"
+                  >
+                    Or request quote online →
+                  </Link>
                 </div>
               </div>
             ))}
@@ -387,7 +415,7 @@ export const PackagesPage: React.FC<PackagesPageProps> = () => {
               UK &amp; Ireland Private Dental Prices vs. Dent House Marrakech
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-slate-600">
-              Compare typical private clinic fees in London, Manchester, Birmingham, and Dublin against our fixed Marrakech packages (EUR estimates shown for Irish &amp; European patients).
+              Compare typical private clinic fees in London, Manchester, Birmingham, and Dublin against our starting Marrakech packages (EUR estimates shown for Irish &amp; European patients).
             </p>
           </div>
 
@@ -398,7 +426,7 @@ export const PackagesPage: React.FC<PackagesPageProps> = () => {
                   <th className="py-4 px-5 font-semibold">Smile Treatment (20 Teeth)</th>
                   <th className="py-4 px-5 font-semibold text-slate-300">UK Private Clinic</th>
                   <th className="py-4 px-5 font-semibold text-slate-300">Ireland Private Clinic</th>
-                  <th className="py-4 px-5 font-semibold text-sky-300">Dent House Marrakech</th>
+                  <th className="py-4 px-5 font-semibold text-sky-300">Dent House Marrakech (From)</th>
                   <th className="py-4 px-5 font-semibold text-emerald-300">Typical Saving</th>
                 </tr>
               </thead>
@@ -409,7 +437,7 @@ export const PackagesPage: React.FC<PackagesPageProps> = () => {
                   </th>
                   <td className="py-3.5 px-5 text-slate-600">£5,500 – £7,500</td>
                   <td className="py-3.5 px-5 text-slate-600">€6,000 – €8,200</td>
-                  <td className="py-3.5 px-5 font-bold text-[#0284C7]">£1,299 (~€1,520)</td>
+                  <td className="py-3.5 px-5 font-bold text-[#0284C7]">From £1,299 (~€1,520)</td>
                   <td className="py-3.5 px-5 font-semibold text-emerald-700">Save up to 75%</td>
                 </tr>
                 <tr className="bg-slate-50/60">
@@ -418,8 +446,8 @@ export const PackagesPage: React.FC<PackagesPageProps> = () => {
                   </th>
                   <td className="py-3.5 px-5 text-slate-600">£5,500 – £7,500 (no stay)</td>
                   <td className="py-3.5 px-5 text-slate-600">€6,000 – €8,200 (no stay)</td>
-                  <td className="py-3.5 px-5 font-bold text-[#0284C7]">£1,499 (~€1,755)</td>
-                  <td className="py-3.5 px-5 font-semibold text-emerald-700">Save £4,000+</td>
+                  <td className="py-3.5 px-5 font-bold text-[#0284C7]">From £1,499 (~€1,755)</td>
+                  <td className="py-3.5 px-5 font-semibold text-emerald-700">Save up to £4,000+</td>
                 </tr>
                 <tr className="bg-white">
                   <th scope="row" className="py-3.5 px-5 font-bold text-slate-900">
@@ -427,7 +455,7 @@ export const PackagesPage: React.FC<PackagesPageProps> = () => {
                   </th>
                   <td className="py-3.5 px-5 text-slate-600">£11,000 – £14,500</td>
                   <td className="py-3.5 px-5 text-slate-600">€12,500 – €16,000</td>
-                  <td className="py-3.5 px-5 font-bold text-slate-900">£3,450 (~€4,040)</td>
+                  <td className="py-3.5 px-5 font-bold text-slate-900">From £3,450 (~€4,040)</td>
                   <td className="py-3.5 px-5 font-semibold text-emerald-700">Save up to 70%</td>
                 </tr>
                 <tr className="bg-slate-50/60">
@@ -443,7 +471,7 @@ export const PackagesPage: React.FC<PackagesPageProps> = () => {
             </table>
           </div>
           <p className="mt-2.5 text-[11px] text-slate-500 text-center">
-            *EUR (€) equivalents are indicative based on ~1.17 GBP/EUR exchange rate. Exact fixed pricing is confirmed in GBP or EUR during your free WhatsApp clinical assessment. See{' '}
+            *EUR (€) equivalents are indicative based on ~1.17 GBP/EUR exchange rate. All prices shown are starting guides; your exact tailored quote is confirmed in GBP or EUR during your free clinical assessment. See{' '}
             <Link to="/treatments#comparison" className="text-[#0284C7] font-semibold hover:underline">
               full composite vs. E.max clinical comparison
             </Link>{' '}
@@ -462,7 +490,7 @@ export const PackagesPage: React.FC<PackagesPageProps> = () => {
               Not satisfied with pre-set packages?
             </h4>
             <p className="text-xs sm:text-sm text-slate-600 max-w-xl">
-              You can customize every single parameter — from extra nights at 50% discount to bringing 2 friends for free — with our instant price calculator.
+              You can customize every single parameter — from extra nights at 50% discount to bringing 2 friends for free — with our instant starting-estimate calculator.
             </p>
           </div>
           <div className="flex items-center gap-3 shrink-0">
@@ -525,6 +553,9 @@ const BondingCard: React.FC<{ pkg: (typeof BONDING_PACKAGES)[0] }> = ({ pkg }) =
 
         {/* Price Display */}
         <div className="mt-4 pt-4 border-t border-slate-100">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block mb-0.5">
+            Starting from
+          </span>
           {pkg.partyType === 'solo' ? (
             <div>
               <div className="flex items-baseline gap-1">
@@ -534,45 +565,63 @@ const BondingCard: React.FC<{ pkg: (typeof BONDING_PACKAGES)[0] }> = ({ pkg }) =
                 <span className="text-xs text-slate-500 font-medium">per person</span>
               </div>
               <div className="text-xs text-slate-500 font-medium mt-1">
-                Composite bonding for up to 20 teeth
+                Guide for up to 20 teeth · Exact quote after photo review
+              </div>
+              <div className="text-xs text-emerald-600 font-semibold mt-1">
+                Save up to £{pkg.totalSaving.toLocaleString()} vs UK Private
               </div>
             </div>
           ) : (
             <div>
-              <div className="flex items-baseline gap-2">
+              <div className="flex items-baseline gap-2 flex-wrap">
                 <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-sans">
                   £{pkg.totalPriceGBP.toLocaleString()}
                 </span>
                 <span className="text-xs text-slate-600 font-bold">total</span>
                 <span className="text-slate-300">·</span>
                 <span className="text-xs font-semibold text-slate-600">
-                  £{pkg.pricePerPersonGBP.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })} per person
+                  From £{pkg.pricePerPersonGBP.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })} per person
                 </span>
               </div>
               <div className="text-xs text-slate-500 font-medium mt-1">
-                Composite bonding for up to 20 teeth per person
+                Guide for up to 20 teeth per person · Exact quote after photo review
+              </div>
+              <div className="text-xs text-emerald-600 font-semibold mt-1">
+                Save up to £{pkg.totalSaving.toLocaleString()} vs UK Private
               </div>
             </div>
           )}
         </div>
 
-        {/* Attractive Upgrade Highlight Offer Banner */}
-        {pkg.upgradeNote && (
+        {/* Attractive Upgrade Highlight Offer Banner (Full Package) OR Upgrade Nudge (Standard Package) */}
+        {pkg.upgradeNote ? (
           <div className="mt-3.5 p-3 rounded-xl bg-gradient-to-r from-sky-50 via-sky-50/80 to-white border border-sky-200/90 flex items-start gap-2.5 text-xs shadow-2xs">
             <Sparkles className="w-4 h-4 text-[#0284C7] shrink-0 mt-0.5" />
             <div className="leading-snug">
               <span className="font-bold text-[#0284C7] block text-[11px] uppercase tracking-wider mb-0.5">
-                ★ Special Upgrade Offer
+                ★ Most Popular With UK Patients
               </span>
               <span className="font-semibold text-slate-800">
                 {pkg.upgradeNote}
               </span>
             </div>
           </div>
+        ) : (
+          <div className="mt-3.5 p-3 rounded-xl bg-slate-50/90 border border-slate-200/80 flex items-start gap-2.5 text-xs">
+            <Sparkles className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
+            <div className="leading-snug">
+              <span className="font-bold text-slate-700 block text-[11px] uppercase tracking-wider mb-0.5">
+                Flexible Clinical-Only Option
+              </span>
+              <span className="text-slate-600">
+                Ideal if you already have a hotel in Marrakech—or upgrade to the Full Package from +£200 for stay &amp; VIP transfers.
+              </span>
+            </div>
+          </div>
         )}
 
-        {/* Accommodation & Transfers Details Box (Only for packages with Stay) */}
-        {isStay && (
+        {/* Accommodation & Transfers Details Box */}
+        {isStay ? (
           <div className="mt-4 p-3 rounded-xl text-xs space-y-1 bg-sky-50/50 text-slate-700 border border-sky-100/60">
             <div className="flex items-center gap-1.5 font-semibold text-slate-800">
               <Hotel className="w-3.5 h-3.5 text-[#0284C7]" />
@@ -581,6 +630,17 @@ const BondingCard: React.FC<{ pkg: (typeof BONDING_PACKAGES)[0] }> = ({ pkg }) =
             <div className="flex items-center gap-1.5 text-slate-500 text-[11px]">
               <Car className="w-3.5 h-3.5 text-[#0284C7]" />
               <span>{pkg.rideName}</span>
+            </div>
+          </div>
+        ) : (
+          <div className="mt-4 p-3 rounded-xl text-xs space-y-1 bg-slate-50 text-slate-600 border border-slate-200/70">
+            <div className="flex items-center gap-1.5 font-semibold text-slate-700">
+              <Hotel className="w-3.5 h-3.5 text-slate-400" />
+              <span>Self-Arranged Marrakech Stay</span>
+            </div>
+            <div className="flex items-center gap-1.5 text-slate-500 text-[11px]">
+              <Car className="w-3.5 h-3.5 text-slate-400" />
+              <span>Clinic visit ~2–3 hrs · Own transport to clinic</span>
             </div>
           </div>
         )}
@@ -593,20 +653,42 @@ const BondingCard: React.FC<{ pkg: (typeof BONDING_PACKAGES)[0] }> = ({ pkg }) =
               <span>{perk}</span>
             </li>
           ))}
+          {!isStay && (
+            <>
+              <li className="flex items-start gap-2">
+                <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0 mt-0.5" />
+                <span>Written UK &amp; Ireland Clinical Passport &amp; shade records</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0 mt-0.5" />
+                <span>£0 upfront deposit required for your tailored quote</span>
+              </li>
+            </>
+          )}
         </ul>
       </div>
 
       {/* Booking Action */}
-      <div className="mt-6 pt-4 border-t border-slate-100">
+      <div className="mt-6 pt-4 border-t border-slate-100 space-y-2">
         <a
-          href={getWhatsAppUrl(`Hello, I would like to book the ${pkg.name} (${pkg.duration}) at Dent House Marrakech.`)}
+          href={getWhatsAppUrl(`Hello, I would like a tailored quote for the ${pkg.name} (${pkg.duration}) at Dent House Marrakech.`)}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-[#0284C7] hover:bg-[#0369A1] text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+          className={`w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs ${
+            isStay
+              ? 'bg-[#0284C7] hover:bg-[#0369A1]'
+              : 'bg-slate-900 hover:bg-slate-800'
+          }`}
         >
           <MessageCircle className="w-3.5 h-3.5 fill-white/20" />
-          <span>Book on WhatsApp</span>
+          <span>Get Tailored Quote on WhatsApp</span>
         </a>
+        <Link
+          to={`/consultation?treatment=${encodeURIComponent('Composite Bonding (Up to 20 Teeth)')}&party=${pkg.partyType}&package=${encodeURIComponent(pkg.name)}`}
+          className="block text-center text-[11px] font-semibold text-slate-500 hover:text-[#0284C7] transition-colors"
+        >
+          Or request quote online →
+        </Link>
       </div>
     </div>
   );

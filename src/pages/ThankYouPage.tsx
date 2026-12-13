@@ -87,7 +87,7 @@ export const ThankYouPage: React.FC<ThankYouPageProps> = ({ onOpenConsultation }
               </div>
               <div className="text-sm">
                 <strong className="text-slate-900 block font-semibold">Bespoke Quote & Travel Plan</strong>
-                <span className="text-slate-600 text-xs sm:text-sm">Receive transparent fixed pricing in GBP/EUR including 5-star hotel and private airport chauffeur transfers.</span>
+                <span className="text-slate-600 text-xs sm:text-sm">Receive your tailored quote in GBP/EUR including 5-star hotel options and private airport chauffeur transfers.</span>
               </div>
             </div>
 

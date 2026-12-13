@@ -144,7 +144,7 @@ export const TheClinicSection: React.FC<TheClinicSectionProps> = ({ onOpenConsul
                 <tr>
                   <td className="py-3.5 px-4 font-semibold text-slate-800">Set of 20 Veneers Cost</td>
                   <td className="py-3.5 px-4 text-slate-500 line-through">£14,000 – £16,500 (Treatment only)</td>
-                  <td className="py-3.5 px-4 bg-sky-50/80 font-bold text-slate-900">£3,450 (Treatment + City Center Stay + Transfers)</td>
+                  <td className="py-3.5 px-4 bg-sky-50/80 font-bold text-slate-900">From £3,450 (Treatment + City Center Stay + Transfers)</td>
                 </tr>
                 <tr>
                   <td className="py-3.5 px-4 font-semibold text-slate-800">Laser Procedures</td>

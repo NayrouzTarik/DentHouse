@@ -23,10 +23,10 @@ export const TreatmentsSection: React.FC<TreatmentsSectionProps> = ({
             <span className="w-8 h-px bg-[#0284C7]/40" />
           </div>
           <h2 className="text-3xl sm:text-4xl font-serif font-bold text-slate-900 tracking-tight">
-            Two perfected options. One transparent price.
+            Two perfected options. Transparent starting guides.
           </h2>
           <p className="mt-3 text-base text-slate-600 leading-relaxed">
-            We focus exclusively on Composite Bonding and Premium Porcelain Veneers. Priced per complete set of 20 teeth (10 upper + 10 lower) with 2-day turnaround, zero hidden fees, and verified warranties.
+            We focus exclusively on Composite Bonding and Premium Porcelain Veneers. Starting-from guide pricing for up to 20 teeth with 2-day turnaround, zero hidden fees, and verified warranties—exact tailored quote confirmed free after assessment.
           </p>
         </div>
 
@@ -87,12 +87,15 @@ export const TreatmentsSection: React.FC<TreatmentsSectionProps> = ({
 
                   {/* Price Block */}
                   <div className="mt-6 pt-5 border-t border-slate-100">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block mb-0.5">
+                      Starting from
+                    </span>
                     <div className="flex items-baseline gap-2">
                       <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-sans">
                         £{t.dentHousePriceGBP.toLocaleString()}
                       </span>
                       <span className="text-xs text-slate-500 font-medium">
-                        fixed package
+                        guide package
                       </span>
                     </div>
 
@@ -108,7 +111,7 @@ export const TreatmentsSection: React.FC<TreatmentsSectionProps> = ({
                     <div className="mt-2.5 p-2 rounded-lg bg-sky-50 text-slate-700 text-xs flex items-center justify-between">
                       <span className="text-slate-600">Representative fee difference:</span>
                       <span className="text-[#0284C7] font-bold">
-                        £{savings.toLocaleString()} lower
+                        Up to £{savings.toLocaleString()} lower
                       </span>
                     </div>
 

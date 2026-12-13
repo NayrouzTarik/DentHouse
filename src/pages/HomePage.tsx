@@ -95,7 +95,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
               </Link>
               , our{' '}
               <Link to="/packages" className="text-[#0284C7] font-semibold hover:underline">
-                fixed Marrakech dental packages
+                all-inclusive Marrakech dental packages
               </Link>{' '}
               and{' '}
               <Link to="/journey" className="text-[#0284C7] font-semibold hover:underline">
@@ -124,6 +124,158 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 2B. Starting Guide Packages & Zero-Risk Quote Funnel */}
+      <section className="py-12 sm:py-16 bg-white border-t border-slate-100">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+            <span className="text-xs font-bold tracking-widest text-[#0284C7] uppercase font-sans">
+              TRANSPARENT STARTING GUIDES · UK &amp; IRELAND
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mt-1.5">
+              Smile Makeovers Starting From £1,299
+            </h2>
+            <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Every smile is unique—our prices are starting guides, never rigid flat fees. Send 2 photos or submit a 60-second request to receive your exact tailored quote in GBP (£) or EUR (€) within 2 hours.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+            {/* Home Card 1: Composite Bonding */}
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/50 p-6 sm:p-7 flex flex-col justify-between hover:border-[#0284C7]/50 transition-all">
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#0284C7] bg-sky-50 px-2.5 py-1 rounded-md border border-sky-100">
+                    Zero Drilling · 1 Visit
+                  </span>
+                  <span className="text-xs font-semibold text-slate-500">1-Year Warranty</span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-serif font-bold text-slate-900 mt-3">
+                  Direct Composite Bonding
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                  Up to 20 teeth sculpted chairside in one visit · Optional 2-night stay &amp; VIP transfers
+                </p>
+
+                <div className="mt-4 pt-4 border-t border-slate-200/80 flex items-baseline justify-between gap-3">
+                  <div>
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">
+                      Starting from
+                    </span>
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-3xl font-extrabold text-slate-900 font-sans">£1,299</span>
+                      <span className="text-xs text-slate-500">(~€1,520)</span>
+                    </div>
+                    <span className="text-[11px] font-semibold text-emerald-700 block mt-0.5">
+                      Full Stay Package from £1,499
+                    </span>
+                  </div>
+                  <div className="text-right text-xs">
+                    <span className="text-slate-400 line-through block">UK £5,500–£7,500</span>
+                    <span className="text-[#0284C7] font-bold">Save up to 75%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-col sm:flex-row gap-2.5">
+                <a
+                  href={getWhatsAppUrl("Hello, I would like my exact tailored quote for Composite Bonding (starting from £1,299) at Dent House Marrakech.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 py-2.5 px-4 rounded-xl text-xs font-bold bg-[#0284C7] hover:bg-[#0369A1] text-white flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 fill-white/20" />
+                  <span>Get Exact Quote (WhatsApp)</span>
+                </a>
+                <Link
+                  to="/consultation?treatment=Composite%20Bonding%20(Up%20to%2020%20Teeth)"
+                  className="py-2.5 px-4 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:text-[#0284C7] hover:border-[#0284C7]/40 flex items-center justify-center gap-1 transition-all"
+                >
+                  <span>Online Form</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Home Card 2: E.max Veneers */}
+            <div className="rounded-2xl border-2 border-[#0284C7] bg-gradient-to-b from-sky-50/50 to-white p-6 sm:p-7 flex flex-col justify-between shadow-sm relative">
+              <div className="absolute -top-3 right-5 bg-[#0284C7] text-white text-[10px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full flex items-center gap-1">
+                <Sparkles className="w-3 h-3" />
+                <span>Most Popular</span>
+              </div>
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#0284C7] bg-white px-2.5 py-1 rounded-md border border-sky-100">
+                    4-Night Stay Included
+                  </span>
+                  <span className="text-xs font-semibold text-emerald-700">5-Year Warranty</span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-serif font-bold text-slate-900 mt-3">
+                  E.max Porcelain Veneers
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                  Handcrafted ceramic veneers (up to 20 teeth) · 4-night stay &amp; VIP chauffeur transfers
+                </p>
+
+                <div className="mt-4 pt-4 border-t border-sky-100 flex items-baseline justify-between gap-3">
+                  <div>
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">
+                      Starting from
+                    </span>
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-3xl font-extrabold text-[#0284C7] font-sans">£3,450</span>
+                      <span className="text-xs text-slate-500">(~€4,040)</span>
+                    </div>
+                    <span className="text-[11px] font-semibold text-emerald-700 block mt-0.5">
+                      Duo (-15%) &amp; Trio (-20%) rates available
+                    </span>
+                  </div>
+                  <div className="text-right text-xs">
+                    <span className="text-slate-400 line-through block">UK £11,000–£14,500</span>
+                    <span className="text-[#0284C7] font-bold">Save up to 70%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-col sm:flex-row gap-2.5">
+                <a
+                  href={getWhatsAppUrl("Hello, I would like my exact tailored quote for E.max Porcelain Veneers (starting from £3,450) at Dent House Marrakech.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 py-2.5 px-4 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 fill-white/20" />
+                  <span>Get Exact Quote (WhatsApp)</span>
+                </a>
+                <Link
+                  to="/consultation?treatment=E.max%20Porcelain%20Veneers%20(Set%20of%2020%20Teeth)"
+                  className="py-2.5 px-4 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:text-[#0284C7] hover:border-[#0284C7]/40 flex items-center justify-center gap-1 transition-all"
+                >
+                  <span>Online Form</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Risk-Reversal Value Strip */}
+          <div className="mt-6 max-w-5xl mx-auto rounded-2xl bg-slate-900 text-white px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-6 gap-y-2">
+              <span className="font-semibold text-sky-300">Zero-Risk Quote Promise:</span>
+              <span>✓ £0 upfront deposit to assess your case</span>
+              <span>✓ Pay only for the teeth you need</span>
+              <span>✓ 30-day quote lock before booking flights</span>
+            </div>
+            <Link
+              to="/calculator"
+              className="shrink-0 font-bold text-sky-300 hover:text-white flex items-center gap-1 transition-colors whitespace-nowrap"
+            >
+              <span>Customize Estimate</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </div>
       </section>
@@ -196,23 +348,30 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
             Start with a free WhatsApp smile assessment.
           </h2>
           <p className="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto">
-            Send close-up photos of your smile to receive a direct clinical evaluation, recommended options, and exact pricing before booking your trip.
+            Send close-up photos of your smile—or complete our 60-second online form—to receive a direct clinical evaluation, recommended options, and your exact tailored quote before booking your trip.
           </p>
           <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
-              href={getWhatsAppUrl("Hello, I would like to request a free smile assessment at Dent House Marrakech.")}
+              href={getWhatsAppUrl("Hello, I would like to request a free smile assessment and tailored quote at Dent House Marrakech.")}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-white bg-[#0284C7] hover:bg-[#0369A1] transition-all cursor-pointer shadow-md text-xs sm:text-sm"
             >
               <MessageCircle className="w-4 h-4 fill-white/20" />
-              <span>Book Free WhatsApp Consultation</span>
+              <span>Get Free WhatsApp Quote</span>
             </a>
+            <Link
+              to="/consultation"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-white bg-white/10 hover:bg-white/20 transition-all text-xs sm:text-sm border border-white/20"
+            >
+              <span>Request Quote Online</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
             <Link
               to="/packages"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-slate-200 hover:text-white bg-slate-800 hover:bg-slate-700 transition-all text-xs sm:text-sm border border-slate-700"
             >
-              <span>Explore All-Inclusive Packages</span>
+              <span>Packages From £1,299</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

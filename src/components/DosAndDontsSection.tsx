@@ -435,7 +435,7 @@ export const DosAndDontsSection: React.FC = () => {
                 City Center Advantage: Bring 2 Companions for £0 Extra!
               </span>
               <span className="text-slate-300">
-                Choose Mid-Level (£110) or Luxury (£180) city center stays and bring up to 2 companions to stay with you for completely FREE. Extra nights are 50% OFF!
+                Choose Mid-Level (from £110) or Luxury (from £180) city center stays and bring up to 2 companions to stay with you for completely FREE. Extra nights are 50% OFF!
               </span>
             </div>
           </div>

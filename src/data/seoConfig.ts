@@ -115,7 +115,7 @@ export const CLINIC_DENTIST_ENTITY = {
     itemListElement: [
       {
         '@type': 'Offer',
-        name: 'Composite Bonding Standard (Full Set of 20 Teeth)',
+        name: 'Composite Bonding Standard (Starting From £1,299 · Up to 20 Teeth)',
         itemOffered: {
           '@type': 'MedicalProcedure',
           name: 'Direct Composite Bonding (Set of 20 Teeth)',
@@ -123,13 +123,16 @@ export const CLINIC_DENTIST_ENTITY = {
             'Direct high-grade aesthetic composite resin sculpting chairside in Marrakech for up to 20 teeth. Zero drilling of healthy natural enamel, 1-year warranty, and complimentary 6-month review.',
           procedureType: 'NoninvasiveProcedure',
         },
-        price: '1299',
-        priceCurrency: 'GBP',
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          minPrice: '1299',
+          priceCurrency: 'GBP',
+        },
         availability: 'https://schema.org/InStock',
       },
       {
         '@type': 'Offer',
-        name: 'Composite Bonding Full Package with 2-Night Luxury Stay',
+        name: 'Composite Bonding Full Package with 2-Night Luxury Stay (Starting From £1,499)',
         itemOffered: {
           '@type': 'MedicalProcedure',
           name: 'Composite Bonding Package with 2-Night Luxury Stay & VIP Transfers',
@@ -137,13 +140,16 @@ export const CLINIC_DENTIST_ENTITY = {
             'Full set composite bonding (up to 20 teeth) with 2 nights luxury accommodation in Marrakech, all private chauffeur airport & clinic transfers, and 1-year warranty. Flights arranged independently.',
           procedureType: 'NoninvasiveProcedure',
         },
-        price: '1499',
-        priceCurrency: 'GBP',
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          minPrice: '1499',
+          priceCurrency: 'GBP',
+        },
         availability: 'https://schema.org/InStock',
       },
       {
         '@type': 'Offer',
-        name: 'E.max Porcelain Veneers (Set of 20 Teeth)',
+        name: 'E.max Porcelain Veneers (Starting From £3,450 · Set of 20 Teeth)',
         itemOffered: {
           '@type': 'MedicalProcedure',
           name: 'Handcrafted E.max Porcelain Veneers Package',
@@ -151,8 +157,11 @@ export const CLINIC_DENTIST_ENTITY = {
             'Handcrafted E.max porcelain veneers with bespoke smile design and shade matching, 4 nights luxury stay, private transfers, and 5-year replacement warranty. Flights arranged independently.',
           procedureType: 'NoninvasiveProcedure',
         },
-        price: '3450',
-        priceCurrency: 'GBP',
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          minPrice: '3450',
+          priceCurrency: 'GBP',
+        },
         availability: 'https://schema.org/InStock',
       },
     ],
@@ -190,7 +199,7 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
     path: '/',
     title: 'Composite Bonding & E.max Veneers Marrakech | Dent House',
     description:
-      'Luxury composite bonding (£1,299) & E.max veneers (£3,450) in Marrakech, Morocco. Save 70% vs UK prices with hotel & VIP transfers. Free WhatsApp quote.',
+      'Composite bonding from £1,299 & E.max veneers from £3,450 in Marrakech, Morocco. Save up to 70% vs UK fees with stay & VIP transfers. Free smile quote.',
     canonicalUrl: `${SITE_URL}/`,
     robots: DEFAULT_ROBOTS,
     schemaData: {
@@ -261,7 +270,7 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
           '@id': `${SITE_URL}/packages#webpage`,
           name: 'Marrakech Smile Makeover Packages & Prices (UK vs. Morocco)',
           description:
-            'Fixed-price Marrakech smile makeover packages in GBP (£) and EUR (€) comparing UK and Ireland private dental prices with Dent House Marrakech.',
+            'Starting-from Marrakech smile makeover packages in GBP (£) and EUR (€) comparing UK and Ireland private dental prices with Dent House Marrakech.',
           url: `${SITE_URL}/packages`,
           mainEntity: CLINIC_DENTIST_ENTITY.hasOfferCatalog,
         },
@@ -358,7 +367,7 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
           '@id': `${SITE_URL}/calculator#webapp`,
           name: 'Composite Bonding & E.max Veneers Cost Calculator',
           description:
-            'Interactive smile makeover price calculator for Marrakech composite bonding and E.max porcelain veneers in GBP (£) and EUR (€), including solo, duo (-15%), and trio (-20%) packages.',
+            'Interactive smile makeover estimate calculator for Marrakech composite bonding and E.max porcelain veneers in GBP (£) and EUR (€), including solo, duo (-15%), and trio (-20%) packages.',
           url: `${SITE_URL}/calculator`,
           applicationCategory: 'HealthApplication',
           operatingSystem: 'Web',

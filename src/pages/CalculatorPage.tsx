@@ -28,13 +28,13 @@ export const CalculatorPage: React.FC<CalculatorPageProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="max-w-3xl">
           <span className="text-xs font-bold tracking-widest text-[#0284C7] uppercase font-sans">
-            PRICE CALCULATOR · GBP (£) &amp; EUR (€)
+            STARTING ESTIMATE CALCULATOR · GBP (£) &amp; EUR (€)
           </span>
           <h1 className="text-3xl sm:text-5xl font-serif font-bold text-slate-900 mt-2 tracking-tight">
             Composite Bonding &amp; E.max Veneers Cost Calculator
           </h1>
           <p className="mt-3 text-base sm:text-lg text-slate-600 leading-relaxed">
-            Customize your dental treatment, party size, Marrakech central stay, and private excursions to calculate your exact investment in GBP (£)—with indicative EUR (€) conversion (~1.17x) for Irish and European patients.
+            Customize your dental treatment, party size, Marrakech central stay, and private excursions to see your starting estimate in GBP (£)—with indicative EUR (€) conversion (~1.17x) before your free tailored doctor quote.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3 text-xs font-semibold text-slate-700">
@@ -52,7 +52,7 @@ export const CalculatorPage: React.FC<CalculatorPageProps> = ({
             </span>
           </div>
           <p className="mt-3 text-xs text-slate-500">
-            Travelling from Ireland or the Eurozone? £1,299 ≈ €1,520 · £1,499 ≈ €1,755 · £3,450 ≈ €4,040. Payment is accepted in GBP, EUR, or MAD.
+            Travelling from Ireland or the Eurozone? Starting from £1,299 ≈ €1,520 · From £1,499 ≈ €1,755 · From £3,450 ≈ €4,040. Payment is accepted in GBP, EUR, or MAD.
           </p>
         </div>
       </div>
@@ -70,15 +70,15 @@ export const CalculatorPage: React.FC<CalculatorPageProps> = ({
         </h2>
         <div className="mt-4 space-y-3 text-sm text-slate-600 leading-relaxed">
           <p>
-            Every estimate calculated above reflects transparent, all-inclusive clinical care at Dent House Marrakech with zero hidden laboratory surcharges. Whether you select{' '}
+            Every starting estimate calculated above reflects transparent guide pricing at Dent House Marrakech with zero hidden laboratory surcharges—and your final tailored quote is confirmed free after clinical review. Whether you select{' '}
             <Link to="/treatments#composite-bonding" className="text-[#0284C7] font-semibold hover:underline">
               20-tooth Direct Composite Bonding
             </Link>{' '}
-            (from £1,299 / ~€1,520 treatment-only or £1,499 / ~€1,755 with a 2-night central stay) or{' '}
+            (starting from £1,299 / ~€1,520 treatment-only or from £1,499 / ~€1,755 with a 2-night central stay) or{' '}
             <Link to="/treatments#emax-veneers" className="text-[#0284C7] font-semibold hover:underline">
               handcrafted E.max Porcelain Veneers
             </Link>{' '}
-            (from £3,450 / ~€4,040 with a 4-night luxury stay), your clinical fee covers bespoke smile design and shade matching, high-grade aesthetic materials, and your written UK &amp; Ireland Clinical Passport.
+            (starting from £3,450 / ~€4,040 with a 4-night luxury stay), your clinical fee covers bespoke smile design and shade matching, high-grade aesthetic materials, and your written UK &amp; Ireland Clinical Passport.
           </p>
           <p>
             Patients travelling with a partner or friends unlock automatic group savings: our <strong>Solo packages</strong> include a private central Marrakech suite and round-trip Mercedes airport and clinic chauffeur transfers, while <strong>Duo packages (2 patients)</strong> apply an instant <strong>15% discount</strong> on treatment fees and <strong>Trio packages (3 patients)</strong> apply a <strong>20% group discount</strong> alongside shared multi-room accommodation. Flights from London, Manchester, Birmingham, Bristol, Cardiff, or Dublin are booked independently to let you pick the best fares.
@@ -89,7 +89,7 @@ export const CalculatorPage: React.FC<CalculatorPageProps> = ({
             to="/packages"
             className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0284C7] hover:underline"
           >
-            <span>Compare all fixed GBP &amp; EUR packages</span>
+            <span>Compare all packages from £1,299</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
           <span className="text-slate-300">·</span>

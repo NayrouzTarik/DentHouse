@@ -31,16 +31,16 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
           : 'Trio (3 patients - 20% discount)';
       const stayText = prefilledPlan.stay || 'City Center Residence';
       const priceText = prefilledPlan.perPersonPrice
-        ? `£${prefilledPlan.perPersonPrice.toLocaleString()} / person`
+        ? `Starting from £${prefilledPlan.perPersonPrice.toLocaleString()} / person`
         : '';
 
       const planMessage = [
         "Hi Dent House Marrakech, I'd like to book a free consultation with my custom plan:",
         ``,
-        `• Treatment: ${treatmentName} (20 teeth)`,
+        `• Treatment: ${treatmentName} (Up to 20 teeth)`,
         `• Party: ${partyText}`,
         `• Stay: ${stayText} (${prefilledPlan.nights || 2} nights)`,
-        priceText ? `• Estimated Price: ${priceText}` : '',
+        priceText ? `• Starting Guide Estimate: ${priceText}` : '',
         `• Private Chauffeur: All 4 transfers included`,
         ``,
         'Could you please confirm available dates and earliest appointments?',

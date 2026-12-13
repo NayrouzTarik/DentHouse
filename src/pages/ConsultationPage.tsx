@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   MapPin,
   MessageCircle,
@@ -27,16 +27,55 @@ interface ConsultationPageProps {
 }
 
 export const ConsultationPage: React.FC<ConsultationPageProps> = () => {
+  const [searchParams] = useSearchParams();
+  const initialTreatmentParam = searchParams.get('treatment') || '';
+  const initialPartyParam = searchParams.get('party') || '';
+  const initialPackageParam = searchParams.get('package') || '';
+  const initialEstimateParam = searchParams.get('estimate') || '';
+
+  const validTreatments = [
+    'Composite Bonding (Up to 20 Teeth)',
+    'E.max Porcelain Veneers (Set of 20 Teeth)',
+    'Both / Compare Bonding & Veneers',
+    'Custom treatment',
+  ];
+
+  const mappedTreatment = validTreatments.includes(initialTreatmentParam)
+    ? initialTreatmentParam
+    : '';
+
+  const mappedPatients =
+    initialPartyParam === 'duo'
+      ? '2 (Duo - 15% discount)'
+      : initialPartyParam === 'trio'
+      ? '3 (Trio - 20% discount)'
+      : '1 (Solo)';
+
+  const prefilledNote = initialPackageParam
+    ? `Package interest: ${initialPackageParam}${initialEstimateParam ? ` (Starting guide: From £${initialEstimateParam}/person)` : ''}. Please confirm my exact tailored quote and available dates.`
+    : '';
+
   const [formData, setFormData] = useState({
     fullName: '',
     phone: '',
     email: '',
-    treatment: '',
+    treatment: mappedTreatment,
     travelDates: '',
-    patients: '1 (Solo)',
-    message: '',
+    patients: mappedPatients,
+    message: prefilledNote,
     consent: false,
   });
+
+  useEffect(() => {
+    if (mappedTreatment || initialPackageParam || initialPartyParam) {
+      setFormData((prev) => ({
+        ...prev,
+        treatment: mappedTreatment || prev.treatment,
+        patients: initialPartyParam ? mappedPatients : prev.patients,
+        message: prefilledNote || prev.message,
+      }));
+    }
+  }, [mappedTreatment, initialPackageParam, initialPartyParam, mappedPatients, prefilledNote]);
 
   const [customTreatment, setCustomTreatment] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -149,12 +188,29 @@ I would like to share photos of my smile for a clinical assessment.`;
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Page Header */}
           <div className="max-w-3xl mb-10">
+            <span className="text-xs font-bold tracking-widest text-[#0284C7] uppercase font-sans block mb-2">
+              FREE TAILORED QUOTE &amp; CLINICAL ASSESSMENT
+            </span>
             <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight">
-              Book your consultation
+              Get your exact smile quote &amp; book your consultation
             </h1>
             <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
-              Tell us a little about what you&apos;re looking for. We only ask for what we need to reply.
+              Tell us what you&apos;re looking for and receive your personalised smile plan and exact GBP/EUR quote within 2 hours — with zero deposit and zero obligation.
             </p>
+            <div className="mt-4 flex flex-wrap gap-2.5 text-xs font-semibold text-slate-700">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-2xs">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                <span>£0 deposit to get assessed</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-2xs">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                <span>Direct reply within 2 hours</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-2xs">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                <span>30-day direct clinic quote lock</span>
+              </span>
+            </div>
           </div>
 
           {/* Main Grid: Form Left (7 cols on lg), Clinic Details Right (5 cols on lg) */}
@@ -553,7 +609,7 @@ I would like to share photos of my smile for a clinical assessment.`;
                     <div>
                       <div className="font-semibold text-slate-900">Personalized Quote &amp; Advice</div>
                       <p className="text-slate-600 mt-0.5 leading-relaxed">
-                        Within 2 hours, we provide transparent fixed package pricing in GBP (£) and EUR (€) with zero hidden fees.
+                        Within 2 hours, we provide your personalised smile plan and exact tailored quote in GBP (£) and EUR (€) with zero hidden fees.
                       </p>
                     </div>
                   </div>
