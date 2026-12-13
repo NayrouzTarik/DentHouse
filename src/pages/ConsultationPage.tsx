@@ -583,7 +583,12 @@ I would like to share photos of my smile for a clinical assessment.`;
                         )}
                       </div>
                       <p className="text-[11px] text-slate-500 mt-1">
-                        {tr('International patient support available 7 days a week.', 'Wsparcie dla pacjentów 7 dni w tygodniu.', 'Support patients internationaux 7j/7.', 'Soporte al paciente internacional 7 días a la semana.')}{' '}
+                        {tr(
+                          'International patient support available 7 days a week — exceptions can be made for specific needs and weekend appointments.',
+                          'Wsparcie 7 dni w tygodniu — w szczególnych sytuacjach możliwe są wyjątki i wizyty w weekendy.',
+                          'Support disponible 7j/7 — des exceptions sont possibles pour les demandes particulières ou le week-end.',
+                          'Soporte los 7 días — hacemos excepciones para necesidades específicas y citas en fin de semana.'
+                        )}{' '}
                         <a
                           href={getWhatsAppUrl("Hello, I have a special-case or urgent scheduling request for Dent House Marrakech.")}
                           target="_blank"

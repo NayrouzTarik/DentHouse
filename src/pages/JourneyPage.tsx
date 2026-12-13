@@ -106,8 +106,8 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
       src: '/images/cabinet/docteur_patient.png',
       width: 886,
       height: 1600,
-      title: 'Gentle Chairside Treatment',
-      subtitle: 'Precision cosmetic care and gentle chairside treatment by our experienced aesthetic dentist',
+      title: 'Gentle, Comfortable Treatment',
+      subtitle: 'Precision cosmetic care and gentle chairside treatment by our experienced team of aesthetic dentists',
       tag: 'Chairside Care',
       focalPoint: { x: 0.5, y: 0.45 },
     },
@@ -294,10 +294,20 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
                   Master Cosmetic Dentists & Precision Digital Suites
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Led by Dr Mouad, our cosmetic dental surgeons specialize in minimally invasive smile transformations, with specialized post-graduate training and over a decade of aesthetic expertise. Every procedure is tailored to your unique facial features and natural tooth dynamics.
+                  {tr(
+                    'Led by Dr. Mouad, our team of cosmetic dental surgeons specializes in minimally invasive smile transformations tailored to your unique facial features and natural tooth anatomy.',
+                    'Nasz zespół stomatologów estetycznych pod kierunkiem dr Mouada specjalizuje się w minimalnie inwazyjnych metamorfozach uśmiechu dopasowanych do anatomii Twoich zębów i twarzy.',
+                    'Sous la direction du Dr Mouad, notre équipe de dentistes esthétiques est spécialisée dans les transformations douces adaptées à vos traits et à l’anatomie de vos dents.',
+                    'Bajo la dirección del Dr. Mouad, nuestro equipo de dentistas estéticos se especializa en transformaciones mínimamente invasivas adaptadas a tus rasgos faciales.'
+                  )}
                 </p>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Inside our modern operatory, we use bespoke smile design and shade matching to map your bite and proportions with precision. Experience gentle care, comfortable treatment protocols, and high-grade aesthetic materials.
+                  {tr(
+                    'Inside our modern operatory, we use bespoke smile design and shade matching to map your bite and proportions with precision. Experience gentle, comfortable treatment and high-grade aesthetic materials.',
+                    'W naszym nowoczesnym gabinecie projektujemy uśmiech i dobieramy odcień z wysoką precyzją, zapewniając delikatne, komfortowe leczenie i najwyższej jakości materiały.',
+                    'Dans nos salles de soins modernes, nous concevons votre sourire avec précision tout en garantissant un traitement doux et confortable.',
+                    'En nuestras modernas clínicas diseñamos tu sonrisa con precisión, ofreciendo un tratamiento suave, cómodo y con materiales estéticos de alta calidad.'
+                  )}
                 </p>
                 <div className="grid grid-cols-2 gap-2.5 pt-2">
                   <div className="flex items-center gap-2 text-xs font-medium text-slate-700">
@@ -310,7 +320,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
                   </div>
                   <div className="flex items-center gap-2 text-xs font-medium text-slate-700">
                     <CheckCircle2 className="w-4 h-4 text-[#0284C7] shrink-0" />
-                    <span>Painless, Gentle Clinical Care</span>
+                    <span>Gentle, Comfortable Treatment</span>
                   </div>
                   <div className="flex items-center gap-2 text-xs font-medium text-slate-700">
                     <CheckCircle2 className="w-4 h-4 text-[#0284C7] shrink-0" />
@@ -324,7 +334,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
                 <div className="relative rounded-2xl overflow-hidden shadow-lg border border-slate-200 aspect-4/3 sm:aspect-16/10 group">
                   <ProtectedImage
                     src="/images/cabinet/docteur_patient.png"
-                    alt="Dr. Mouad performing gentle chairside cosmetic bonding treatment at Dent House Marrakech"
+                    alt="Cosmetic dentist performing gentle, comfortable chairside treatment at Dent House Marrakech"
                     width={886}
                     height={1600}
                     focalPoint={{ x: 0.5, y: 0.45 }}
@@ -336,10 +346,10 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none z-10" />
                   <div className="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between text-white text-xs pointer-events-none">
                     <span className="font-semibold bg-slate-950/60 backdrop-blur-xs px-2.5 py-1 rounded-lg">
-                      Gentle Chairside Treatment
+                      Gentle, Comfortable Treatment
                     </span>
                     <span className="text-[11px] font-bold text-sky-300 bg-slate-950/60 backdrop-blur-xs px-2.5 py-1 rounded-lg">
-                      Expert Aesthetic Dentist
+                      Cosmetic Dental Team
                     </span>
                   </div>
                 </div>
@@ -522,8 +532,12 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
                 {tr('Meet Dr. Mouad & Our Clinical Standards in Marrakech', 'Poznaj dr Mouada i Nasze Standardy Kliniczne', 'Le Dr Mouad & Nos Standards Cliniques à Marrakech', 'El Dr. Mouad y Nuestros Estándares Clínicos')}
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Your dental transformation is led personally by <strong className="text-slate-900">Dr. Mouad</strong>, a licensed cosmetic dental surgeon registered with the{' '}
-                <strong className="text-slate-900">Ordre National des Médecins Dentistes du Maroc</strong>. Every smile makeover follows conservative European prosthodontic principles—protecting healthy tooth structure while delivering natural shade translucency.
+                {tr(
+                  'Your treatment is led by Dr. Mouad, a licensed cosmetic dental surgeon registered with the Ordre National des Médecins Dentistes du Maroc, working with a team of experienced dentists at Dent House. Every smile makeover follows conservative principles that protect healthy tooth structure and deliver a natural result. Before you travel, we tell you which dentist will treat you.',
+                  'Twoim leczeniem kieruje dr Mouad, licencjonowany stomatolog estetyczny zarejestrowany w Ordre National des Médecins Dentistes du Maroc, współpracujący z zespołem doświadczonych lekarzy w Dent House. Każda metamorfoza uśmiechu opiera się na zasadach ochrony zdrowej struktury zęba. Przed podróżą informujemy Cię, który lekarz będzie prowadził Twój zabieg.',
+                  'Votre traitement est dirigé par le Dr Mouad, chirurgien-dentiste esthétique diplômé inscrit à l’Ordre National des Médecins Dentistes du Maroc, entouré d’une équipe de dentistes expérimentés chez Dent House. Chaque soin respecte la structure saine de vos dents pour un rendu naturel. Avant votre voyage, nous vous confirmons le praticien qui vous prendra en charge.',
+                  'Tu tratamiento está dirigido por el Dr. Mouad, odontólogo estético colegiado en la Ordre National des Médecins Dentistes du Maroc, junto con un equipo de dentistas experimentados en Dent House. Cada diseño de sonrisa protege la estructura dental sana. Antes de viajar, te confirmamos qué dentista realizará tu tratamiento.'
+                )}
               </p>
             </div>
             <div className="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs space-y-1.5 w-full sm:w-auto sm:min-w-[240px]">
@@ -562,10 +576,15 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
               <div className="flex items-center gap-2 text-[#0284C7] font-bold text-xs uppercase tracking-wider">
                 <Clock className="w-4 h-4" />
-                <span>Zero Aggressive Shaving Policy</span>
+                <span>{tr('Enamel Preservation Approach', 'Ochrona Zdrowego Szkliwa', 'Préservation de l’Émail Sain', 'Preservación del Esmalte Sano')}</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                We reject &ldquo;Turkey teeth&rdquo; peg-crown preparation. Direct bonding requires zero enamel drilling, and E.max veneers preserve natural enamel with sub-0.3 mm prep.
+                {tr(
+                  'We protect healthy enamel: direct bonding needs no enamel drilling, and E.max veneers use minimal preparation.',
+                  'Chronimy zdrowe szkliwo: bonding bezpośredni nie wymaga wiercenia, a licówki E.max wykorzystują minimalną preparację.',
+                  'Nous préservons l’émail sain : le composite bonding ne nécessite aucun fraisage et les facettes E.max recourent à une préparation minimale.',
+                  'Protegemos el esmalte sano: el composite bonding no requiere taladrado y las carillas E.max utilizan preparación mínima.'
+                )}
               </p>
             </div>
           </div>

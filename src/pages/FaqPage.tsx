@@ -109,7 +109,12 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onOpenConsultation }) => {
                 </div>
               </div>
               <div className="mt-6 space-y-2 text-xs text-slate-500">
-                <p>{tr('International patient support available 7 days a week on WhatsApp.', 'Wsparcie dla pacjentów 7 dni w tygodniu na WhatsApp.', 'Support international disponible 7j/7 sur WhatsApp.', 'Soporte internacional disponible 7 días por WhatsApp.')}</p>
+                <p>{tr(
+                  'International patient support available 7 days a week on WhatsApp — we can make exceptions for clients with specific needs or weekend schedules.',
+                  'Wsparcie dla pacjentów 7 dni w tygodniu na WhatsApp — w szczególnych przypadkach możemy zorganizować wyjątkowe terminy, także w weekendy.',
+                  'Support patients internationaux 7j/7 sur WhatsApp — des exceptions sont possibles pour les demandes particulières ou le week-end.',
+                  'Soporte internacional 7 días por WhatsApp — podemos hacer excepciones para casos específicos o citas en fin de semana.'
+                )}</p>
                 <a
                   href={getWhatsAppUrl("Hello, I have an urgent or special-case appointment request for Dent House Marrakech (including Sunday/flexible scheduling).")}
                   target="_blank"

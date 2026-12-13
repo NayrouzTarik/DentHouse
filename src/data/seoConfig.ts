@@ -281,7 +281,7 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
     path: '/journey',
     title: 'Dental Tourism Morocco: International Patients | Dent House',
     description:
-      'Plan your 2-to-4 day dental trip to Marrakech. Direct flights from Europe, Poland, UK, Spain, Italy & USA connections, VIP airport chauffeur & stays.',
+      'Plan your dental trip to Marrakech: easy connections from Europe, the UK & North America, registered cosmetic dentists, airport transfers & stays.',
     canonicalUrl: `${SITE_URL}/journey`,
     robots: DEFAULT_ROBOTS,
     breadcrumbName: 'Journey & Clinic',
@@ -294,7 +294,7 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
           '@id': `${SITE_URL}/journey#webpage`,
           name: 'Dental Tourism in Marrakech for International Patients',
           description:
-            'Step-by-step international dental travel guide to Marrakech including European & global flight connections, Dr. Mouad clinical credentials, VIP airport chauffeur transfers, and central stays.',
+            'International dental travel guide to Marrakech including easy connections from Europe, the UK and North America, our cosmetic dental team led by Dr. Mouad, airport chauffeur transfers, and central stays.',
           url: `${SITE_URL}/journey`,
           about: { '@id': `${SITE_URL}/#dentist` },
           reviewedBy: { '@id': `${SITE_URL}/#dr-mouad` },

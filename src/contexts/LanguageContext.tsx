@@ -137,11 +137,11 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
 
     'consultation.eyebrow': 'FREE TAILORED QUOTE & CLINICAL ASSESSMENT',
     'consultation.title': 'Get your exact smile quote & book your consultation',
-    'consultation.specialCases': 'Special cases? Click on WhatsApp →',
+    'consultation.specialCases': 'Exceptions can be made for special cases and weekends — click WhatsApp →',
 
     'faqs.eyebrow': 'PATIENT INFORMATION · INTERNATIONAL',
     'faqs.title': 'Composite Bonding, E.max Veneers & Dental Tourism FAQ',
-    'faqs.specialCases': 'Special cases & Sunday requests? Click here for WhatsApp →',
+    'faqs.specialCases': 'Special cases or weekend appointments? Exceptions available on WhatsApp →',
   },
 
   pl: {
@@ -518,11 +518,11 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
 
     'consultation.eyebrow': 'PRESUPUESTO GRATIS Y VALORACIÓN CLÍNICA',
     'consultation.title': 'Obtén tu presupuesto exacto y reserva tu consulta',
-    'consultation.specialCases': '¿Casos especiales o urgencias? Clic en WhatsApp →',
+    'consultation.specialCases': 'Hacemos excepciones para casos especiales y fines de semana — clic en WhatsApp →',
 
     'faqs.eyebrow': 'INFORMACIÓN PARA PACIENTES · INTERNACIONAL',
     'faqs.title': 'Preguntas Frecuentes · Bonding y Carillas en Marruecos',
-    'faqs.specialCases': '¿Casos especiales o citas en domingo? Clic en WhatsApp →',
+    'faqs.specialCases': '¿Casos especiales o citas en fin de semana? Excepciones disponibles en WhatsApp →',
   },
 };
 

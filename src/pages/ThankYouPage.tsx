@@ -76,7 +76,7 @@ export const ThankYouPage: React.FC<ThankYouPageProps> = ({ onOpenConsultation }
                 1
               </div>
               <div className="text-sm">
-                <strong className="text-slate-900 block font-semibold">Clinical Review by Dr Mouad</strong>
+                <strong className="text-slate-900 block font-semibold">Clinical Review by Our Dental Team</strong>
                 <span className="text-slate-600 text-xs sm:text-sm">Our aesthetic dentists inspect your teeth photos, symmetry, and treatment goals.</span>
               </div>
             </div>

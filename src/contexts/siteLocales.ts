@@ -13,8 +13,8 @@ const FAQS_LOCALIZED: Record<Exclude<LanguageCode, 'en'>, FaqItem[]> = {
       a: 'Tak. W Dent House Marrakech wszystkie zabiegi wykonują licencjonowani lekarze dentyści zarejestrowani w Ordre National des Médecins Dentistes du Maroc, zgodnie z rygorystycznymi międzynarodowymi standardami higieny. Stosujemy wyłącznie wysokiej klasy kompozyt estetyczny oraz ręcznie wykonywane licówki porcelanowe E.max wraz z indywidualnym projektowaniem uśmiechu.'
     },
     {
-      q: 'Czy szlifujecie zdrowe zęby ("tureckie zęby")?',
-      a: 'Nigdy. Stanowczo odrzucamy agresywne piłowanie zdrowych zębów pod korony. Nasz Direct Composite Bonding nie wymaga żadnego wiercenia ani szlifowania zdrowego szkliwa. W przypadku ręcznie wykonanych licówek E.max stosujemy konserwatywną preparację (zwykle 0,2–0,3 mm w obrębie szkliwa), aby chronić żywotność zęba.'
+      q: 'Czy szlifujecie zdrowe zęby przed bondingiem lub licówkami?',
+      a: 'Nigdy. Chronimy zdrowe szkliwo: nasz Direct Composite Bonding nie wymaga żadnego wiercenia ani szlifowania zdrowego szkliwa, a w przypadku ręcznie wykonanych licówek E.max stosujemy minimalną, konserwatywną preparację (zwykle 0,2–0,3 mm w obrębie szkliwa), aby chronić żywotność zęba.'
     },
     {
       q: 'Ile kosztuje pełny zestaw bondingu lub licówek E.max w Marrakeszu?',
@@ -22,7 +22,7 @@ const FAQS_LOCALIZED: Record<Exclude<LanguageCode, 'en'>, FaqItem[]> = {
     },
     {
       q: 'Ile nocy muszę spędzić w Marrakeszu przy przylocie z zagranicy?',
-      a: 'Bonding kompozytowy kończymy podczas jednej wizyty w ramach 2-nocnego pobytu. Ręcznie wykonywane licówki E.max wymagają 4 nocy, aby przeprowadzić projekt uśmiechu, warstwową ceramikę w laboratorium, przymiarkę i końcowe osadzenie. Bezpośrednie loty do Marrakeszu (RAK) odbywają się codziennie z Polski, Wielkiej Brytanii, Europy i USA.'
+      a: 'Bonding kompozytowy kończymy podczas jednej wizyty w ramach 2-nocnego pobytu. Ręcznie wykonywane licówki E.max wymagają 4 nocy, aby przeprowadzić projekt uśmiechu, warstwową ceramikę w laboratorium, przymiarkę i końcowe osadzenie. Codzienne bezpośrednie loty z Europy i Wielkiej Brytanii oraz wygodne połączenia z Europy, Wielkiej Brytanii i Ameryki Północnej docierają do Marrakeszu (RAK).'
     },
     {
       q: 'Jak naturalne i trwałe są bonding oraz licówki porcelanowe E.max?',
@@ -63,8 +63,8 @@ const FAQS_LOCALIZED: Record<Exclude<LanguageCode, 'en'>, FaqItem[]> = {
       a: "Oui. Chez Dent House Marrakech, tous les soins esthétiques sont réalisés par des chirurgiens-dentistes diplômés inscrits à l'Ordre National des Médecins Dentistes du Maroc, selon des protocoles d'hygiène internationaux stricts. Nous utilisons uniquement des résines composites esthétiques haut de gamme et des facettes en porcelaine E.max façonnées à la main."
     },
     {
-      q: 'Taillez-vous les dents saines (« dents de Turquie ») ?',
-      a: 'Jamais. Nous refusons catégoriquement le meulage agressif des dents saines en moignons. Le Composite Bonding Direct ne nécessite aucun fraisage ni abrasion de l’émail sain. Pour les facettes E.max artisanales, une préparation ultra-conservatrice (0,2 à 0,3 mm dans l’émail uniquement) préserve la vitalité naturelle de vos dents.'
+      q: 'Taillez-vous les dents saines pour les facettes ou le bonding ?',
+      a: 'Jamais. Nous protégeons l’émail sain : le Composite Bonding Direct ne nécessite aucun fraisage de l’émail, et nos facettes E.max artisanales utilisent une préparation minimale et conservatrice (0,2 à 0,3 mm dans l’émail uniquement) pour préserver la vitalité naturelle de vos dents.'
     },
     {
       q: 'Quel est le tarif d’un traitement complet Composite Bonding ou facettes E.max à Marrakech ?',
@@ -72,7 +72,7 @@ const FAQS_LOCALIZED: Record<Exclude<LanguageCode, 'en'>, FaqItem[]> = {
     },
     {
       q: 'Combien de nuits faut-il rester à Marrakech depuis l’étranger ?',
-      a: 'Le Composite Bonding est achevé en une seule séance clinique lors d’un séjour de 2 nuits. Les facettes en porcelaine E.max demandent 4 nuits pour le design du sourire, le travail artisanal de céramique, l’essayage et la pose finale. Des vols directs arrivent chaque jour à Marrakech (RAK) depuis l’Europe, les États-Unis et le Royaume-Uni.'
+      a: 'Le Composite Bonding est achevé en une seule séance clinique lors d’un séjour de 2 nuits. Les facettes en porcelaine E.max demandent 4 nuits pour le design du sourire, le travail artisanal de céramique, l’essayage et la pose finale. Des vols directs européens et britanniques ainsi que des connexions faciles depuis l’Europe, le Royaume-Uni et l’Amérique du Nord arrivent chaque jour à Marrakech (RAK).'
     },
     {
       q: 'Les résultats du composite bonding et des facettes E.max sont-ils naturels et durables ?',
@@ -113,8 +113,8 @@ const FAQS_LOCALIZED: Record<Exclude<LanguageCode, 'en'>, FaqItem[]> = {
       a: 'Sí. En Dent House Marrakech todos los tratamientos los realizan dentistas estéticos colegiados en la Ordre National des Médecins Dentistes du Maroc siguiendo estrictos estándares internacionales de higiene. Usamos resina compuesta estética de alta gama y carillas artesanales E.max con diseño digital de sonrisa.'
     },
     {
-      q: '¿Talláis o desgastáis dientes sanos ("dientes de Turquía")?',
-      a: 'Nunca. Rechazamos por completo el limado agresivo de dientes sanos. Nuestro Composite Bonding Directo no requiere ningún taladrado del esmalte sano. Para las carillas de porcelana E.max usamos preparación ultraconservadora (0,2–0,3 mm solo en esmalte) para proteger la vitalidad dental.'
+      q: '¿Talláis o desgastáis dientes sanos para carillas o bonding?',
+      a: 'Nunca. Protegemos el esmalte sano: nuestro Composite Bonding Directo no requiere ningún taladrado del esmalte, y las carillas de porcelana E.max utilizan una preparación mínima y conservadora (0,2–0,3 mm solo en esmalte) para proteger la vitalidad dental.'
     },
     {
       q: '¿Cuánto cuesta un juego completo de bonding o carillas E.max en Marrakech?',
@@ -122,7 +122,7 @@ const FAQS_LOCALIZED: Record<Exclude<LanguageCode, 'en'>, FaqItem[]> = {
     },
     {
       q: '¿Cuántas noches necesito en Marrakech al viajar desde el extranjero?',
-      a: 'El Composite Bonding se completa en 1 visita clínica durante una estancia de 2 noches. Las carillas artesanales de porcelana E.max requieren 4 noches para diseño de sonrisa, cerámica de laboratorio, prueba y cementado final. Hay vuelos diarios a Marrakech (RAK) desde España, Europa, Reino Unido y EE. UU.'
+      a: 'El Composite Bonding se completa en 1 visita clínica durante una estancia de 2 noches. Las carillas artesanales de porcelana E.max requieren 4 noches para diseño de sonrisa, cerámica de laboratorio, prueba y cementado final. Hay vuelos directos en Europa y Reino Unido y conexiones cómodas desde Europa, Reino Unido y Norteamérica a Marrakech (RAK).'
     },
     {
       q: '¿Qué tan naturales y duraderos son el bonding y las carillas E.max?',

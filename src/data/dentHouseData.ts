@@ -1125,8 +1125,8 @@ export const FAQS = [
     a: 'Yes. At Dent House Marrakech, all cosmetic dentistry is performed by licensed specialists registered with the Ordre National des Médecins Dentistes du Maroc, following strict international hygiene and clinical standards. We exclusively use high-grade aesthetic composite resin and handcrafted E.max porcelain veneers alongside bespoke smile design and shade matching.'
   },
   {
-    q: "Do you shave down healthy teeth ('Turkey teeth')?",
-    a: 'Never. We strictly refuse aggressive "shark-tooth" crown filing of healthy teeth. Our Direct Composite Bonding requires zero drilling or shaving of natural tooth enamel. For handcrafted E.max porcelain veneers, we use conservative, minimally invasive preparation (typically 0.2–0.3 mm within enamel only) to preserve long-term tooth vitality and nerve health.'
+    q: 'Do you shave down healthy teeth for veneers or bonding?',
+    a: 'Never. We protect healthy enamel: direct composite bonding requires zero enamel drilling, and handcrafted E.max porcelain veneers use minimal, conservative preparation (typically 0.2–0.3 mm within enamel only) to preserve long-term tooth vitality and nerve health.'
   },
   {
     q: 'How much is a full set of composite bonding or E.max veneers in Marrakech?',
@@ -1134,7 +1134,7 @@ export const FAQS = [
   },
   {
     q: 'How many nights do I need in Marrakech when flying from abroad?',
-    a: 'Direct Composite Bonding is completed in a single clinical visit during a 2-night stay in Marrakech. Handcrafted E.max Porcelain Veneers require a 4-night stay to allow for bespoke smile design, custom ceramic layering, trial smile fitting, and final bonding. Direct flights operate daily to Marrakech Menara (RAK) from major cities across Europe, the UK, Poland, Spain, Italy, the Netherlands, and international connections including the USA.'
+    a: 'Direct Composite Bonding is completed in a single clinical visit during a 2-night stay in Marrakech. Handcrafted E.max Porcelain Veneers require a 4-night stay to allow for bespoke smile design, custom ceramic layering, trial smile fitting, and final bonding. Direct European & UK flights and easy connections from Europe, the UK and North America operate daily to Marrakech Menara (RAK).'
   },
   {
     q: 'How natural and durable are your composite bonding and E.max porcelain veneers?',

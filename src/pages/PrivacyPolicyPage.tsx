@@ -115,7 +115,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onOpenCons
               </p>
               <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-700 space-y-1">
                 <div><strong>Contact us about privacy at:</strong> <a href="mailto:contact@denthousemarrakech.com" className="text-sky-700 underline font-medium">contact@denthousemarrakech.com</a> or via WhatsApp on <a href={getWhatsAppUrl("Hello, I have a privacy inquiry.")} target="_blank" rel="noopener noreferrer" className="text-emerald-700 underline font-medium">{CLINIC_WHATSAPP_DISPLAY}</a>.</div>
-                <div><strong>UK & International Patient Desk / Data Protection Contact:</strong> International Patient Desk, Dent House Marrakech, Bd. Allal Al Fassi, Marrakech, Morocco · Email: <span className="font-mono text-slate-900">contact@denthousemarrakech.com</span> · Phone: <span className="font-mono text-slate-900">{CLINIC_WHATSAPP_DISPLAY}</span>.</div>
+                <div><strong>International Patient Desk / Data Protection Contact:</strong> International Patient Desk, Dent House Marrakech, Bd. Allal Al Fassi, Marrakech, Morocco · Email: <span className="font-mono text-slate-900">contact@denthousemarrakech.com</span> · Phone: <span className="font-mono text-slate-900">{CLINIC_WHATSAPP_DISPLAY}</span>.</div>
               </div>
             </div>
           </section>
