@@ -1,13 +1,17 @@
 import React, { useState } from 'react';
-import { FAQS, getWhatsAppUrl } from '../data/dentHouseData';
-import { ChevronDown, MessageCircle, HelpCircle } from 'lucide-react';
+import { getWhatsAppUrl } from '../data/dentHouseData';
+import { getTranslatedFaqs } from '../contexts/siteLocales';
+import { useLanguage } from '../contexts/LanguageContext';
+import { ChevronDown, MessageCircle } from 'lucide-react';
 
 interface FaqSectionProps {
   onOpenConsultation: () => void;
 }
 
-export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenConsultation }) => {
+export const FaqSection: React.FC<FaqSectionProps> = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const { lang, tr } = useLanguage();
+  const localizedFaqs = getTranslatedFaqs(lang);
 
   const toggle = (idx: number) => {
     setOpenIndex(openIndex === idx ? null : idx);
@@ -20,21 +24,21 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenConsultation }) =>
         <div className="text-center max-w-2xl mx-auto">
           <div className="flex items-center justify-center gap-2 mb-3">
             <span className="text-xs font-bold tracking-widest text-[#0284C7] uppercase font-sans">
-              CLEAR QUESTIONS & ANSWERS
+              {tr('CLEAR QUESTIONS & ANSWERS', 'PYTANIA I ODPOWIEDZI', 'QUESTIONS & RÉPONSES CLAIRES', 'PREGUNTAS Y RESPUESTAS CLARAS')}
             </span>
             <span className="w-8 h-px bg-[#0284C7]/40" />
           </div>
           <h2 className="text-3xl sm:text-4xl font-serif font-bold text-slate-900 tracking-tight">
-            Everything you need to know before flying.
+            {tr('Everything you need to know before flying.', 'Wszystko, co warto wiedzieć przed podróżą.', 'Tout ce qu’il faut savoir avant votre vol.', 'Todo lo que necesitas saber antes de viajar.')}
           </h2>
           <p className="mt-3 text-base text-slate-600">
-            Straightforward answers for UK & international patients. No confusing medical jargon.
+            {tr('Straightforward answers for international patients. No confusing medical jargon.', 'Konkretne odpowiedzi dla pacjentów z zagranicy. Bez zbędnego żargonu.', 'Des réponses claires pour les patients internationaux, sans jargon médical.', 'Respuestas directas para pacientes internacionales, sin tecnicismos.')}
           </p>
         </div>
 
         {/* FAQ Accordion List */}
         <div className="mt-12 space-y-3.5">
-          {FAQS.map((faq, idx) => {
+          {localizedFaqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
 
             return (
@@ -80,10 +84,10 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenConsultation }) =>
             </div>
             <div>
               <div className="text-sm font-bold text-slate-900">
-                Have a specific question about your teeth?
+                {tr('Have a specific question about your teeth?', 'Masz konkretne pytanie o swoje zęby?', 'Une question spécifique sur vos dents ?', '¿Tienes alguna pregunta sobre tus dientes?')}
               </div>
               <div className="text-xs text-slate-600">
-                Send a quick WhatsApp voice note or message to our clinical lead.
+                {tr('Send a quick WhatsApp voice note or message to our clinical lead.', 'Wyślij wiadomość głosową lub tekstową na WhatsApp do naszego zespołu.', 'Envoyez un message ou vocal WhatsApp directement à notre équipe clinique.', 'Envía un audio o mensaje por WhatsApp a nuestro equipo clínico.')}
               </div>
             </div>
           </div>
@@ -94,7 +98,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenConsultation }) =>
             rel="noopener noreferrer"
             className="w-full sm:w-auto py-2.5 px-5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1] transition-colors shrink-0 cursor-pointer text-center"
           >
-            Chat with Clinical Team
+            {tr('Chat with Clinical Team', 'Czat z Zespołem Kliniki', 'Parler à l’Équipe Clinique', 'Hablar con el Equipo')}
           </a>
         </div>
       </div>

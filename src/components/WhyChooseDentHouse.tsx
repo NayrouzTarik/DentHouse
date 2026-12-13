@@ -24,8 +24,8 @@ export const WhyChooseDentHouse: React.FC<WhyChooseProps> = ({ onOpenConsultatio
     },
     {
       icon: Percent,
-      title: 'Save up to 70% on EU/UK prices',
-      desc: 'Premium smile transformations at a fraction of comparable EU & UK prices.',
+      title: 'Save up to 70% vs International Clinics',
+      desc: 'Premium smile transformations at a fraction of comparable international private clinic prices.',
     },
     {
       icon: Gem,
@@ -49,7 +49,7 @@ export const WhyChooseDentHouse: React.FC<WhyChooseProps> = ({ onOpenConsultatio
     {
       icon: FileCheck,
       title: 'Exceptional Value, Without Compromise',
-      desc: 'Enjoy premium cosmetic dental treatments in Marrakech at prices that can be up to 70% lower than in the UK and Europe, with clear package pricing before you travel.',
+      desc: 'Enjoy premium cosmetic dental treatments in Marrakech at prices up to 70% lower than private clinics abroad, with clear package pricing before you travel.',
     },
     {
       icon: Car,

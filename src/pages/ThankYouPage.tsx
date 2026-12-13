@@ -62,7 +62,7 @@ export const ThankYouPage: React.FC<ThankYouPageProps> = ({ onOpenConsultation }
           </h1>
 
           <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-xl mx-auto leading-relaxed">
-            Your smile makeover request has been registered. Dr Mouad and our UK concierge team will review your details and respond with a personalised dental assessment.
+            Your smile makeover request has been registered. Dr Mouad and our international concierge team will review your details and respond with a personalised dental assessment.
           </p>
 
           {/* Next Steps Grid */}
@@ -147,7 +147,7 @@ export const ThankYouPage: React.FC<ThankYouPageProps> = ({ onOpenConsultation }
           </Link>
           <span>·</span>
           <Link to="/faqs" className="text-sky-700 hover:underline">
-            UK Patient FAQs
+            International Patient FAQs
           </Link>
         </div>
       </div>

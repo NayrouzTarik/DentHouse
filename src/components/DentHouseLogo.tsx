@@ -14,7 +14,7 @@ export const DentHouseLogo: React.FC<DentHouseLogoProps> = ({
   // Balanced sizing so the logo mark and typography are crisp and proportional
   const heightClasses =
     size === 'sm'
-      ? 'h-8 sm:h-9'
+      ? 'h-8 sm:h-9 xl:h-10'
       : size === 'lg'
       ? 'h-13 sm:h-16'
       : 'h-10 sm:h-12';

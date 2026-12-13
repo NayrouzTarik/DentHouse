@@ -2,7 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { getWhatsAppUrl, CLINIC_WHATSAPP_DISPLAY } from '../data/dentHouseData';
 import { SEOHead } from '../components/SEOHead';
-import { Check, ShieldCheck, Sparkles, MessageCircle, ArrowRight, Clock, HelpCircle, Microscope } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
+import { ShieldCheck, Sparkles, MessageCircle, ArrowRight, Clock, HelpCircle, Microscope } from 'lucide-react';
 
 interface TreatmentsPageProps {
   onOpenConsultation: () => void;
@@ -10,41 +11,97 @@ interface TreatmentsPageProps {
 }
 
 export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
+  const { t, tr } = useLanguage();
   const comparisonRows = [
     {
-      feature: 'Aesthetic Material',
-      bonding: 'High-grade aesthetic composite resin layered chairside',
-      veneers: 'Handcrafted E.max porcelain veneers (medical-grade ceramic)',
+      feature: tr('Aesthetic Material', 'Materiał Estetyczny', 'Matériau Esthétique', 'Material Estético'),
+      bonding: tr(
+        'High-grade aesthetic composite resin layered chairside',
+        'Wysokiej klasy żywica kompozytowa nakładana warstwowo',
+        'Résine composite esthétique haute qualité stratifiée au fauteuil',
+        'Resina compuesta estética de alta gama estratificada en consulta'
+      ),
+      veneers: tr(
+        'Handcrafted E.max porcelain veneers (medical-grade ceramic)',
+        'Ręcznie tworzone licówki porcelanowe E.max (ceramika medyczna)',
+        'Facettes en porcelaine E.max façonnées à la main (céramique médicale)',
+        'Carillas artesanales de porcelana E.max (cerámica grado médico)'
+      ),
     },
     {
-      feature: 'Smile Design & Planning',
-      bonding: 'Bespoke smile design, proportion mapping & natural shade matching',
-      veneers: 'Bespoke smile design, shade matching & custom master lab crafting',
+      feature: tr('Smile Design & Planning', 'Projekt Uśmiechu', 'Design du Sourire', 'Diseño de Sonrisa'),
+      bonding: tr(
+        'Bespoke smile design, proportion mapping & natural shade matching',
+        'Indywidualny projekt proporcji i dobór naturalnego odcienia',
+        'Design du sourire sur mesure, proportions et teinte naturelle',
+        'Diseño personalizado, proporciones y ajuste de tono natural'
+      ),
+      veneers: tr(
+        'Bespoke smile design, shade matching & custom master lab crafting',
+        'Projekt uśmiechu, dobór odcienia oraz mistrzowska praca laboratorium',
+        'Design sur mesure, teinte naturelle et céramique de laboratoire',
+        'Diseño a medida, ajuste de tono y elaboración en laboratorio maestro'
+      ),
     },
     {
-      feature: 'Tooth Preparation',
-      bonding: 'Zero drilling of healthy natural enamel (non-invasive)',
-      veneers: 'Conservative sub-0.3 mm enamel prep (never shaved pegs)',
+      feature: tr('Tooth Preparation', 'Preparacja Zębów', 'Préparation Dentaire', 'Preparación Dental'),
+      bonding: tr(
+        'Zero drilling of healthy natural enamel (non-invasive)',
+        'Zero wiercenia i szlifowania zdrowego szkliwa (bezbolesne)',
+        'Zéro fraisage de l’émail naturel sain (non invasif)',
+        'Cero tallado del esmalte natural sano (no invasivo)'
+      ),
+      veneers: tr(
+        'Conservative sub-0.3 mm enamel prep (never shaved pegs)',
+        'Konserwatywna preparacja poniżej 0,3 mm (nigdy agresywne piłowanie)',
+        'Préparation ultra-conservatrice < 0,3 mm (jamais de dents taillées)',
+        'Preparación conservadora < 0,3 mm (nunca tallado agresivo)'
+      ),
     },
     {
-      feature: 'Marrakech Stay Length',
-      bonding: '1 clinical visit · 2-night luxury stay (or treatment only)',
-      veneers: '4-night luxury stay for master ceramic layering & try-in',
+      feature: tr('Marrakech Stay Length', 'Czas Pobytu w Marrakeszu', 'Durée du Séjour', 'Duración de Estancia'),
+      bonding: tr(
+        '1 clinical visit · 2-night luxury stay (or treatment only)',
+        '1 wizyta kliniczna · 2-nocny pobyt (lub sam zabieg)',
+        '1 séance clinique · séjour 2 nuits (ou soins seuls)',
+        '1 visita clínica · estancia de 2 noches (o solo tratamiento)'
+      ),
+      veneers: tr(
+        '4-night luxury stay for master ceramic layering & try-in',
+        '4-nocny pobyt na precyzyjną ceramikę i przymiarkę',
+        'Séjour 4 nuits pour céramique artisanale & essayage',
+        'Estancia de 4 noches para cerámica artesanal y prueba'
+      ),
     },
     {
-      feature: 'Expected Durability',
-      bonding: '5–7 years (100% chairside repairable & re-polishable)',
-      veneers: '10–15 years (100% stain-resistant medical ceramic)',
+      feature: tr('Expected Durability', 'Trwałość Efektu', 'Durabilité Attendue', 'Durabilidad Esperada'),
+      bonding: tr(
+        '5–7 years (100% chairside repairable & re-polishable)',
+        '5–7 lat (w 100% naprawialny i polerowany w gabinecie)',
+        '5 à 7 ans (100% réparable et repolissable au fauteuil)',
+        '5–7 años (100% reparable y pulible en consulta)'
+      ),
+      veneers: tr(
+        '10–15 years (100% stain-resistant medical ceramic)',
+        '10–15 lat (w 100% odporna na przebarwienia ceramika)',
+        '10 à 15 ans (céramique médicale 100% résistante aux taches)',
+        '10–15 años (cerámica médica 100% resistente a manchas)'
+      ),
     },
     {
-      feature: 'Starting Price (£ GBP / € EUR)',
-      bonding: 'Starting from £1,299 (~€1,520) · From £1,499 (~€1,755) with 2-night stay',
-      veneers: 'Starting from £3,450 (~€4,040) including 4-night stay & transfers',
-    },
-    {
-      feature: 'Written Clinical Warranty',
-      bonding: '1-year full warranty + complimentary 6-month check-up',
-      veneers: '5-year comprehensive ceramic replacement warranty',
+      feature: tr('Written Clinical Warranty', 'Pisemna Gwarancja', 'Garantie Écrite', 'Garantía Clínica'),
+      bonding: tr(
+        '1-year full warranty + complimentary 6-month check-up',
+        'Roczna pełna gwarancja + darmowy przegląd po 6 miesiącach',
+        'Garantie complète 1 an + contrôle offert à 6 mois',
+        'Garantía completa de 1 año + revisión gratis a los 6 meses'
+      ),
+      veneers: tr(
+        '5-year comprehensive ceramic replacement warranty',
+        '5-letnia kompleksowa gwarancja wymiany ceramiki',
+        'Garantie remplacement complète 5 ans sur la céramique',
+        'Garantía integral de 5 años en cerámica'
+      ),
     },
   ];
 
@@ -55,16 +112,13 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
       {/* Page Header */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-center max-w-4xl">
         <span className="text-xs font-bold tracking-widest text-[#0284C7] uppercase font-sans">
-          OUR SMILE SERVICES · MARRAKECH, MOROCCO
+          {t('treatments.eyebrow')}
         </span>
         <h1 className="text-3xl sm:text-5xl font-serif font-bold text-slate-900 mt-2 tracking-tight">
-          Composite Bonding &amp; E.max Veneers in Marrakech, Morocco
+          {t('treatments.title')}
         </h1>
         <p className="mt-3 text-base text-slate-600 max-w-3xl mx-auto leading-relaxed">
-          Compare our two signature smile makeovers engineered for UK and Ireland patients: zero-drill direct composite bonding using{' '}
-          <strong className="text-slate-800">high-grade aesthetic composite resin</strong> and{' '}
-          <strong className="text-slate-800">handcrafted E.max porcelain veneers</strong>, tailored with{' '}
-          <strong className="text-slate-800">bespoke smile design &amp; shade matching</strong>.
+          {t('treatments.subtitle')}
         </p>
 
         {/* Quick Section Anchor Pills */}
@@ -73,19 +127,19 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
             href="#composite-bonding"
             className="px-3.5 py-1.5 rounded-full bg-sky-50 text-[#0284C7] border border-sky-200 hover:bg-sky-100 transition-colors"
           >
-            Composite Bonding (Zero Drilling)
+            Composite Bonding
           </a>
           <a
             href="#emax-veneers"
             className="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-800 border border-slate-200 hover:bg-slate-200 transition-colors"
           >
-            E.max Porcelain Veneers
+            E.max Veneers
           </a>
           <a
             href="#comparison"
             className="px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors"
           >
-            Bonding vs. E.max Comparison Table
+            {tr('Bonding vs. E.max Comparison Table', 'Tabela Porównawcza: Bonding vs. E.max', 'Tableau Comparatif Bonding vs. E.max', 'Tabla Comparativa Bonding vs. E.max')}
           </a>
         </div>
       </div>
@@ -101,79 +155,41 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
             <div>
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#0284C7] text-white">
-                  Minimally Invasive Glow
+                  {tr('Minimally Invasive Glow', 'Bez Inwazyjnego Szlifowania', 'Soin Ultra-Doux Sans Fraisage', 'Estética Mínimamente Invasiva')}
                 </span>
                 <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full flex items-center gap-1">
                   <Sparkles className="w-3.5 h-3.5" />
-                  1 Visit · Direct Sculpt
+                  {tr('1 Visit · Direct Sculpt', '1 Wizyta · Modelowanie', '1 Séance · Sculpture Directe', '1 Visita · Esculpido Directo')}
                 </span>
               </div>
 
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mt-4 leading-tight">
-                Direct Composite Bonding in Marrakech (Zero Enamel Drilling)
+                Composite Bonding
               </h2>
               <div className="flex items-center gap-2 mt-1.5 text-xs font-semibold text-[#0284C7]">
                 <Clock className="w-3.5 h-3.5" />
-                <span>1 Clinical Visit · 2 Night Luxury Stay</span>
+                <span>{tr('1 Clinical Visit · 2 Night Luxury Stay', '1 Wizyta · 2 Noce Pobytu', '1 Séance · Séjour 2 Nuits', '1 Visita · Estancia 2 Noches')}</span>
                 <span className="text-slate-300">•</span>
-                <span className="text-slate-500">High-Grade Aesthetic Composite Resin</span>
+                <span className="text-slate-500">{tr('High-Grade Aesthetic Composite Resin', 'Wysokiej klasy kompozyt estetyczny', 'Résine composite esthétique premium', 'Resina compuesta estética de alta gama')}</span>
               </div>
 
               {/* Concise Explanation of Treatment */}
               <div className="mt-4 text-xs sm:text-sm text-slate-600 space-y-2.5 leading-relaxed">
                 <p>
-                  Our cosmetic dentists hand-sculpt <strong>high-grade aesthetic composite resin</strong> directly onto your natural teeth to close gaps (diastemas), smooth chipped edges, and harmonize colour and symmetry in a single chairside session.
+                  {tr(
+                    'Our cosmetic dentists hand-sculpt high-grade aesthetic composite resin directly onto your natural teeth to close gaps (diastemas), smooth chipped edges, and harmonize colour and symmetry in a single chairside session.',
+                    'Nasi lekarze ręcznie nakładają wysokiej klasy kompozyt estetyczny na naturalne zęby, zamykając przerwy, wygładzając ukruszenia i wyrównując kolor oraz symetrię w trakcie jednej wizyty.',
+                    'Nos dentistes esthétiques sculptent à la main une résine composite premium directement sur vos dents naturelles pour combler les écarts et harmoniser la teinte et la symétrie en une seule séance.',
+                    'Nuestros odontólogos esculpen a mano resina compuesta estética directamente sobre tus dientes naturales para cerrar espacios, suavizar bordes y armonizar color y simetría en una sola visita.'
+                  )}
                 </p>
                 <p>
-                  Because there is <strong>zero drilling or shaving of healthy tooth enamel</strong>, your natural teeth remain 100% intact. Guided by <strong>bespoke smile design &amp; shade matching</strong>, your full 20-tooth transformation finishes cleanly during a relaxing 2-night Marrakech stay.
-                </p>
-              </div>
-
-              {/* What We Offer */}
-              <div className="mt-5 p-4 rounded-xl bg-white border border-sky-100 shadow-xs">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 mb-2">
-                  What we offer with this treatment:
-                </h3>
-                <ul className="space-y-1.5 text-xs text-slate-700">
-                  <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
-                    <span>Zero drilling or shaving of natural tooth enamel (never &ldquo;Turkey teeth&rdquo;)</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
-                    <span>High-grade aesthetic composite resin with natural multi-layer gloss</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
-                    <span>2 nights central stay with VIP Mercedes airport &amp; clinic transfers</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
-                    <span>1-year warranty, complimentary 6-month polish &amp; written UK clinical passport</span>
-                  </li>
-                </ul>
-              </div>
-
-              {/* Starting Price */}
-              <div className="mt-6 pt-4 border-t border-slate-100">
-                <div className="flex items-baseline justify-between">
-                  <div>
-                    <span className="text-xs text-slate-400 block">Up to 20 Teeth</span>
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="text-xs text-slate-500 font-medium">Starting from</span>
-                      <span className="text-2xl sm:text-3xl font-extrabold text-[#0284C7] font-sans">
-                        £1,299
-                      </span>
-                      <span className="text-xs text-slate-500 font-medium">(~€1,520)</span>
-                    </div>
-                  </div>
-                  <div className="text-right text-xs text-slate-500">
-                    <span className="block font-medium">Treatment Only or With Stay</span>
-                    <span className="text-emerald-700 font-semibold">Full Stay Package from £1,499 (~€1,755)</span>
-                  </div>
-                </div>
-                <p className="mt-2 text-[11px] text-slate-500">
-                  Guide price — exact tailored quote confirmed free within 2 hours after reviewing your smile photos (many patients require fewer than 20 teeth).
+                  {tr(
+                    'Because there is zero drilling or shaving of healthy tooth enamel, your natural teeth remain 100% intact. Guided by bespoke smile design & shade matching, your full transformation finishes cleanly during a relaxing 2-night Marrakech stay.',
+                    'Ponieważ nie ma żadnego wiercenia ani piłowania zdrowego szkliwa, Twoje naturalne zęby pozostają w 100% nienaruszone. Cała metamorfoza kończy się w trakcie spokojnego 2-nocnego pobytu w Marrakeszu.',
+                    'Comme il n’y a aucun fraisage de l’émail sain, vos dents naturelles restent intactes à 100%. Guidée par notre design du sourire, votre transformation se termine lors d’un séjour détente de 2 nuits à Marrakech.',
+                    'Al no existir ningún taladrado ni desgaste del esmalte sano, tus dientes naturales permanecen intactos al 100%. Toda tu transformación finaliza durante una cómoda estancia de 2 noches en Marrakech.'
+                  )}
                 </p>
               </div>
             </div>
@@ -181,33 +197,33 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
             {/* CTAs */}
             <div className="mt-8 pt-6 border-t border-slate-100 space-y-2.5">
               <div className="flex flex-col sm:flex-row gap-3">
-                <a
-                  href={getWhatsAppUrl("Hello, I would like a free photo assessment and exact tailored quote for Composite Bonding (2 night luxury stay) at Dent House Marrakech.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-[#0284C7] hover:bg-[#0369A1] text-white shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <MessageCircle className="w-4 h-4 fill-white/20" />
-                  <span>Get Exact Quote on WhatsApp</span>
-                </a>
                 <Link
                   to="/packages"
-                  className="py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:text-[#0284C7] transition-all flex items-center justify-center gap-1.5"
+                  className="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-[#0284C7] hover:bg-[#0369A1] text-white shadow-xs transition-all flex items-center justify-center gap-2"
                 >
-                  <span>Packages from £1,299</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>{t('treatments.checkPackages')}</span>
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
+                <a
+                  href={getWhatsAppUrl("Hello, I would like a free photo assessment and tailored quote for Composite Bonding at Dent House Marrakech.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:text-[#0284C7] transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <MessageCircle className="w-4 h-4 text-[#0284C7]" />
+                  <span>{t('treatments.askWhatsapp')}</span>
+                </a>
               </div>
               <Link
                 to="/consultation?treatment=Composite%20Bonding%20(Up%20to%2020%20Teeth)"
                 className="block text-center text-xs font-semibold text-slate-600 hover:text-[#0284C7] transition-colors pt-1"
               >
-                Prefer email or callback? Request your tailored quote online →
+                {t('treatments.onlineQuote')}
               </Link>
             </div>
           </section>
 
-          {/* Card 2: E.max Porcelain Veneers */}
+          {/* Card 2: E.max Veneers */}
           <section
             id="emax-veneers"
             className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-8 shadow-xs flex flex-col justify-between"
@@ -215,79 +231,41 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
             <div>
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-800">
-                  Top Choice for UK &amp; Ireland
+                  {tr('Top Choice Worldwide', 'Wybór Numer 1 na Świecie', 'Choix N°1 International', 'Opción Favorita Internacional')}
                 </span>
                 <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  E.max Porcelain
+                  {tr('E.max Porcelain', 'Porcelana E.max', 'Porcelaine E.max', 'Porcelana E.max')}
                 </span>
               </div>
 
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mt-4 leading-tight">
-                Handcrafted E.max Porcelain Veneers in Morocco
+                E.max Veneers
               </h2>
               <div className="flex items-center gap-2 mt-1.5 text-xs font-semibold text-[#0284C7]">
                 <Clock className="w-3.5 h-3.5" />
-                <span>4 Night Luxury Stay</span>
+                <span>{tr('4 Night Luxury Stay', '4 Noce Luksusowego Pobytu', 'Séjour Luxe 4 Nuits', 'Estancia de Lujo 4 Noches')}</span>
                 <span className="text-slate-300">•</span>
-                <span className="text-slate-500">Handcrafted E.max Ceramic Shields</span>
+                <span className="text-slate-500">{tr('Handcrafted E.max Ceramic Shields', 'Ręcznie wykonane licówki E.max', 'Facettes céramiques E.max artisanales', 'Carillas cerámicas E.max artesanales')}</span>
               </div>
 
               {/* Concise Explanation of Treatment */}
               <div className="mt-4 text-xs sm:text-sm text-slate-600 space-y-2.5 leading-relaxed">
                 <p>
-                  Individually hand-layered <strong>handcrafted E.max porcelain veneers</strong> replicate the subtle incisal translucency, natural surface texture, and lifelike light reflection of healthy tooth enamel.
+                  {tr(
+                    'Individually hand-layered handcrafted E.max porcelain veneers replicate the subtle incisal translucency, natural surface texture, and lifelike light reflection of healthy tooth enamel.',
+                    'Indywidualnie tworzone licówki porcelanowe E.max wiernie odwzorowują naturalną przezierność brzegów siecznych, fakturę szkliwa oraz naturalne odbicie światła.',
+                    'Façonnées à la main couche par couche, nos facettes en porcelaine E.max reproduisent la translucidité naturelle et la texture d’un émail sain.',
+                    'Nuestras carillas de porcelana E.max elaboradas a mano replican la translucidez incisal, textura natural y brillo real de un esmalte dental sano.'
+                  )}
                 </p>
                 <p>
-                  Planned through <strong>bespoke smile design &amp; shade matching</strong> and bonded using conservative sub-0.3 mm enamel-only preparation, E.max porcelain veneers deliver 10–15 years of strength and 100% stain resistance against coffee, tea, and red wine.
-                </p>
-              </div>
-
-              {/* What We Offer */}
-              <div className="mt-5 p-4 rounded-xl bg-slate-50 border border-slate-100 shadow-xs">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 mb-2">
-                  What we offer with this treatment:
-                </h3>
-                <ul className="space-y-1.5 text-xs text-slate-700">
-                  <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
-                    <span>Bespoke smile design, shade matching &amp; live trial smile preview</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
-                    <span>Handcrafted E.max porcelain veneers with written documentation</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
-                    <span>Conservative sub-0.3 mm enamel prep &amp; 4-night central Marrakech luxury stay</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
-                    <span>5-year replacement warranty &amp; complete digital clinical handover for UK/Irish dentists</span>
-                  </li>
-                </ul>
-              </div>
-
-              {/* Starting Price */}
-              <div className="mt-6 pt-4 border-t border-slate-100">
-                <div className="flex items-baseline justify-between">
-                  <div>
-                    <span className="text-xs text-slate-400 block">Full Smile Set (20 Teeth)</span>
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="text-xs text-slate-500 font-medium">Starting from</span>
-                      <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-sans">
-                        £3,450
-                      </span>
-                      <span className="text-xs text-slate-500 font-medium">(~€4,040)</span>
-                    </div>
-                  </div>
-                  <div className="text-right text-xs text-slate-500">
-                    <span className="block font-medium">Includes 4-Night Stay &amp; Transfers</span>
-                    <span className="text-emerald-700 font-semibold">Save up to 70% vs UK &amp; Ireland</span>
-                  </div>
-                </div>
-                <p className="mt-2 text-[11px] text-slate-500">
-                  Guide price — exact tailored quote confirmed free within 2 hours before you book any flights.
+                  {tr(
+                    'Planned through bespoke smile design & shade matching and bonded using conservative sub-0.3 mm enamel-only preparation, E.max porcelain veneers deliver 10–15 years of strength and 100% stain resistance against coffee, tea, and red wine.',
+                    'Planowane z precyzyjnym doborem koloru i mocowane przy minimalnej preparacji poniżej 0,3 mm, licówki E.max gwarantują 10–15 lat trwałości oraz 100% odporności na przebarwienia po kawie, herbacie i winie.',
+                    'Conçues avec une préparation minimale inférieure à 0,3 mm, nos facettes E.max offrent 10 à 15 ans de durabilité et une résistance totale aux taches (café, thé, vin).',
+                    'Diseñadas a medida con preparación mínima (< 0,3 mm), las carillas E.max ofrecen 10–15 años de resistencia y protección total frente a manchas de café, té o vino.'
+                  )}
                 </p>
               </div>
             </div>
@@ -295,28 +273,28 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
             {/* CTAs */}
             <div className="mt-8 pt-6 border-t border-slate-100 space-y-2.5">
               <div className="flex flex-col sm:flex-row gap-3">
-                <a
-                  href={getWhatsAppUrl("Hello, I would like a free photo assessment and exact tailored quote for E.max Porcelain Veneers (4 night luxury stay) at Dent House Marrakech.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <MessageCircle className="w-4 h-4 fill-white/20" />
-                  <span>Get Exact Quote on WhatsApp</span>
-                </a>
                 <Link
                   to="/packages"
-                  className="py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:text-[#0284C7] transition-all flex items-center justify-center gap-1.5"
+                  className="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-xs transition-all flex items-center justify-center gap-2"
                 >
-                  <span>Packages from £3,450</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>{t('treatments.checkPackages')}</span>
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
+                <a
+                  href={getWhatsAppUrl("Hello, I would like a free photo assessment and tailored quote for E.max Veneers at Dent House Marrakech.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:text-[#0284C7] transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <MessageCircle className="w-4 h-4 text-[#0284C7]" />
+                  <span>{t('treatments.askWhatsapp')}</span>
+                </a>
               </div>
               <Link
                 to="/consultation?treatment=E.max%20Porcelain%20Veneers%20(Set%20of%2020%20Teeth)"
                 className="block text-center text-xs font-semibold text-slate-600 hover:text-[#0284C7] transition-colors pt-1"
               >
-                Prefer email or callback? Request your tailored quote online →
+                {t('treatments.onlineQuote')}
               </Link>
             </div>
           </section>
@@ -327,13 +305,13 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
           <div className="text-center max-w-3xl mx-auto mb-8">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold tracking-widest text-[#0284C7] uppercase font-sans">
               <Microscope className="w-4 h-4" />
-              <span>SIDE-BY-SIDE CLINICAL SPECIFICATIONS</span>
+              <span>{tr('SIDE-BY-SIDE CLINICAL SPECIFICATIONS', 'PORÓWNANIE KLINICZNE', 'SPÉCIFICATIONS CLINIQUES', 'ESPECIFICACIONES CLÍNICAS')}</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mt-1.5">
-              Composite Bonding vs. E.max Veneers: Full Clinical Comparison
+              {t('treatments.compareTitle')}
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-slate-600">
-              Transparent clinical breakdown to help UK and Irish patients choose the safest, longest-lasting aesthetic option for their natural teeth.
+              {t('treatments.compareDesc')}
             </p>
           </div>
 
@@ -341,12 +319,12 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr className="bg-slate-900 text-white">
-                  <th className="py-4 px-5 font-semibold w-1/4">Clinical Factor</th>
+                  <th className="py-4 px-5 font-semibold w-1/4">{tr('Clinical Factor', 'Kryterium Kliniczne', 'Critère Clinique', 'Criterio Clínico')}</th>
                   <th className="py-4 px-5 font-semibold text-sky-300 w-[37.5%]">
-                    Direct Composite Bonding
+                    Composite Bonding
                   </th>
                   <th className="py-4 px-5 font-semibold text-emerald-300 w-[37.5%]">
-                    Handcrafted E.max Porcelain Veneers
+                    E.max Veneers
                   </th>
                 </tr>
               </thead>
@@ -375,9 +353,9 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
               className="p-4 rounded-xl bg-sky-50/70 border border-sky-100 hover:border-[#0284C7] transition-all flex items-center justify-between gap-3 group"
             >
               <div>
-                <div className="text-xs font-bold text-[#0284C7] uppercase">All-Inclusive Guide Pricing</div>
+                <div className="text-xs font-bold text-[#0284C7] uppercase">{tr('All-Inclusive Packages', 'Pakiety All-Inclusive', 'Forfaits Tout-Inclus', 'Paquetes Todo Incluido')}</div>
                 <div className="text-sm font-bold text-slate-900 mt-0.5">
-                  Packages starting from £1,299 &amp; £3,450
+                  {tr('View detailed package options', 'Zobacz szczegóły pakietów', 'Voir le détail des forfaits', 'Ver opciones de paquetes')}
                 </div>
               </div>
               <ArrowRight className="w-4 h-4 text-[#0284C7] shrink-0 group-hover:translate-x-0.5 transition-transform" />
@@ -388,9 +366,9 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
               className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-100 hover:border-emerald-500 transition-all flex items-center justify-between gap-3 group"
             >
               <div>
-                <div className="text-xs font-bold text-emerald-700 uppercase">1-Yr &amp; 5-Yr Guarantees</div>
+                <div className="text-xs font-bold text-emerald-700 uppercase">{tr('1-Yr & 5-Yr Guarantees', 'Gwarancja 1 rok i 5 lat', 'Garanties 1 an & 5 ans', 'Garantías 1 y 5 años')}</div>
                 <div className="text-sm font-bold text-slate-900 mt-0.5">
-                  Read our UK warranty &amp; aftercare protocol
+                  {tr('Read our international warranty & aftercare', 'Przeczytaj warunki gwarancji i opieki', 'Voir notre garantie & suivi international', 'Leer garantía y cuidado posterior')}
                 </div>
               </div>
               <ArrowRight className="w-4 h-4 text-emerald-700 shrink-0 group-hover:translate-x-0.5 transition-transform" />
@@ -401,9 +379,9 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
               className="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-400 transition-all flex items-center justify-between gap-3 group"
             >
               <div>
-                <div className="text-xs font-bold text-slate-500 uppercase">Verified Results</div>
+                <div className="text-xs font-bold text-slate-500 uppercase">{tr('Verified Results', 'Prawdziwe Efekty', 'Résultats Réels', 'Resultados Reales')}</div>
                 <div className="text-sm font-bold text-slate-900 mt-0.5">
-                  See real UK patient before &amp; afters
+                  {tr('See real patient before & afters', 'Zobacz metamorfozy Przed i Po', 'Voir les résultats Avant / Après', 'Ver resultados Antes y Después')}
                 </div>
               </div>
               <ArrowRight className="w-4 h-4 text-slate-700 shrink-0 group-hover:translate-x-0.5 transition-transform" />
@@ -416,13 +394,18 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
           <div className="space-y-1.5">
             <div className="flex items-center gap-2 text-sky-400 text-xs font-bold uppercase tracking-wider">
               <HelpCircle className="w-4 h-4" />
-              <span>Not sure which treatment is best for your teeth?</span>
+              <span>{tr('Not sure which treatment is best for your teeth?', 'Nie wiesz, który zabieg będzie najlepszy?', 'Vous hésitez entre les deux traitements ?', '¿No sabes qué tratamiento elegir?')}</span>
             </div>
             <h3 className="text-xl sm:text-2xl font-serif font-bold">
-              Send us a photo on WhatsApp for a personalized recommendation.
+              {tr('Send us a photo on WhatsApp for a personalized recommendation.', 'Wyślij nam zdjęcie na WhatsApp, a dobierzemy indywidualny plan.', 'Envoyez-nous une photo sur WhatsApp pour un avis personnalisé.', 'Envíanos una foto por WhatsApp para recibir una recomendación personal.')}
             </h3>
             <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
-              Every smile is unique. Dr. Mouad and our clinical team will assess your enamel, alignment, and goals, then explain the best approach without any sales pressure.
+              {tr(
+                'Every smile is unique. Dr. Mouad and our clinical team will assess your enamel, alignment, and goals, then explain the best approach without any sales pressure.',
+                'Każdy uśmiech jest wyjątkowy. Dr Mouad i nasz zespół ocenią Twoje szkliwo oraz cele estetyczne i doradzą bez żadnej presji.',
+                'Chaque sourire est unique. Le Dr Mouad et son équipe évaluent votre émail et vos objectifs sans aucun engagement.',
+                'Cada sonrisa es única. El Dr. Mouad y nuestro equipo valorarán tu esmalte y objetivos sin ningún compromiso.'
+              )}
             </p>
           </div>
 
@@ -434,14 +417,14 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
               className="px-6 py-3.5 rounded-xl text-xs sm:text-sm font-bold bg-[#0284C7] hover:bg-[#0369A1] text-white flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer whitespace-nowrap"
             >
               <MessageCircle className="w-4 h-4 fill-white/20" />
-              <span>Send Photos on WhatsApp ({CLINIC_WHATSAPP_DISPLAY})</span>
+              <span>{tr('Send Photos on WhatsApp', 'Wyślij zdjęcia na WhatsApp', 'Envoyer Photos sur WhatsApp', 'Enviar Fotos por WhatsApp')} ({CLINIC_WHATSAPP_DISPLAY})</span>
               <ArrowRight className="w-4 h-4" />
             </a>
             <Link
               to="/consultation"
               className="px-5 py-3.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 flex items-center justify-center gap-2 transition-all whitespace-nowrap"
             >
-              <span>Request Quote Online</span>
+              <span>{tr('Request Quote Online', 'Poproś o wycenę online', 'Demander un devis en ligne', 'Solicitar presupuesto online')}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

@@ -20,10 +20,10 @@ export const SocialProofAndTestimonials: React.FC<SocialProofProps> = ({ onOpenC
             <span className="w-8 h-px bg-[#0284C7]/40" />
           </div>
           <h2 className="text-3xl sm:text-4xl font-serif font-bold text-slate-900 tracking-tight">
-            Trusted by UK & European patients.
+            Trusted by international patients.
           </h2>
           <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-            Real feedback and case experiences from patients who travelled from London, Manchester, Bristol, and across Europe to Dent House Marrakech.
+            Real feedback and case experiences from patients who travelled from across Europe, the UK, and worldwide to Dent House Marrakech.
           </p>
         </div>
 

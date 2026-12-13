@@ -124,7 +124,7 @@ export const TheClinicSection: React.FC<TheClinicSectionProps> = ({ onOpenConsul
               Direct Comparison: London Harley Street vs. Dent House Marrakech
             </h3>
             <p className="mt-2 text-xs sm:text-sm text-slate-500">
-              Honest facts for UK & international patients. No inflated pricing, no false hopes.
+              Honest facts for international patients. No inflated pricing, no false hopes.
             </p>
           </div>
 

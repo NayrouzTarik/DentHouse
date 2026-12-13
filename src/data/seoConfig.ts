@@ -70,11 +70,11 @@ export const CLINIC_DENTIST_ENTITY = {
   name: 'Dent House Marrakech',
   alternateName: 'Dent House Cosmetic Dental Clinic',
   description:
-    'Cosmetic dental clinic in Marrakech, Morocco specialising in direct composite bonding with high-grade aesthetic composite resin and handcrafted E.max porcelain veneers for UK & Irish patients. Packages include central city accommodation and private VIP transfers; flights arranged independently.',
+    'Cosmetic dental clinic in Marrakech, Morocco specialising in direct composite bonding with high-grade aesthetic composite resin and handcrafted E.max porcelain veneers for international patients. Packages include central city accommodation and private VIP transfers; flights arranged independently.',
   url: `${SITE_URL}/`,
   telephone: '+212789668454',
   priceRange: '££',
-  currenciesAccepted: 'GBP, EUR, USD, MAD',
+  currenciesAccepted: 'GBP, EUR, PLN, USD, MAD',
   paymentAccepted: 'Cash, Credit Card, Bank Transfer',
   medicalSpecialty: 'CosmeticDentistry',
   areaServed: ['GB', 'IE', 'MA', 'FR', 'EU'],
@@ -149,17 +149,17 @@ export const CLINIC_DENTIST_ENTITY = {
       },
       {
         '@type': 'Offer',
-        name: 'E.max Porcelain Veneers (Starting From £3,450 · Set of 20 Teeth)',
+        name: 'E.max Porcelain Veneers (Starting From £3,000 · Full Stay £3,450 · Up to 20 Teeth)',
         itemOffered: {
           '@type': 'MedicalProcedure',
           name: 'Handcrafted E.max Porcelain Veneers Package',
           description:
-            'Handcrafted E.max porcelain veneers with bespoke smile design and shade matching, 4 nights luxury stay, private transfers, and 5-year replacement warranty. Flights arranged independently.',
+            'Handcrafted E.max porcelain veneers with bespoke smile design and shade matching, treatment-only or 4 nights luxury stay, private transfers, and 5-year replacement warranty. Flights arranged independently.',
           procedureType: 'NoninvasiveProcedure',
         },
         priceSpecification: {
           '@type': 'UnitPriceSpecification',
-          minPrice: '3450',
+          minPrice: '3000',
           priceCurrency: 'GBP',
         },
         availability: 'https://schema.org/InStock',
@@ -199,7 +199,7 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
     path: '/',
     title: 'Composite Bonding & E.max Veneers Marrakech | Dent House',
     description:
-      'Composite bonding from £1,299 & E.max veneers from £3,450 in Marrakech, Morocco. Save up to 70% vs UK fees with stay & VIP transfers. Free smile quote.',
+      'Composite bonding from £1,299 & E.max veneers from £3,450 in Marrakech, Morocco. Save up to 70% vs private fees with stay & VIP transfers. Free quote.',
     canonicalUrl: `${SITE_URL}/`,
     robots: DEFAULT_ROBOTS,
     schemaData: {
@@ -208,7 +208,7 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
       '@id': `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
       name: 'Dent House Marrakech',
-      inLanguage: 'en-GB',
+      inLanguage: 'en',
       publisher: { '@id': `${SITE_URL}/#dentist` },
     },
   },
@@ -216,7 +216,7 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
     path: '/treatments',
     title: 'Composite Bonding & E.max Veneers Morocco | Dent House',
     description:
-      'Compare direct composite bonding (zero drilling, 1 visit) & handcrafted E.max porcelain veneers in Marrakech. Bespoke care for UK & Ireland patients.',
+      'Compare direct composite bonding (zero drilling, 1 visit) & handcrafted E.max veneers in Marrakech. Bespoke care for international dental patients.',
     canonicalUrl: `${SITE_URL}/treatments`,
     robots: DEFAULT_ROBOTS,
     breadcrumbName: 'Treatments',
@@ -257,7 +257,7 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
     path: '/packages',
     title: 'Composite Bonding & Veneers Prices Morocco | Packages',
     description:
-      'Marrakech dental packages for UK & Irish patients: 20-tooth composite bonding from £1,299 (€1,520) or E.max veneers from £3,450 with hotel & chauffeur.',
+      'Marrakech dental packages for international patients: 20-tooth composite bonding from £1,299 or E.max veneers from £3,450 with luxury stay & chauffeur.',
     canonicalUrl: `${SITE_URL}/packages`,
     robots: DEFAULT_ROBOTS,
     breadcrumbName: 'Packages & Prices',
@@ -268,9 +268,9 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
         {
           '@type': 'WebPage',
           '@id': `${SITE_URL}/packages#webpage`,
-          name: 'Marrakech Smile Makeover Packages & Prices (UK vs. Morocco)',
+          name: 'Marrakech Smile Makeover Packages & Prices',
           description:
-            'Starting-from Marrakech smile makeover packages in GBP (£) and EUR (€) comparing UK and Ireland private dental prices with Dent House Marrakech.',
+            'Starting-from Marrakech smile makeover packages in GBP, EUR, PLN, and USD comparing international private dental care with Dent House Marrakech.',
           url: `${SITE_URL}/packages`,
           mainEntity: CLINIC_DENTIST_ENTITY.hasOfferCatalog,
         },
@@ -279,9 +279,9 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
   },
   '/journey': {
     path: '/journey',
-    title: 'Dental Tourism Morocco: UK & Ireland Patients | Dent House',
+    title: 'Dental Tourism Morocco: International Patients | Dent House',
     description:
-      'Plan your 2-to-4 day dental trip to Marrakech. Direct flights from London, Manchester, Birmingham, Bristol & Dublin, VIP airport chauffeur & stays.',
+      'Plan your 2-to-4 day dental trip to Marrakech. Direct flights from Europe, Poland, UK, Spain, Italy & USA connections, VIP airport chauffeur & stays.',
     canonicalUrl: `${SITE_URL}/journey`,
     robots: DEFAULT_ROBOTS,
     breadcrumbName: 'Journey & Clinic',
@@ -292,9 +292,9 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
         {
           '@type': 'MedicalWebPage',
           '@id': `${SITE_URL}/journey#webpage`,
-          name: 'Dental Tourism in Marrakech for UK & Ireland Patients',
+          name: 'Dental Tourism in Marrakech for International Patients',
           description:
-            'Step-by-step UK & Ireland dental travel guide to Marrakech including direct flight corridors, Dr. Mouad clinical credentials, VIP airport chauffeur transfers, and central stays.',
+            'Step-by-step international dental travel guide to Marrakech including European & global flight connections, Dr. Mouad clinical credentials, VIP airport chauffeur transfers, and central stays.',
           url: `${SITE_URL}/journey`,
           about: { '@id': `${SITE_URL}/#dentist` },
           reviewedBy: { '@id': `${SITE_URL}/#dr-mouad` },
@@ -306,7 +306,7 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
     path: '/stories',
     title: 'Composite Bonding & Veneers Before & After Marrakech',
     description:
-      'View real composite bonding and E.max porcelain veneers before & after smile makeovers in Marrakech. Verified reviews from UK and Ireland patients.',
+      'View real composite bonding and E.max porcelain veneers before & after smile makeovers in Marrakech. Verified reviews from international patients.',
     canonicalUrl: `${SITE_URL}/stories`,
     robots: DEFAULT_ROBOTS,
     breadcrumbName: 'Before & After Stories',
@@ -319,7 +319,7 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
           '@id': `${SITE_URL}/stories#webpage`,
           name: 'Composite Bonding & E.max Veneers Before & After Results',
           description:
-            'Verified UK and European patient before-and-after composite bonding and E.max porcelain veneer transformations at Dent House Marrakech.',
+            'Verified international patient before-and-after composite bonding and E.max porcelain veneer transformations at Dent House Marrakech.',
           url: `${SITE_URL}/stories`,
           about: { '@id': `${SITE_URL}/#dentist` },
         },
@@ -328,9 +328,9 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
   },
   '/aftercare': {
     path: '/aftercare',
-    title: 'Dental Tourism Warranty & UK Aftercare | Dent House',
+    title: 'Dental Tourism Warranty & Aftercare | Dent House',
     description:
-      'UK & Ireland peace-of-mind aftercare: 1-year composite bonding & 5-year E.max veneers warranties, 6-month review, clinical passport & WhatsApp support.',
+      'International peace-of-mind aftercare: 1-year composite bonding & 5-year E.max veneers warranties, 6-month review, digital records & WhatsApp support.',
     canonicalUrl: `${SITE_URL}/aftercare`,
     robots: DEFAULT_ROBOTS,
     breadcrumbName: 'Warranty & Aftercare',
@@ -341,9 +341,9 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
         {
           '@type': 'MedicalWebPage',
           '@id': `${SITE_URL}/aftercare#webpage`,
-          name: 'Composite Bonding & Veneers Aftercare & UK Warranty',
+          name: 'Composite Bonding & Veneers Aftercare & International Warranty',
           description:
-            'UK & Ireland Peace of Mind aftercare protocol, written clinical passport, 1-year composite bonding warranty with 6-month polish, and 5-year E.max porcelain veneer warranty.',
+            'International Peace of Mind aftercare protocol, digital clinical records, 1-year composite bonding warranty with 6-month polish, and 5-year E.max porcelain veneer warranty.',
           url: `${SITE_URL}/aftercare`,
           reviewedBy: { '@id': `${SITE_URL}/#dr-mouad` },
         },
@@ -354,7 +354,7 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
     path: '/calculator',
     title: 'Morocco Veneers & Composite Bonding Cost Calculator',
     description:
-      'Estimate your Marrakech composite bonding or E.max veneers cost in GBP (£) & EUR (€). Compare solo, duo & trio packages with hotel and VIP transfers.',
+      'Estimate your Marrakech composite bonding or E.max veneers cost in GBP, EUR, PLN & USD. Compare solo, duo & trio packages with hotel & VIP transfers.',
     canonicalUrl: `${SITE_URL}/calculator`,
     robots: DEFAULT_ROBOTS,
     breadcrumbName: 'Cost Calculator',
@@ -367,7 +367,7 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
           '@id': `${SITE_URL}/calculator#webapp`,
           name: 'Composite Bonding & E.max Veneers Cost Calculator',
           description:
-            'Interactive smile makeover estimate calculator for Marrakech composite bonding and E.max porcelain veneers in GBP (£) and EUR (€), including solo, duo (-15%), and trio (-20%) packages.',
+            'Interactive smile makeover estimate calculator for Marrakech composite bonding and E.max porcelain veneers in GBP, EUR, PLN, and USD, including solo, duo (-15%), and trio (-20%) packages.',
           url: `${SITE_URL}/calculator`,
           applicationCategory: 'HealthApplication',
           operatingSystem: 'Web',
@@ -380,7 +380,7 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
     path: '/faqs',
     title: 'Composite Bonding & Veneers in Morocco FAQ | Dent House',
     description:
-      'Answers for UK & Irish patients on composite bonding & E.max veneers in Marrakech: safety, zero tooth shaving, pricing, direct flights & UK aftercare.',
+      'Answers for international patients on composite bonding & E.max veneers in Marrakech: safety, zero tooth shaving, pricing, flights & global aftercare.',
     canonicalUrl: `${SITE_URL}/faqs`,
     robots: DEFAULT_ROBOTS,
     breadcrumbName: 'FAQs',
@@ -446,7 +446,7 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
           '@id': `${SITE_URL}/consultation#contactpage`,
           name: 'Book a Consultation | Dent House Marrakech',
           description:
-            'Online consultation booking and clinical enquiries for UK & Irish patients seeking composite bonding and E.max porcelain veneers in Marrakech.',
+            'Online consultation booking and clinical enquiries for international patients seeking composite bonding and E.max porcelain veneers in Marrakech.',
           url: `${SITE_URL}/consultation`,
           mainEntity: { '@id': `${SITE_URL}/#dentist` },
         },

@@ -1,58 +1,95 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Plane, Car, Sparkles, ShieldCheck, MapPin, MessageCircle, ArrowRight, CheckCircle2, Clock, UserCheck, Stethoscope, Award, Calculator } from 'lucide-react';
+import { Plane, Car, Sparkles, ShieldCheck, MapPin, MessageCircle, ArrowRight, CheckCircle2, Clock, UserCheck, Stethoscope, Award } from 'lucide-react';
 import { getWhatsAppUrl } from '../data/dentHouseData';
 import { SEOHead } from '../components/SEOHead';
 import { ProtectedImage } from '../components/ProtectedImage';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface JourneyPageProps {
   onOpenConsultation: () => void;
 }
 
 export const JourneyPage: React.FC<JourneyPageProps> = () => {
+  const { t, tr } = useLanguage();
   const journeySteps = [
     {
       step: '01',
-      title: 'Arrival & VIP Airport Transfer',
-      subtitle: 'Day 1: Welcome to Marrakech',
-      desc: 'Your private chauffeur meets you at Marrakech Airport (RAK) terminal exit and drives you directly to your central city accommodation.',
+      title: tr('Arrival & VIP Airport Transfer', 'Przylot i Transfer VIP z Lotniska', 'Arrivée & Transfert VIP Aéroport', 'Llegada y Traslado VIP Aeropuerto'),
+      subtitle: tr('Day 1: Welcome to Marrakech', 'Dzień 1: Witamy w Marrakeszu', 'Jour 1 : Bienvenue à Marrakech', 'Día 1: Bienvenido a Marrakech'),
+      desc: tr(
+        'Your private chauffeur meets you at Marrakech Airport (RAK) terminal exit and drives you directly to your central city accommodation.',
+        'Prywatny kierowca odbiera Cię z lotniska Marrakesz Menara (RAK) i zawozi bezpośrednio do apartamentu w centrum.',
+        'Votre chauffeur privé vous accueille à la sortie du terminal (RAK) et vous conduit à votre résidence centrale.',
+        'Nuestro chófer privado te recoge en la terminal de Marrakech (RAK) y te lleva directo a tu alojamiento.'
+      ),
       icon: Car,
-      tag: 'Chauffeur Included',
+      tag: tr('Chauffeur Included', 'Szofer w Cenie', 'Chauffeur Inclus', 'Chófer Incluido'),
     },
     {
       step: '02',
-      title: 'Smile Design & Treatment',
-      subtitle: '2 Nights (Bonding) or 4 Nights (E.max)',
-      desc: 'Bespoke smile design, customized shade matching, and precision crafting. No endless appointments or unnecessary delays.',
+      title: tr('Smile Design & Treatment', 'Projekt Uśmiechu i Zabieg', 'Design du Sourire & Soins', 'Diseño de Sonrisa y Tratamiento'),
+      subtitle: tr('2 Nights (Bonding) or 4 Nights (E.max)', '2 Noce (Bonding) lub 4 Noce (E.max)', '2 Nuits (Bonding) ou 4 Nuits (E.max)', '2 Noches (Bonding) o 4 Noches (E.max)'),
+      desc: tr(
+        'Bespoke smile design, customized shade matching, and precision crafting. No endless appointments or unnecessary delays.',
+        'Indywidualne projektowanie uśmiechu, dobór odcienia i precyzyjne wykonanie bez zbędnych opóźnień.',
+        'Design sur mesure, teinte personnalisée et réalisation de précision sans attente inutile.',
+        'Diseño de sonrisa a medida, ajuste de tono y ejecución precisa sin esperas innecesarias.'
+      ),
       icon: Sparkles,
-      tag: '2 or 4 Nights Luxury Stay',
+      tag: tr('2 or 4 Nights Luxury Stay', 'Pobyt 2 lub 4 Noce', 'Séjour Luxe 2 ou 4 Nuits', 'Estancia 2 o 4 Noches'),
     },
     {
       step: '03',
-      title: 'Smile Reveal & Safe Return',
-      subtitle: 'Final Day: Departure',
-      desc: 'Final bite check, high-gloss diamond polish, official clinical records handover, and private chauffeur transfer back to the airport.',
+      title: tr('Smile Reveal & Safe Return', 'Finał i Bezpieczny Powrót', 'Révélation & Retour Serein', 'Resultado Final y Regreso Seguro'),
+      subtitle: tr('Final Day: Departure', 'Ostatni Dzień: Powrót', 'Dernier Jour : Départ', 'Último Día: Regreso'),
+      desc: tr(
+        'Final bite check, high-gloss diamond polish, official clinical records handover, and private chauffeur transfer back to the airport.',
+        'Końcowa kontrola zwarcia, polerowanie diamentowe, przekazanie dokumentacji i prywatny transfer na lotnisko.',
+        'Vérification occlusale finale, polissage diamant, remise du dossier clinique et transfert privé vers l’aéroport.',
+        'Ajuste final, pulido con diamante, entrega del historial clínico y traslado privado al aeropuerto.'
+      ),
       icon: Plane,
-      tag: 'Aftercare & Guarantee',
+      tag: tr('Aftercare & Guarantee', 'Opieka i Gwarancja', 'Suivi & Garantie', 'Cuidado y Garantía'),
     },
   ];
 
   const clinicStrengths = [
     {
-      title: 'Bespoke Smile Design & Shade Matching',
-      desc: 'Tailored smile planning and natural shade selection matched carefully to your facial symmetry and goals.',
+      title: tr('Bespoke Smile Design & Shade Matching', 'Projekt Uśmiechu i Odcienia', 'Design & Teinte Sur Mesure', 'Diseño y Tono a Medida'),
+      desc: tr(
+        'Tailored smile planning and natural shade selection matched carefully to your facial symmetry and goals.',
+        'Dopasowanie kształtu i naturalnego odcienia do symetrii Twojej twarzy.',
+        'Planification et choix de teinte adaptés à la symétrie de votre visage.',
+        'Planificación de sonrisa y tono adaptados a tus rasgos faciales.'
+      ),
     },
     {
-      title: 'High-Grade Aesthetic Materials',
-      desc: 'Handcrafted E.max porcelain veneers and high-grade aesthetic composite resin chosen for durability and natural finish.',
+      title: tr('High-Grade Aesthetic Materials', 'Materiały Najwyższej Jakości', 'Matériaux Esthétiques Premium', 'Materiales Estéticos de Élite'),
+      desc: tr(
+        'Handcrafted E.max porcelain veneers and high-grade aesthetic composite resin chosen for durability and natural finish.',
+        'Ręcznie robiona ceramika E.max oraz najwyższej klasy żywice kompozytowe.',
+        'Facettes porcelaine E.max artisanales et résines composites haut de gamme.',
+        'Carillas artesanales E.max y resina estética seleccionada por su durabilidad.'
+      ),
     },
     {
-      title: 'Modern Clinical Suite',
-      desc: 'Modern, sterile clinical suite equipped with advanced dental technology, designed for patient comfort.',
+      title: tr('Modern Clinical Suite', 'Nowoczesna Klinika', 'Clinique Moderne Équipée', 'Clínica Moderna'),
+      desc: tr(
+        'Modern, sterile clinical suite equipped with advanced dental technology, designed for patient comfort.',
+        'Nowoczesne, sterylne gabinety zaprojektowane z myślą o komforcie pacjenta.',
+        'Salles de soins stériles et modernes pensées pour votre confort.',
+        'Gabinetes modernos y estériles diseñados para tu total comodidad.'
+      ),
     },
     {
-      title: 'Dedicated International Team',
-      desc: 'Fluent English and French speaking dental specialists dedicated to your individual case.',
+      title: tr('Dedicated International Team', 'Zespół Międzynarodowy', 'Équipe Dédiée Multilingue', 'Equipo Internacional Dedicado'),
+      desc: tr(
+        'Fluent English and French speaking dental specialists dedicated to your individual case.',
+        'Zespół specjalistów biegle posługujący się językiem angielskim i francuskim.',
+        'Spécialistes dentaires francophones et anglophones dédiés à votre séjour.',
+        'Especialistas multilingües dedicados personalmente a tu caso.'
+      ),
     },
   ];
 
@@ -92,51 +129,6 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
     },
   ];
 
-  const flightCorridors = [
-    {
-      region: 'London & South East (England)',
-      airports: 'London Gatwick (LGW), Stansted (STN) & Luton (LTN)',
-      route: 'Direct to Marrakech Menara (RAK)',
-      duration: '~3h 30m',
-      airlines: 'British Airways, easyJet, Ryanair, Wizz Air',
-    },
-    {
-      region: 'North West (England)',
-      airports: 'Manchester (MAN)',
-      route: 'Direct to Marrakech Menara (RAK)',
-      duration: '~3h 45m',
-      airlines: 'easyJet, Ryanair, TUI',
-    },
-    {
-      region: 'Midlands (England)',
-      airports: 'Birmingham (BHX)',
-      route: 'Direct to Marrakech Menara (RAK)',
-      duration: '~3h 35m',
-      airlines: 'Ryanair, easyJet, TUI',
-    },
-    {
-      region: 'South West England & Wales',
-      airports: 'Bristol (BRS) / Cardiff (via BRS)',
-      route: 'Direct to Marrakech Menara (RAK)',
-      duration: '~3h 25m',
-      airlines: 'easyJet, Ryanair',
-    },
-    {
-      region: 'Ireland & Northern Ireland',
-      airports: 'Dublin (DUB) & Belfast (via DUB / LON)',
-      route: 'Direct from Dublin to Marrakech (RAK)',
-      duration: '~3h 45m',
-      airlines: 'Ryanair, Aer Lingus (seasonal)',
-    },
-    {
-      region: 'Scotland',
-      airports: 'Edinburgh (EDI) & Glasgow (GLA)',
-      route: 'Direct seasonal / 1-stop via London',
-      duration: '~4h 00m',
-      airlines: 'Ryanair, easyJet, British Airways',
-    },
-  ];
-
   return (
     <div className="pt-6">
       <SEOHead routePath="/journey" />
@@ -144,13 +136,18 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
       {/* Header */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center max-w-4xl">
         <span className="text-xs font-bold tracking-widest text-[#0284C7] uppercase font-sans">
-          UK &amp; IRELAND TRAVEL HUB · MARRAKECH, MOROCCO
+          {t('journey.eyebrow')}
         </span>
         <h1 className="text-3xl sm:text-5xl font-serif font-bold text-slate-900 mt-1.5 tracking-tight">
-          Dental Tourism in Marrakech for UK &amp; Ireland Patients
+          {t('journey.title')}
         </h1>
         <p className="mt-2.5 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">
-          Everything coordinated around your direct ~3.5-hour flight: VIP airport meet &amp; greet, central Marrakech stays, and minimally invasive care led by Dr. Mouad.
+          {tr(
+            'Everything coordinated around your flight arrival: VIP airport meet & greet, central Marrakech stays, and minimally invasive care led by Dr. Mouad.',
+            'Wszystko dopasowane do Twojego lotu: powitanie VIP na lotnisku, pobyt w centrum Marrakeszu oraz leczenie pod opieką dr Mouada.',
+            'Tout est orchestré autour de votre vol : accueil VIP à l’aéroport, résidence centrale et soins doux dirigés par le Dr Mouad.',
+            'Todo coordinado con tu vuelo: recogida VIP en el aeropuerto, estancia céntrica y tratamientos con el Dr. Mouad.'
+          )}
         </p>
       </div>
 
@@ -159,10 +156,10 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
         <div>
           <div className="text-center max-w-xl mx-auto mb-8">
             <h2 className="text-2xl font-serif font-bold text-slate-900">
-              How Your Trip Unfolds in 3 Simple Steps
+              {tr('How Your Trip Unfolds in 3 Simple Steps', 'Twój Wyjazd w 3 Prostych Krokach', 'Votre Séjour en 3 Étapes Simples', 'Tu Viaje en 3 Sencillos Pasos')}
             </h2>
             <p className="text-xs text-slate-500 mt-1">
-              Zero stress. Your dedicated chauffeur and clinical team handle every detail.
+              {tr('Zero stress. Your dedicated chauffeur and clinical team handle every detail.', 'Zero stresu — nasz kierowca i zespół medyczny dbają o każdy szczegół.', 'Zéro stress. Votre chauffeur et notre équipe gèrent chaque détail.', 'Cero estrés. Nuestro chófer y equipo médico gestionan cada detalle.')}
             </p>
           </div>
 
@@ -194,7 +191,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
 
                   <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-[11px] text-emerald-700 font-semibold">
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>Included in every package</span>
+                    <span>{tr('Included in every package', 'Zawarte w każdym pełnym pakiecie', 'Inclus dans chaque forfait séjour', 'Incluido en cada paquete')}</span>
                   </div>
                 </div>
               );
@@ -206,13 +203,18 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
         <div className="space-y-8">
           <div className="text-center max-w-2xl mx-auto">
             <span className="text-xs font-bold text-[#0284C7] uppercase tracking-widest font-sans">
-              THE PEOPLE BEHIND YOUR SMILE
+              {tr('THE PEOPLE BEHIND YOUR SMILE', 'LUDZIE STOJĄCY ZA TWOIM UŚMIECHEM', 'L’ÉQUIPE DERRIÈRE VOTRE SOURIRE', 'EL EQUIPO DETRÁS DE TU SONRISA')}
             </span>
             <h2 className="text-2xl sm:text-4xl font-serif font-bold text-slate-900 mt-1.5 tracking-tight">
-              Meet Our Team
+              {tr('Meet Our Team', 'Poznaj Nasz Zespół', 'Rencontrez Notre Équipe', 'Conoce a Nuestro Equipo')}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-2">
-              From the moment you touch down in Marrakech, our dedicated transport team, expert cosmetic dentists, and multilingual coordinators look after every single detail of your journey.
+              {tr(
+                'From the moment you touch down in Marrakech, our dedicated transport team, expert cosmetic dentists, and multilingual coordinators look after every single detail of your journey.',
+                'Od momentu lądowania w Marrakeszu nasz kierowca, stomatolodzy estetyczni oraz koordynatorzy dbają o każdy detal Twojej wizyty.',
+                'Dès votre atterrissage à Marrakech, notre chauffeur VIP, nos dentistes esthétiques et coordinateurs s’occupent de tout.',
+                'Desde que aterrizas en Marrakech, nuestro chófer, odontólogos y coordinadores cuidan cada detalle de tu visita.'
+              )}
             </p>
           </div>
 
@@ -417,7 +419,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
               AUTHENTIC GLIMPSE
             </span>
             <h2 className="text-2xl font-serif font-bold text-slate-900 mt-1">
-              Real Clinic & Transfer Photos
+              {tr('Real Clinic & Transfer Photos', 'Zdjęcia Kliniki i Transferów VIP', 'Photos Réelles Clinique & Transferts', 'Fotos Reales de la Clínica y Traslados')}
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
               Authentic behind-the-scenes photography of our Mercedes VIP fleet, digital consult rooms, and treatment operatories.
@@ -517,14 +519,14 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
                 <span>Verified Clinical Governance &amp; E-E-A-T Standards</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
-                Meet Dr. Mouad &amp; Our Clinical Standards in Marrakech
+                {tr('Meet Dr. Mouad & Our Clinical Standards in Marrakech', 'Poznaj dr Mouada i Nasze Standardy Kliniczne', 'Le Dr Mouad & Nos Standards Cliniques à Marrakech', 'El Dr. Mouad y Nuestros Estándares Clínicos')}
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Your dental transformation is led personally by <strong className="text-slate-900">Dr. Mouad</strong>, a licensed cosmetic dental surgeon registered with the{' '}
                 <strong className="text-slate-900">Ordre National des Médecins Dentistes du Maroc</strong>. Every smile makeover follows conservative European prosthodontic principles—protecting healthy tooth structure while delivering natural shade translucency.
               </p>
             </div>
-            <div className="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs space-y-1.5 min-w-[240px]">
+            <div className="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs space-y-1.5 w-full sm:w-auto sm:min-w-[240px]">
               <div className="flex items-center gap-2 font-bold text-slate-900">
                 <MapPin className="w-4 h-4 text-[#0284C7] shrink-0" />
                 <span>Clinic Address</span>
@@ -569,79 +571,18 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
           </div>
         </section>
 
-        {/* 4C. Direct UK & Ireland Flight Corridors Table */}
-        <section className="space-y-6">
-          <div className="text-center max-w-2xl mx-auto">
-            <span className="text-xs font-bold tracking-widest text-[#0284C7] uppercase font-sans">
-              DIRECT ~3.5-HOUR FLIGHTS TO MARRAKECH (RAK)
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mt-1.5">
-              UK &amp; Ireland Flight Corridors to Marrakech
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 mt-2">
-              Marrakech Menara Airport (RAK) sits just 15 minutes from Dent House with direct daily flights across England, Wales, Scotland, Ireland, and Northern Ireland connections.
-            </p>
-          </div>
-
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
-            <table className="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead>
-                <tr className="bg-slate-900 text-white">
-                  <th className="py-3.5 px-5 font-semibold">UK / Ireland Region</th>
-                  <th className="py-3.5 px-5 font-semibold">Departure Airports</th>
-                  <th className="py-3.5 px-5 font-semibold">Flight Route</th>
-                  <th className="py-3.5 px-5 font-semibold text-sky-300">Flight Time</th>
-                  <th className="py-3.5 px-5 font-semibold">Typical Carriers</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {flightCorridors.map((fc, idx) => (
-                  <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/60'}>
-                    <th scope="row" className="py-3.5 px-5 font-bold text-slate-900">
-                      {fc.region}
-                    </th>
-                    <td className="py-3.5 px-5 text-slate-700">{fc.airports}</td>
-                    <td className="py-3.5 px-5 text-slate-700">{fc.route}</td>
-                    <td className="py-3.5 px-5 font-bold text-[#0284C7] whitespace-nowrap">{fc.duration}</td>
-                    <td className="py-3.5 px-5 text-slate-600">{fc.airlines}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Contextual Internal Links */}
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <Link
-              to="/calculator"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-50 border border-sky-200 text-[#0284C7] hover:bg-sky-100 text-xs sm:text-sm font-bold transition-colors"
-            >
-              <Calculator className="w-4 h-4" />
-              <span>Estimate your smile &amp; stay cost</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-            <Link
-              to="/faqs"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-[#0284C7] hover:border-sky-200 text-xs sm:text-sm font-semibold transition-colors"
-            >
-              <span>Read our UK &amp; Ireland dental travel FAQs</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        </section>
-
         {/* 5. Flight & Travel Assistance (Crisp Banner) */}
         <div className="p-6 sm:p-8 rounded-2xl bg-slate-900 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md">
           <div className="space-y-1 text-center sm:text-left">
             <div className="inline-flex items-center gap-1.5 text-sky-400 text-xs font-bold uppercase">
               <Plane className="w-4 h-4" />
-              <span>Easy Travel from the UK & Europe</span>
+              <span>Easy Worldwide Connections to Marrakech</span>
             </div>
             <h3 className="text-xl font-serif font-bold">
-              Direct 3.5h flights arrive daily in Marrakech (RAK).
+              {t('journey.flightsTitle')}
             </h3>
-            <p className="text-xs text-slate-300 max-w-lg">
-              Low-cost direct flights from London Gatwick, Stansted, Manchester, Bristol, and major European cities.
+            <p className="text-xs text-slate-300 max-w-xl">
+              {t('journey.flightsDesc')}
             </p>
           </div>
 
@@ -652,7 +593,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
             className="shrink-0 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold bg-[#0284C7] hover:bg-[#0369A1] text-white flex items-center gap-2 shadow-xs transition-all whitespace-nowrap cursor-pointer"
           >
             <MessageCircle className="w-4 h-4 fill-white/20" />
-            <span>Check Travel Dates on WhatsApp</span>
+            <span>{tr('Check Travel Dates on WhatsApp', 'Sprawdź Terminy na WhatsApp', 'Vérifier les Dates sur WhatsApp', 'Consultar Fechas en WhatsApp')}</span>
             <ArrowRight className="w-4 h-4" />
           </a>
         </div>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { PATIENT_REVIEWS, PatientReview, getWhatsAppUrl } from '../data/dentHouseData';
 import { Star, MapPin, MessageCircle, MessageSquareQuote, ShieldCheck, Check } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface GoogleReviewsSectionProps {
   title?: string;
@@ -10,12 +11,11 @@ interface GoogleReviewsSectionProps {
 }
 
 export const GoogleReviewsSection: React.FC<GoogleReviewsSectionProps> = ({
-  title = 'Patient Experiences & Feedback',
-  subtitle = 'Read genuine, unedited accounts from UK and international patients who travelled to Marrakech for cosmetic smile makeovers.',
   maxCount,
   showFilters = true,
 }) => {
   const [filter, setFilter] = useState<'all' | 'bonding' | 'veneers'>('all');
+  const { tr } = useLanguage();
 
   const filteredReviews = PATIENT_REVIEWS.filter((rev) => {
     if (filter === 'bonding') return rev.treatmentType === 'bonding';
@@ -37,7 +37,7 @@ export const GoogleReviewsSection: React.FC<GoogleReviewsSectionProps> = ({
             <div>
               <div className="flex items-center gap-2 flex-wrap">
                 <h3 className="text-lg sm:text-xl font-bold text-slate-900">
-                  Dent House Patient Journeys
+                  {tr('Dent House Patient Journeys', 'Historie Pacjentów Dent House', 'Parcours Patients Dent House', 'Experiencias de Pacientes Dent House')}
                 </h3>
               </div>
               <div className="flex items-center gap-2.5 mt-2 flex-wrap text-xs text-slate-500">
@@ -55,9 +55,9 @@ export const GoogleReviewsSection: React.FC<GoogleReviewsSectionProps> = ({
                   ))}
                 </div>
                 <span className="text-slate-300">•</span>
-                <span className="font-medium text-slate-700">UK & European Patients</span>
+                <span className="font-medium text-slate-700">{tr('International Patients', 'Pacjenci Międzynarodowi', 'Patients Internationaux', 'Pacientes Internacionales')}</span>
                 <span className="text-slate-300">•</span>
-                <span>Cosmetic Smile Clinic · Marrakech</span>
+                <span>{tr('Cosmetic Smile Clinic · Marrakech', 'Klinika Stomatologii Estetycznej · Marrakesz', 'Clinique du Sourire · Marrakech', 'Clínica Estética Dental · Marrakech')}</span>
               </div>
             </div>
           </div>
@@ -72,7 +72,7 @@ export const GoogleReviewsSection: React.FC<GoogleReviewsSectionProps> = ({
               className="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-[#0284C7] hover:bg-[#0369A1] text-white flex items-center gap-2 transition-all cursor-pointer shadow-xs"
             >
               <MessageCircle className="w-4 h-4 fill-white/20" />
-              <span>Ask Clinical Team on WhatsApp</span>
+              <span>{tr('Ask Clinical Team on WhatsApp', 'Zapytaj Zespół na WhatsApp', 'Contacter l’Équipe sur WhatsApp', 'Consultar por WhatsApp')}</span>
             </a>
           </div>
         </div>
@@ -80,7 +80,7 @@ export const GoogleReviewsSection: React.FC<GoogleReviewsSectionProps> = ({
         {/* Filter Chips */}
         {showFilters && (
           <div className="pt-5 flex items-center gap-2 flex-wrap">
-            <span className="text-xs font-semibold text-slate-500 mr-1">Filter Treatment:</span>
+            <span className="text-xs font-semibold text-slate-500 mr-1">{tr('Filter Treatment:', 'Filtruj Zabieg:', 'Filtrer par Soin :', 'Filtrar Tratamiento:')}</span>
             <button
               type="button"
               onClick={() => setFilter('all')}
@@ -90,7 +90,7 @@ export const GoogleReviewsSection: React.FC<GoogleReviewsSectionProps> = ({
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
-              All Stories ({PATIENT_REVIEWS.length})
+              {tr('All Stories', 'Wszystkie Opinie', 'Tous les Avis', 'Todas las Opiniones')} ({PATIENT_REVIEWS.length})
             </button>
             <button
               type="button"

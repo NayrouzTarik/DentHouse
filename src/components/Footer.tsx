@@ -1,14 +1,16 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { DentHouseLogo } from './DentHouseLogo';
-import { MessageCircle, Phone, MapPin, Mail, ShieldCheck, Heart } from 'lucide-react';
+import { MessageCircle, Phone, MapPin, ShieldCheck } from 'lucide-react';
 import { getWhatsAppUrl, CLINIC_WHATSAPP_DISPLAY } from '../data/dentHouseData';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface FooterProps {
   onOpenConsultation: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenConsultation }) => {
+export const Footer: React.FC<FooterProps> = () => {
+  const { tr } = useLanguage();
   return (
     <footer className="bg-slate-950 text-slate-400 text-xs border-t border-slate-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -17,12 +19,22 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation }) => {
           <div className="lg:col-span-2 space-y-4">
             <DentHouseLogo theme="dark" size="md" />
             <p className="text-slate-400 text-xs leading-relaxed max-w-sm mt-3">
-              Dent House Marrakech is a premier center of excellence for cosmetic dentistry, premium porcelain veneers, and 2-day smile transformations designed specifically for selective UK & international patients.
+              {tr(
+                'Dent House Marrakech is a premier center of excellence for cosmetic dentistry, premium porcelain veneers, and 2-day smile transformations designed specifically for discerning international patients.',
+                'Dent House Marrakech to renomowane centrum stomatologii estetycznej, licówek porcelanowych oraz metamorfoz uśmiechu w 2 dni dla wymagających pacjentów z całego świata.',
+                'Dent House Marrakech est un centre d’excellence en dentisterie esthétique, facettes en porcelaine et transformations du sourire en 2 jours pour une clientèle internationale exigeante.',
+                'Dent House Marrakech es un centro de excelencia en estética dental, carillas de porcelana y transformaciones de sonrisa en 2 días para pacientes internacionales exigentes.'
+              )}
             </p>
             <div className="pt-2 flex items-center gap-3 text-slate-300">
               <span className="flex items-center gap-1.5 text-[11px] font-medium">
                 <ShieldCheck className="w-4 h-4 text-sky-400" />
-                5-Year Veneers / 1-Year Bonding Warranty
+                {tr(
+                  '5-Year Veneers / 1-Year Bonding Warranty',
+                  '5 lat gwarancji na licówki / 1 rok na bonding',
+                  'Garantie 5 ans Facettes / 1 an Bonding',
+                  'Garantía 5 años Carillas / 1 año Bonding'
+                )}
               </span>
 
             </div>
@@ -31,32 +43,32 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation }) => {
           {/* Treatments Col */}
           <div>
             <h4 className="text-slate-200 font-bold uppercase tracking-wider text-xs mb-3">
-              Cosmetic Treatments
+              {tr('Cosmetic Treatments', 'Zabiegi Estetyczne', 'Soins Esthétiques', 'Tratamientos Estéticos')}
             </h4>
             <ul className="space-y-2">
               <li>
                 <Link to="/treatments#composite-bonding" className="hover:text-white transition-colors">
-                  Direct Composite Bonding (1-Yr Guarantee)
+                  {tr('Direct Composite Bonding (1-Yr Guarantee)', 'Direct Composite Bonding (1 rok gwarancji)', 'Composite Bonding Direct (Garantie 1 an)', 'Composite Bonding Directo (Garantía 1 año)')}
                 </Link>
               </li>
               <li>
                 <Link to="/treatments#emax-veneers" className="hover:text-white transition-colors">
-                  E.max Porcelain Veneers (5-Yr Guarantee)
+                  {tr('E.max Porcelain Veneers (5-Yr Guarantee)', 'Licówki Porcelanowe E.max (5 lat gwarancji)', 'Facettes Porcelaine E.max (Garantie 5 ans)', 'Carillas Porcelana E.max (Garantía 5 años)')}
                 </Link>
               </li>
               <li>
                 <Link to="/treatments#comparison" className="hover:text-white transition-colors">
-                  Composite Bonding vs. E.max Comparison
+                  {tr('Composite Bonding vs. E.max Comparison', 'Porównanie: Bonding vs. E.max', 'Comparatif Bonding vs. E.max', 'Comparativa Bonding vs. E.max')}
                 </Link>
               </li>
               <li>
                 <Link to="/treatments" className="hover:text-white transition-colors">
-                  Diastema & Gap Closure
+                  {tr('Diastema & Gap Closure', 'Zamykanie diastemy i przerw', 'Fermeture des espaces & diastèmes', 'Cierre de espacios y diastemas')}
                 </Link>
               </li>
               <li>
                 <Link to="/journey" className="hover:text-white transition-colors">
-                  Bespoke Smile Design &amp; Shade Matching
+                  {tr('Bespoke Smile Design & Shade Matching', 'Indywidualne projektowanie uśmiechu', 'Design du sourire & teinte sur mesure', 'Diseño de sonrisa y tono a medida')}
                 </Link>
               </li>
             </ul>
@@ -65,47 +77,47 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation }) => {
           {/* Packages & Experience Col */}
           <div>
             <h4 className="text-slate-200 font-bold uppercase tracking-wider text-xs mb-3">
-              Packages & Experience
+              {tr('Packages & Experience', 'Pakiety i Pobyt', 'Forfaits & Séjour', 'Paquetes y Experiencia')}
             </h4>
             <ul className="space-y-2">
               <li>
                 <Link to="/packages" className="hover:text-white transition-colors">
-                  All-Inclusive Hotel & Transfer Packages
+                  {tr('All-Inclusive Hotel & Transfer Packages', 'Pakiety All-Inclusive z hotelem i szoferem', 'Forfaits Tout-Inclus Hôtel & Transferts', 'Paquetes Todo Incluido Hotel y Traslados')}
                 </Link>
               </li>
               <li>
                 <Link to="/calculator" className="hover:text-white transition-colors">
-                  Instant Estimate &amp; Stay Calculator
+                  {tr('Instant Estimate & Stay Calculator', 'Kalkulator Wyceny i Pobytu', 'Calculateur d’Estimation & Séjour', 'Calculadora de Presupuesto y Estancia')}
                 </Link>
               </li>
               <li>
                 <Link to="/stories" className="hover:text-white transition-colors">
-                  Before & After Smile Stories
+                  {tr('Before & After Smile Stories', 'Efekty Przed i Po Pacjentów', 'Histoires & Sourires Avant / Après', 'Casos de Sonrisa Antes y Después')}
                 </Link>
               </li>
               <li>
                 <Link to="/journey" className="hover:text-white transition-colors">
-                  2-Day VIP Patient Journey
+                  {tr('2-Day VIP Patient Journey', '2-Dniowa Podróż Pacjenta VIP', 'Parcours Patient VIP en 2 Jours', 'Experiencia Paciente VIP en 2 Días')}
                 </Link>
               </li>
               <li>
                 <Link to="/aftercare" className="hover:text-white transition-colors">
-                  Aftercare Protocol & Night Guards
+                  {tr('Aftercare Protocol & Night Guards', 'Opieka Pozabiegowa i Szyny Relaksacyjne', 'Protocole Après-Soins & Gouttières', 'Cuidados Posteriores y Férulas')}
                 </Link>
               </li>
               <li>
                 <Link to="/faqs" className="hover:text-white transition-colors">
-                  UK & International Patient FAQs
+                  {tr('International Patient FAQs', 'Najczęstsze Pytania (FAQ)', 'Questions Fréquentes (FAQ)', 'Preguntas Frecuentes (FAQ)')}
                 </Link>
               </li>
               <li>
                 <Link to="/consultation" className="hover:text-white transition-colors text-slate-300 font-medium">
-                  Book Consultation (Online Form)
+                  {tr('Book Consultation (Online Form)', 'Rezerwacja Konsultacji Online', 'Demander un Devis en Ligne', 'Solicitar Consulta Online')}
                 </Link>
               </li>
               <li>
                 <Link to="/privacy" className="hover:text-white transition-colors text-sky-400 font-medium">
-                  Privacy Policy & Cookie Disclosures
+                  {tr('Privacy Policy & Cookie Disclosures', 'Polityka Prywatności i Cookies', 'Confidentialité & Cookies', 'Privacidad y Cookies')}
                 </Link>
               </li>
             </ul>
@@ -114,13 +126,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation }) => {
           {/* Contact Col */}
           <div>
             <h4 className="text-slate-200 font-bold uppercase tracking-wider text-xs mb-3">
-              UK & International Patient Desk
+              {tr('International Patient Desk', 'Międzynarodowe Biuro Pacjenta', 'Accueil Patients Internationaux', 'Atención Paciente Internacional')}
             </h4>
             <div className="space-y-3">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
                 <span className="leading-snug">
-                  Bd. Allal Al Fassi, Marrakech, Morocco
+                  {tr('Bd. Allal Al Fassi, Marrakech, Morocco', 'Bd. Allal Al Fassi, Marrakesz, Maroko', 'Bd. Allal Al Fassi, Marrakech, Maroc', 'Bd. Allal Al Fassi, Marrakech, Marruecos')}
                 </span>
               </div>
               <a
@@ -130,14 +142,14 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation }) => {
                 className="flex items-center gap-2.5 hover:text-white transition-colors"
               >
                 <MessageCircle className="w-4 h-4 text-[#25D366] shrink-0" />
-                <span>Concierge WhatsApp: {CLINIC_WHATSAPP_DISPLAY}</span>
+                <span>{tr('Concierge WhatsApp:', 'Concierge WhatsApp:', 'Conciergerie WhatsApp :', 'Conserjería WhatsApp:')} {CLINIC_WHATSAPP_DISPLAY}</span>
               </a>
               <a
                 href="tel:+212789668454"
                 className="flex items-center gap-2.5 hover:text-white transition-colors"
               >
                 <Phone className="w-4 h-4 text-sky-400 shrink-0" />
-                <span>Direct Line: {CLINIC_WHATSAPP_DISPLAY}</span>
+                <span>{tr('Direct Line:', 'Linia bezpośrednia:', 'Ligne directe :', 'Línea directa:')} {CLINIC_WHATSAPP_DISPLAY}</span>
               </a>
               <div className="pt-2">
                 <a
@@ -147,7 +159,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation }) => {
                   className="w-full py-2.5 px-3 text-xs font-semibold rounded-lg bg-[#0284C7] hover:bg-[#0369A1] text-white transition-colors cursor-pointer flex items-center justify-center gap-2 text-center"
                 >
                   <MessageCircle className="w-3.5 h-3.5 fill-white/20" />
-                  <span>Book Free Digital Assessment</span>
+                  <span>{tr('Book Free Digital Assessment', 'Zamów Darmową Ocenę Zdjęć', 'Évaluation Digitale Gratuite', 'Solicitar Evaluación Gratuita')}</span>
                 </a>
               </div>
             </div>
@@ -157,15 +169,15 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation }) => {
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
           <div>
-            © {new Date().getFullYear()} Dent House Marrakech. All rights reserved.
+            © {new Date().getFullYear()} Dent House Marrakech. {tr('All rights reserved.', 'Wszelkie prawa zastrzeżone.', 'Tous droits réservés.', 'Todos los derechos reservados.')}
           </div>
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-6 gap-y-2">
-            <span>Certified Premium Medical-Grade Materials</span>
+            <span>{tr('Certified Premium Medical-Grade Materials', 'Certyfikowane Materiały Medyczne', 'Matériaux Médicaux Certifiés', 'Materiales Médicos Certificados')}</span>
             <span className="text-slate-700 hidden sm:inline">·</span>
-            <span>Flights Arranged Independently</span>
+            <span>{tr('Flights Arranged Independently', 'Loty we własnym zakresie', 'Vols réservés séparément', 'Vuelos organizados por separado')}</span>
             <span className="text-slate-700 hidden sm:inline">·</span>
             <Link to="/privacy" className="text-slate-300 hover:text-white underline underline-offset-2 transition-colors">
-              Privacy & Cookie Policy
+              {tr('Privacy & Cookie Policy', 'Prywatność i Cookies', 'Politique de Confidentialité', 'Política de Privacidad')}
             </Link>
             <span className="text-slate-700 hidden sm:inline">·</span>
             <button
@@ -173,7 +185,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation }) => {
               onClick={() => window.dispatchEvent(new Event('open-cookie-banner'))}
               className="text-slate-400 hover:text-white underline underline-offset-2 transition-colors cursor-pointer"
             >
-              Cookie Preferences
+              {tr('Cookie Preferences', 'Ustawienia Cookies', 'Préférences Cookies', 'Preferencias de Cookies')}
             </button>
           </div>
         </div>

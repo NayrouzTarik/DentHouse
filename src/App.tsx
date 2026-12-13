@@ -12,6 +12,8 @@ import { ConsultationModal } from './components/ConsultationModal';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { EnquiryTrackingProvider } from './components/EnquiryTrackingProvider';
 import { ImageProtectionProvider } from './components/ImageProtectionProvider';
+import { CurrencyProvider } from './contexts/CurrencyContext';
+import { LanguageProvider } from './contexts/LanguageContext';
 import { trackBookingClick, initClarity } from './utils/analytics';
 import { MessageCircle } from 'lucide-react';
 import { getWhatsAppUrl } from './data/dentHouseData';
@@ -62,10 +64,12 @@ export function AppContent() {
   };
 
   return (
-    <ImageProtectionProvider>
-      <ScrollToTop />
-      <EnquiryTrackingProvider>
-        <div className="min-h-screen bg-white text-slate-800 flex flex-col font-sans selection:bg-sky-100 selection:text-sky-900">
+    <LanguageProvider>
+      <CurrencyProvider>
+        <ImageProtectionProvider>
+          <ScrollToTop />
+          <EnquiryTrackingProvider>
+        <div className="min-h-screen overflow-x-clip bg-white text-slate-800 flex flex-col font-sans selection:bg-sky-100 selection:text-sky-900">
           {/* Navigation Bar */}
           <Navbar onOpenConsultation={handleOpenConsultation} />
 
@@ -163,23 +167,25 @@ export function AppContent() {
         <CookieConsentBanner />
 
         {/* Floating Quick WhatsApp Action */}
-        <div className="fixed bottom-5 right-5 z-40">
+        <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40">
           <a
             href={getWhatsAppUrl("Hello, I would like to request a free consultation at Dent House Marrakech.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2.5 px-4 py-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold rounded-full shadow-xl hover:shadow-2xl transition-all cursor-pointer active:scale-95 group"
+            className="flex items-center gap-2 p-3.5 sm:px-4 sm:py-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold rounded-full shadow-xl hover:shadow-2xl transition-all cursor-pointer active:scale-95 group"
             aria-label="Chat with Concierge on WhatsApp"
           >
             <MessageCircle className="w-5 h-5 fill-white/20 shrink-0" />
-            <span className="text-xs sm:text-sm font-bold pr-1">
-              Chat on WhatsApp
+            <span className="hidden sm:inline text-xs sm:text-sm font-bold pr-1">
+              {`Chat on WhatsApp`}
             </span>
           </a>
         </div>
       </div>
       </EnquiryTrackingProvider>
-    </ImageProtectionProvider>
+        </ImageProtectionProvider>
+      </CurrencyProvider>
+    </LanguageProvider>
   );
 }
 

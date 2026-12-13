@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { EMAX_PACKAGES, BONDING_PACKAGES, getWhatsAppUrl } from '../data/dentHouseData';
+import { EMAX_PACKAGES, BONDING_PACKAGES, SmilePackage, getWhatsAppUrl } from '../data/dentHouseData';
 import { SEOHead } from '../components/SEOHead';
+import { useCurrency, CURRENCIES } from '../contexts/CurrencyContext';
+import { useLanguage } from '../contexts/LanguageContext';
+import { getTranslatedPackageSummary } from '../contexts/siteLocales';
 import { Check, Sliders, MessageCircle, ArrowRight, Sparkles, Clock, Hotel, Car, Users, User } from 'lucide-react';
 
 interface PackagesPageProps {
@@ -10,14 +13,16 @@ interface PackagesPageProps {
 
 export const PackagesPage: React.FC<PackagesPageProps> = () => {
   const [selectedTreatment, setSelectedTreatment] = useState<'bonding' | 'veneers'>('bonding');
-  const [bondingFilter, setBondingFilter] = useState<'all' | 'with_stay' | 'treatment_only'>('all');
+  const [tierFilter, setTierFilter] = useState<'all' | 'with_stay' | 'treatment_only'>('all');
+  const { currency, setCurrency } = useCurrency();
+  const { t, tr } = useLanguage();
 
   const isBonding = selectedTreatment === 'bonding';
-  const isVeneers = !isBonding;
+  const activePackages = isBonding ? BONDING_PACKAGES : EMAX_PACKAGES;
 
-  const filteredBondingPackages = BONDING_PACKAGES.filter((pkg) => {
-    if (bondingFilter === 'with_stay') return pkg.tierType === 'with_stay';
-    if (bondingFilter === 'treatment_only') return pkg.tierType === 'treatment_only';
+  const filteredPackages = activePackages.filter((pkg) => {
+    if (tierFilter === 'with_stay') return pkg.tierType === 'with_stay';
+    if (tierFilter === 'treatment_only') return pkg.tierType === 'treatment_only';
     return true;
   });
 
@@ -28,33 +33,40 @@ export const PackagesPage: React.FC<PackagesPageProps> = () => {
       {/* Page Header */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-center max-w-4xl">
         <span className="text-xs font-bold tracking-widest text-[#0284C7] uppercase font-sans">
-          ALL-INCLUSIVE PACKAGES · GBP (£) &amp; EUR (€)
+          {t('packages.eyebrow')} · GBP (£) · EUR (€) · USD ($) · PLN (zł)
         </span>
         <h1 className="text-3xl sm:text-5xl font-serif font-bold text-slate-900 mt-2 tracking-tight">
-          Marrakech Smile Makeover Packages &amp; Guide Prices
+          {t('packages.title')}
         </h1>
         <p className="mt-3 text-base text-slate-600 max-w-2xl mx-auto">
-          Starting guide prices for UK &amp; Irish patients including your cosmetic treatment, central Marrakech stay, and dedicated private chauffeur. Flights arranged independently — exact tailored quote confirmed free before you travel.
+          {t('packages.subtitle')}
         </p>
 
-        {/* High-Intent Trust & Tailored Quote Strip */}
-        <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-2 px-4 py-2.5 rounded-2xl bg-sky-50/90 border border-sky-100 text-xs text-slate-700 font-medium">
-          <span className="flex items-center gap-1.5">
-            <Check className="w-3.5 h-3.5 text-[#0284C7]" />
-            <span>£0 deposit for your tailored quote</span>
-          </span>
-          <span className="flex items-center gap-1.5">
-            <Check className="w-3.5 h-3.5 text-[#0284C7]" />
-            <span>Pay only for the teeth you actually need</span>
-          </span>
-          <span className="flex items-center gap-1.5">
-            <Check className="w-3.5 h-3.5 text-[#0284C7]" />
-            <span>30-day direct clinic quote lock</span>
-          </span>
+        {/* Prominent Currency Switcher Bar */}
+        <div className="mt-6 flex justify-center">
+          <div className="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 p-2 rounded-2xl bg-sky-50/80 border border-sky-200/80 shadow-xs">
+            <span className="text-xs sm:text-[13px] font-bold text-slate-700 px-2">
+              {tr('Select Currency:', 'Wybierz walutę:', 'Choisir la devise :', 'Elegir moneda:')}
+            </span>
+            {CURRENCIES.map((c) => (
+              <button
+                key={c.code}
+                type="button"
+                onClick={() => setCurrency(c.code)}
+                className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                  currency === c.code
+                    ? 'bg-[#0284C7] text-white shadow-sm'
+                    : 'bg-white text-slate-700 border border-slate-200 hover:border-[#0284C7] hover:text-[#0284C7]'
+                }`}
+              >
+                {c.shortLabel}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Treatment Tab Switcher */}
-        <div className="mt-8 inline-flex p-1.5 rounded-2xl bg-slate-100 border border-slate-200/80 max-w-lg w-full">
+        <div className="mt-6 inline-flex p-1.5 rounded-2xl bg-slate-100 border border-slate-200/80 max-w-lg w-full">
           <button
             type="button"
             onClick={() => setSelectedTreatment('bonding')}
@@ -68,7 +80,7 @@ export const PackagesPage: React.FC<PackagesPageProps> = () => {
               Composite Bonding
             </span>
             <span className={`text-xs sm:text-[13px] font-medium ${isBonding ? 'text-slate-500' : 'text-slate-400'}`}>
-              Zero drilling · Natural aesthetics
+              {tr('Zero drilling · 1 clinical visit', 'Bez szlifowania · 1 wizyta', 'Sans fraisage · 1 séance', 'Sin tallado · 1 visita')}
             </span>
           </button>
 
@@ -76,16 +88,16 @@ export const PackagesPage: React.FC<PackagesPageProps> = () => {
             type="button"
             onClick={() => setSelectedTreatment('veneers')}
             className={`flex-1 py-3.5 px-5 rounded-xl transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
-              isVeneers
+              !isBonding
                 ? 'bg-white text-slate-900 shadow-sm'
                 : 'text-slate-500 hover:text-slate-900'
             }`}
           >
             <span className="text-sm sm:text-base font-bold tracking-tight">
-              E.max Porcelain Veneers
+              E.max Veneers
             </span>
-            <span className={`text-xs sm:text-[13px] font-medium ${isVeneers ? 'text-slate-500' : 'text-slate-400'}`}>
-              Lab-crafted ceramic shields
+            <span className={`text-xs sm:text-[13px] font-medium ${!isBonding ? 'text-slate-500' : 'text-slate-400'}`}>
+              {tr('Lab-crafted ceramic shields', 'Ręczna ceramika laboratoryjna', 'Céramique façonnée en labo', 'Cerámica artesanal de laboratorio')}
             </span>
           </button>
         </div>
@@ -93,412 +105,204 @@ export const PackagesPage: React.FC<PackagesPageProps> = () => {
         <div className="mt-3 flex items-center justify-center gap-2 text-xs text-slate-500">
           <Clock className="w-3.5 h-3.5 text-[#0284C7]" />
           <span>
-            {isVeneers
-              ? 'E.max includes a 4 night luxury stay for precision digital laboratory crafting and master finishing.'
-              : 'Composite Bonding for up to 20 teeth. Choose between our Standard Package or Full Package with a 2-night luxury stay & transfers.'}
+            {!isBonding
+              ? tr(
+                  'E.max Veneers for up to 20 teeth. Choose between our Standard Package (treatment only) or Full Package with 4 nights luxury stay & transfers.',
+                  'Licówki E.max do 20 zębów. Wybierz Pakiet Standard (sam zabieg) lub Pełny Pakiet z 4 nocami pobytu i transferami.',
+                  'Facettes E.max jusqu’à 20 dents. Choisissez le Forfait Standard (soins seuls) ou le Forfait Complet avec 4 nuits & transferts.',
+                  'Carillas E.max hasta 20 dientes. Elige Paquete Estándar (solo tratamiento) o Completo con 4 noches de estancia y traslados.'
+                )
+              : tr(
+                  'Composite Bonding for up to 20 teeth. Choose between our Standard Package (treatment only) or Full Package with 2 nights luxury stay & transfers.',
+                  'Composite Bonding do 20 zębów. Wybierz Pakiet Standard (sam zabieg) lub Pełny Pakiet z 2 nocami pobytu i transferami.',
+                  'Composite Bonding jusqu’à 20 dents. Choisissez le Forfait Standard (soins seuls) ou le Forfait Complet avec 2 nuits & transferts.',
+                  'Composite Bonding hasta 20 dientes. Elige Paquete Estándar (solo tratamiento) o Completo con 2 noches de estancia y traslados.'
+                )}
           </span>
         </div>
 
-        {/* Secondary Sub-filter for Composite Bonding */}
-        {isBonding && (
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
-            <button
-              type="button"
-              onClick={() => setBondingFilter('all')}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                bondingFilter === 'all'
-                  ? 'bg-[#0284C7] text-white shadow-xs'
-                  : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
-              }`}
-            >
-              All Packages (6)
-            </button>
-            <button
-              type="button"
-              onClick={() => setBondingFilter('with_stay')}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                bondingFilter === 'with_stay'
-                  ? 'bg-[#0284C7] text-white shadow-xs'
-                  : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
-              }`}
-            >
-              Full Packages (3)
-            </button>
-            <button
-              type="button"
-              onClick={() => setBondingFilter('treatment_only')}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                bondingFilter === 'treatment_only'
-                  ? 'bg-[#0284C7] text-white shadow-xs'
-                  : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
-              }`}
-            >
-              Standard Packages (3)
-            </button>
-          </div>
-        )}
+        {/* Tier Sub-filter (Standard vs Full) for BOTH Bonding and E.max */}
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={() => setTierFilter('all')}
+            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+              tierFilter === 'all'
+                ? 'bg-[#0284C7] text-white shadow-xs'
+                : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+            }`}
+          >
+            {t('packages.all')}
+          </button>
+          <button
+            type="button"
+            onClick={() => setTierFilter('with_stay')}
+            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+              tierFilter === 'with_stay'
+                ? 'bg-[#0284C7] text-white shadow-xs'
+                : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+            }`}
+          >
+            {t('packages.full')}
+          </button>
+          <button
+            type="button"
+            onClick={() => setTierFilter('treatment_only')}
+            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+              tierFilter === 'treatment_only'
+                ? 'bg-[#0284C7] text-white shadow-xs'
+                : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+            }`}
+          >
+            {t('packages.standard')}
+          </button>
+        </div>
+
+        <p className="mt-3 text-xs text-slate-500 max-w-xl mx-auto">
+          {t('packages.groupNote')}
+        </p>
       </div>
 
       {/* Packages Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        {/* VENEERS VIEW (Original 4-column layout) */}
-        {isVeneers && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-            {EMAX_PACKAGES.map((pkg) => (
-              <div
-                key={pkg.id}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#0284C7] bg-sky-50 px-2.5 py-1 rounded-md">
-                    {pkg.badge}
-                  </span>
-
-                  <h3 className="text-xl font-serif font-bold text-slate-900 mt-3">
-                    {pkg.name}
-                  </h3>
-
-                  <div className="mt-4 pt-4 border-t border-slate-100">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">
-                      Starting from
-                    </span>
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-3xl font-extrabold text-slate-900 font-sans">
-                        £{pkg.pricePerPersonGBP.toLocaleString()}
-                      </span>
-                      <span className="text-xs text-slate-500 font-medium">/ person</span>
-                    </div>
-                    <div className="text-xs text-emerald-600 font-semibold mt-1">
-                      Save up to £{pkg.totalSaving.toLocaleString()} vs UK Private
-                    </div>
-                    <div className="text-[11px] text-slate-500 mt-1">
-                      Exact tailored quote confirmed after photo review
-                    </div>
-                  </div>
-
-                  <div className="mt-4 p-3 rounded-xl bg-slate-50 text-xs text-slate-600 space-y-1">
-                    <div className="font-semibold text-slate-800">{pkg.stayName}</div>
-                    <div className="text-slate-500 text-[11px]">{pkg.rideName}</div>
-                  </div>
-
-                  <ul className="mt-4 space-y-2 text-xs text-slate-600">
-                    {pkg.perks.slice(0, 5).map((perk, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0 mt-0.5" />
-                        <span>{perk}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-slate-100 space-y-2">
-                  <a
-                    href={getWhatsAppUrl(`Hello, I would like a tailored quote for the ${pkg.name} (${pkg.duration}) package at Dent House Marrakech.`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-[#0284C7] hover:bg-[#0369A1] text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5 fill-white/20" />
-                    <span>Get Tailored {pkg.partyType.toUpperCase()} Quote</span>
-                  </a>
-                  <Link
-                    to={`/consultation?treatment=${encodeURIComponent('E.max Porcelain Veneers (Set of 20 Teeth)')}&party=${pkg.partyType}&package=${encodeURIComponent(pkg.name)}`}
-                    className="block text-center text-[11px] font-semibold text-slate-500 hover:text-[#0284C7] transition-colors"
-                  >
-                    Or request quote online →
-                  </Link>
-                </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-12">
+        {/* Grouped Solo / Duo / Trio Sections */}
+        {tierFilter === 'all' ? (
+          <>
+            <div className="space-y-4">
+              <div className="flex items-center gap-2">
+                <User className="w-5 h-5 text-[#0284C7]" />
+                <h2 className="text-xl sm:text-2xl font-serif font-bold text-slate-900">
+                  {t('packages.solo')}
+                </h2>
               </div>
-            ))}
-
-            {/* Custom Plan Card for Veneers */}
-            <div className="rounded-2xl border-2 border-[#0284C7] bg-gradient-to-b from-sky-50/70 to-white p-6 shadow-md hover:shadow-lg transition-all flex flex-col justify-between relative">
-              <div className="absolute -top-3 right-4 bg-[#0284C7] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                100% Flexible
-              </div>
-
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#0284C7] bg-white px-2.5 py-1 rounded-md border border-sky-100">
-                  Bespoke Design
-                </span>
-
-                <h3 className="text-xl font-serif font-bold text-slate-900 mt-3">
-                  Custom E.max Smile Plan
-                </h3>
-
-                <div className="mt-4 pt-4 border-t border-sky-100">
-                  <span className="text-xs text-slate-500 block">Starting from</span>
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-3xl font-extrabold text-[#0284C7] font-sans">
-                      £3,450
-                    </span>
-                    <span className="text-xs text-slate-500 font-medium">/ person</span>
-                  </div>
-                  <div className="text-xs text-slate-500 mt-1">
-                    Custom 4-Night Luxury Plan
-                  </div>
-                </div>
-
-                <p className="mt-4 text-xs text-slate-600 leading-relaxed">
-                  Build your personalized 4-night luxury stay: customize teeth count, house stay duration (extra nights 50% off), companion guests, and desert tours.
-                </p>
-
-                <ul className="mt-4 space-y-2 text-xs text-slate-700">
-                  <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-[#0284C7]" />
-                    <span>20 E.max Veneers (Dedicated Clinical Care)</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-[#0284C7]" />
-                    <span>4 Night luxury stay for digital lab crafting</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-[#0284C7]" />
-                    <span>Duo (-15%) & Trio (-20%) discounts</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-[#0284C7]" />
-                    <span>Bring 2 guests for free (2-Room Upgrade)</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-sky-100">
-                <Link
-                  to="/calculator?treatment=veneers"
-                  className="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-[#0284C7] hover:bg-[#0369A1] text-white transition-all flex items-center justify-center gap-2 shadow-xs"
-                >
-                  <Sliders className="w-3.5 h-3.5" />
-                  <span>Open Custom Calculator</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* COMPOSITE BONDING VIEW */}
-        {isBonding && (
-          <div className="space-y-12">
-            {/* When "All Packages" is selected: Grouped sections by Solo, Duo, Trio */}
-            {bondingFilter === 'all' && (
-              <>
-                {/* 1. Solo Packages Section */}
-                <div className="space-y-4">
-                  <div className="flex items-center gap-2">
-                    <User className="w-5 h-5 text-[#0284C7]" />
-                    <h2 className="text-xl sm:text-2xl font-serif font-bold text-slate-900">
-                      Solo Packages · 1 Person
-                    </h2>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-                    {BONDING_PACKAGES.filter((p) => p.partyType === 'solo').map((pkg) => (
-                      <BondingCard key={pkg.id} pkg={pkg} />
-                    ))}
-                  </div>
-                </div>
-
-                {/* 2. Duo Packages Section */}
-                <div className="space-y-4">
-                  <div className="flex items-center gap-2">
-                    <Users className="w-5 h-5 text-[#0284C7]" />
-                    <h2 className="text-xl sm:text-2xl font-serif font-bold text-slate-900">
-                      Duo Packages · For 2 People
-                    </h2>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-                    {BONDING_PACKAGES.filter((p) => p.partyType === 'duo').map((pkg) => (
-                      <BondingCard key={pkg.id} pkg={pkg} />
-                    ))}
-                  </div>
-                </div>
-
-                {/* 3. Trio Packages Section */}
-                <div className="space-y-4">
-                  <div className="flex items-center gap-2">
-                    <Users className="w-5 h-5 text-[#0284C7]" />
-                    <h2 className="text-xl sm:text-2xl font-serif font-bold text-slate-900">
-                      Trio Packages · For 3 People
-                    </h2>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-                    {BONDING_PACKAGES.filter((p) => p.partyType === 'trio').map((pkg) => (
-                      <BondingCard key={pkg.id} pkg={pkg} />
-                    ))}
-                  </div>
-                </div>
-              </>
-            )}
-
-            {/* When filtered by "Treatment + Accommodation" or "Treatment Only" */}
-            {bondingFilter !== 'all' && (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-                {filteredBondingPackages.map((pkg) => (
-                  <BondingCard key={pkg.id} pkg={pkg} />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+                {activePackages.filter((p) => p.partyType === 'solo').map((pkg) => (
+                  <PackageCard key={pkg.id} pkg={pkg} />
                 ))}
               </div>
-            )}
+            </div>
 
-            {/* Custom Package Section / Card */}
-            <div className="rounded-2xl border-2 border-[#0284C7] bg-gradient-to-br from-sky-50/80 via-white to-sky-50/40 p-6 sm:p-8 shadow-sm">
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                <div className="space-y-3 max-w-2xl">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#0284C7] bg-white px-2.5 py-1 rounded-md border border-sky-100 shadow-2xs">
-                      100% BESPOKE
-                    </span>
-                    <span className="text-xs font-semibold text-slate-500">
-                      Tailored Travel & Smile Makeover
-                    </span>
-                  </div>
-
-                  <h3 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
-                    Custom Package
-                  </h3>
-
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    Our Custom Package remains available for patients who require a personalised treatment and travel arrangement. Pricing will be provided according to individual requirements and the dentist’s clinical assessment.
-                  </p>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 pt-2">
-                    <div className="flex items-center gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
-                      <span>Personalised tooth count & chairside sculpting</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
-                      <span>Flexible house stay length & companion options</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
-                      <span>Dedicated airport & clinic chauffeur transfers</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
-                      <span>Subject to dentist’s clinical assessment</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
-                  <a
-                    href={getWhatsAppUrl("Hello, I would like to inquire about a Custom Composite Bonding Package tailored to my requirements.")}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="py-3 px-6 rounded-xl text-xs sm:text-sm font-bold bg-[#0284C7] hover:bg-[#0369A1] text-white shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <MessageCircle className="w-4 h-4 fill-white/20" />
-                    <span>Inquire Custom Package</span>
-                  </a>
-
-                  <Link
-                    to="/calculator?treatment=bonding"
-                    className="py-3 px-6 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:text-[#0284C7] hover:border-[#0284C7]/40 transition-all flex items-center justify-center gap-2"
-                  >
-                    <Sliders className="w-4 h-4" />
-                    <span>Open Custom Calculator</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
+            <div className="space-y-4">
+              <div className="flex items-center gap-2">
+                <Users className="w-5 h-5 text-[#0284C7]" />
+                <h2 className="text-xl sm:text-2xl font-serif font-bold text-slate-900">
+                  {t('packages.duo')}
+                </h2>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+                {activePackages.filter((p) => p.partyType === 'duo').map((pkg) => (
+                  <PackageCard key={pkg.id} pkg={pkg} />
+                ))}
               </div>
             </div>
+
+            <div className="space-y-4">
+              <div className="flex items-center gap-2">
+                <Users className="w-5 h-5 text-[#0284C7]" />
+                <h2 className="text-xl sm:text-2xl font-serif font-bold text-slate-900">
+                  {t('packages.trio')}
+                </h2>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+                {activePackages.filter((p) => p.partyType === 'trio').map((pkg) => (
+                  <PackageCard key={pkg.id} pkg={pkg} />
+                ))}
+              </div>
+            </div>
+          </>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            {filteredPackages.map((pkg) => (
+              <PackageCard key={pkg.id} pkg={pkg} />
+            ))}
           </div>
         )}
 
-        {/* UK & Ireland vs. Marrakech Private Cost Comparison Table */}
-        <section className="mt-14">
-          <div className="text-center max-w-3xl mx-auto mb-6">
-            <span className="text-xs font-bold tracking-widest text-[#0284C7] uppercase font-sans">
-              TRANSPARENT COST BENCHMARK · GBP (£) &amp; EUR (€)
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mt-1.5">
-              UK &amp; Ireland Private Dental Prices vs. Dent House Marrakech
-            </h2>
-            <p className="mt-2 text-xs sm:text-sm text-slate-600">
-              Compare typical private clinic fees in London, Manchester, Birmingham, and Dublin against our starting Marrakech packages (EUR estimates shown for Irish &amp; European patients).
-            </p>
-          </div>
+        {/* Custom Package Section / Card */}
+        <div className="rounded-2xl border-2 border-[#0284C7] bg-gradient-to-br from-sky-50/80 via-white to-sky-50/40 p-6 sm:p-8 shadow-sm">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#0284C7] bg-white px-2.5 py-1 rounded-md border border-sky-100 shadow-2xs">
+                  {tr('100% BESPOKE', '100% INDYWIDUALNY', '100% SUR MESURE', '100% A MEDIDA')}
+                </span>
+                <span className="text-xs font-semibold text-slate-500">
+                  {tr('Tailored Travel & Smile Makeover', 'Indywidualny Pobyt i Uśmiech', 'Séjour & Sourire Personnalisés', 'Viaje y Sonrisa a Medida')}
+                </span>
+              </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
-            <table className="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead>
-                <tr className="bg-slate-900 text-white">
-                  <th className="py-4 px-5 font-semibold">Smile Treatment (20 Teeth)</th>
-                  <th className="py-4 px-5 font-semibold text-slate-300">UK Private Clinic</th>
-                  <th className="py-4 px-5 font-semibold text-slate-300">Ireland Private Clinic</th>
-                  <th className="py-4 px-5 font-semibold text-sky-300">Dent House Marrakech (From)</th>
-                  <th className="py-4 px-5 font-semibold text-emerald-300">Typical Saving</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                <tr className="bg-white">
-                  <th scope="row" className="py-3.5 px-5 font-bold text-slate-900">
-                    Composite Bonding (Treatment Only)
-                  </th>
-                  <td className="py-3.5 px-5 text-slate-600">£5,500 – £7,500</td>
-                  <td className="py-3.5 px-5 text-slate-600">€6,000 – €8,200</td>
-                  <td className="py-3.5 px-5 font-bold text-[#0284C7]">From £1,299 (~€1,520)</td>
-                  <td className="py-3.5 px-5 font-semibold text-emerald-700">Save up to 75%</td>
-                </tr>
-                <tr className="bg-slate-50/60">
-                  <th scope="row" className="py-3.5 px-5 font-bold text-slate-900">
-                    Composite Bonding + 2-Night Stay &amp; VIP Transfers
-                  </th>
-                  <td className="py-3.5 px-5 text-slate-600">£5,500 – £7,500 (no stay)</td>
-                  <td className="py-3.5 px-5 text-slate-600">€6,000 – €8,200 (no stay)</td>
-                  <td className="py-3.5 px-5 font-bold text-[#0284C7]">From £1,499 (~€1,755)</td>
-                  <td className="py-3.5 px-5 font-semibold text-emerald-700">Save up to £4,000+</td>
-                </tr>
-                <tr className="bg-white">
-                  <th scope="row" className="py-3.5 px-5 font-bold text-slate-900">
-                    Handcrafted E.max Porcelain Veneers + 4-Night Stay &amp; Transfers
-                  </th>
-                  <td className="py-3.5 px-5 text-slate-600">£11,000 – £14,500</td>
-                  <td className="py-3.5 px-5 text-slate-600">€12,500 – €16,000</td>
-                  <td className="py-3.5 px-5 font-bold text-slate-900">From £3,450 (~€4,040)</td>
-                  <td className="py-3.5 px-5 font-semibold text-emerald-700">Save up to 70%</td>
-                </tr>
-                <tr className="bg-slate-50/60">
-                  <th scope="row" className="py-3.5 px-5 font-bold text-slate-900">
-                    Duo (-15%) &amp; Trio (-20%) Group Packages
-                  </th>
-                  <td className="py-3.5 px-5 text-slate-600">Rarely discounted</td>
-                  <td className="py-3.5 px-5 text-slate-600">Rarely discounted</td>
-                  <td className="py-3.5 px-5 font-bold text-[#0284C7]">From £1,233 / €1,445 pp</td>
-                  <td className="py-3.5 px-5 font-semibold text-emerald-700">Extra 15%–20% OFF</td>
-                </tr>
-              </tbody>
-            </table>
+              <h3 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
+                {t('packages.customTitle')}
+              </h3>
+
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {tr(
+                  'Our Custom Package remains available for patients who require a personalised treatment and travel arrangement. Exact pricing is confirmed according to your individual requirements and the dentist’s clinical assessment.',
+                  'Nasz Pakiet Indywidualny jest dostępny dla pacjentów potrzebujących spersonalizowanego planu leczenia i podróży. Dokładną wycenę potwierdzamy po ocenie klinicznej lekarza.',
+                  'Notre Forfait Sur Mesure s’adresse aux patients souhaitant une organisation de soins et d’hébergement personnalisée. Le tarif exact est confirmé après évaluation clinique.',
+                  'Nuestro Paquete Personalizado está disponible para quienes requieren un plan de tratamiento y estancia a medida. El precio exacto se confirma tras la valoración clínica.'
+                )}
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 pt-2">
+                <div className="flex items-center gap-2">
+                  <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
+                  <span>{tr('Personalised tooth count & shade design', 'Dowolna liczba zębów i dobór odcienia', 'Nombre de dents & teinte sur mesure', 'Número de dientes y tono a medida')}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
+                  <span>{tr('Flexible house stay length & companion options', 'Elastyczna długość pobytu i goście', 'Durée du séjour et accompagnants flexibles', 'Estancia y acompañantes flexibles')}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
+                  <span>{tr('Dedicated airport & clinic chauffeur transfers', 'Dedykowany szofer lotnisko–klinika', 'Transferts chauffeur aéroport & clinique', 'Chófer privado aeropuerto y clínica')}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
+                  <span>{tr('Subject to dentist’s clinical assessment', 'Po ocenie klinicznej stomatologa', 'Sous réserve de l’évaluation clinique', 'Sujeto a valoración clínica')}</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+              <a
+                href={getWhatsAppUrl(`Hello, I would like to inquire about a Custom ${isBonding ? 'Composite Bonding' : 'E.max Veneers'} Package tailored to my requirements.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-3 px-6 rounded-xl text-xs sm:text-sm font-bold bg-[#0284C7] hover:bg-[#0369A1] text-white shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <MessageCircle className="w-4 h-4 fill-white/20" />
+                <span>{t('packages.customBtn')}</span>
+              </a>
+
+              <Link
+                to={`/calculator?treatment=${isBonding ? 'bonding' : 'veneers'}`}
+                className="py-3 px-6 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:text-[#0284C7] hover:border-[#0284C7]/40 transition-all flex items-center justify-center gap-2"
+              >
+                <Sliders className="w-4 h-4" />
+                <span>{t('packages.openCalc')}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
-          <p className="mt-2.5 text-[11px] text-slate-500 text-center">
-            *EUR (€) equivalents are indicative based on ~1.17 GBP/EUR exchange rate. All prices shown are starting guides; your exact tailored quote is confirmed in GBP or EUR during your free clinical assessment. See{' '}
-            <Link to="/treatments#comparison" className="text-[#0284C7] font-semibold hover:underline">
-              full composite vs. E.max clinical comparison
-            </Link>{' '}
-            or read our{' '}
-            <Link to="/aftercare" className="text-[#0284C7] font-semibold hover:underline">
-              UK &amp; Ireland warranty terms
-            </Link>
-            .
-          </p>
-        </section>
+        </div>
 
         {/* Customization Callout Banner */}
-        <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-sky-50 border border-sky-100 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="p-6 sm:p-8 rounded-2xl bg-sky-50 border border-sky-100 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1">
             <h4 className="text-lg font-bold text-slate-900">
-              Not satisfied with pre-set packages?
+              {t('packages.calcBannerTitle')}
             </h4>
             <p className="text-xs sm:text-sm text-slate-600 max-w-xl">
-              You can customize every single parameter — from extra nights at 50% discount to bringing 2 friends for free — with our instant starting-estimate calculator.
+              {t('packages.calcBannerDesc')}
             </p>
           </div>
           <div className="flex items-center gap-3 shrink-0">
             <Link
-              to="/calculator"
+              to={`/calculator?treatment=${isBonding ? 'bonding' : 'veneers'}`}
               className="py-2.5 px-5 rounded-xl text-xs sm:text-sm font-bold bg-[#0284C7] hover:bg-[#0369A1] text-white shadow-xs transition-all"
             >
-              Customize in Calculator
+              {t('packages.openCalc')}
             </Link>
             <a
               href={getWhatsAppUrl("Hello, I would like to ask about package options for E.max veneers and Composite bonding at Dent House Marrakech.")}
@@ -507,7 +311,7 @@ export const PackagesPage: React.FC<PackagesPageProps> = () => {
               className="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:text-[#0284C7] transition-all flex items-center gap-1.5"
             >
               <MessageCircle className="w-4 h-4 text-[#25D366]" />
-              <span>Ask on WhatsApp</span>
+              <span>{t('treatments.askWhatsapp')}</span>
             </a>
           </div>
         </div>
@@ -516,9 +320,21 @@ export const PackagesPage: React.FC<PackagesPageProps> = () => {
   );
 };
 
-// Reusable card component for Composite Bonding packages
-const BondingCard: React.FC<{ pkg: (typeof BONDING_PACKAGES)[0] }> = ({ pkg }) => {
+// Unified symmetric card component for both Composite Bonding & E.max Veneers packages
+const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
   const isStay = pkg.tierType === 'with_stay';
+  const isBonding = pkg.treatmentId === 'bonding';
+  const { currency, setCurrency, formatFromMap, formatPrice } = useCurrency();
+  const { lang, t, tr } = useLanguage();
+  const loc = getTranslatedPackageSummary(lang, pkg);
+
+  const treatmentParam = isBonding
+    ? 'Composite Bonding (Up to 20 Teeth)'
+    : 'E.max Porcelain Veneers (Set of 20 Teeth)';
+
+  const stayLabel = isBonding
+    ? tr('2 nights luxury stay & VIP transfers', '2 noce luksusowego pobytu i transfery VIP', '2 nuits séjour luxe & transferts VIP', '2 noches de estancia de lujo y traslados VIP')
+    : tr('4 nights luxury stay & VIP transfers', '4 noce luksusowego pobytu i transfery VIP', '4 nuits séjour luxe & transferts VIP', '4 noches de estancia de lujo y traslados VIP');
 
   return (
     <div
@@ -535,74 +351,101 @@ const BondingCard: React.FC<{ pkg: (typeof BONDING_PACKAGES)[0] }> = ({ pkg }) =
               isStay ? 'text-[#0284C7] bg-sky-50' : 'text-slate-600 bg-slate-100'
             }`}
           >
-            {pkg.badge}
+            {loc.badge}
           </span>
           <span className="text-[11px] font-medium text-slate-500">
-            {pkg.partyType === 'solo' ? '1 Person' : pkg.partyType === 'duo' ? '2 People' : '3 People'}
+            {pkg.partyType === 'solo'
+              ? tr('1 Person', '1 Osoba', '1 Personne', '1 Persona')
+              : pkg.partyType === 'duo'
+              ? tr('2 People', '2 Osoby', '2 Personnes', '2 Personas')
+              : tr('3 People', '3 Osoby', '3 Personnes', '3 Personas')}
           </span>
         </div>
 
         <h3 className="text-xl font-serif font-bold text-slate-900 mt-3">
-          {pkg.name}
+          {loc.name}
         </h3>
-        {pkg.subtitle && (
+        {loc.subtitle && (
           <p className="text-xs text-slate-500 font-medium mt-1">
-            {pkg.subtitle}
+            {loc.subtitle}
           </p>
         )}
 
-        {/* Price Display */}
+        {/* Price Display + Quick Currency Selector */}
         <div className="mt-4 pt-4 border-t border-slate-100">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block mb-0.5">
-            Starting from
-          </span>
+          <div className="flex items-center justify-between gap-2 mb-1">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              {t('packages.startingFrom')}
+            </span>
+            <div className="inline-flex items-center gap-1 bg-slate-100/90 p-0.5 rounded-lg border border-slate-200/80">
+              {CURRENCIES.map((c) => (
+                <button
+                  key={c.code}
+                  type="button"
+                  onClick={() => setCurrency(c.code)}
+                  title={`Show in ${c.code}`}
+                  className={`px-1.5 py-0.5 rounded-md text-[10px] font-bold transition-all cursor-pointer ${
+                    currency === c.code
+                      ? 'bg-slate-900 text-white shadow-2xs'
+                      : 'text-slate-600 hover:text-[#0284C7]'
+                  }`}
+                >
+                  {c.symbol}
+                </button>
+              ))}
+            </div>
+          </div>
           {pkg.partyType === 'solo' ? (
             <div>
-              <div className="flex items-baseline gap-1">
+              <div className="flex items-baseline gap-1.5">
                 <span className="text-3xl font-extrabold text-slate-900 font-sans">
-                  £{pkg.pricePerPersonGBP.toLocaleString()}
+                  {formatFromMap(pkg.totalPrices)}
                 </span>
-                <span className="text-xs text-slate-500 font-medium">per person</span>
+                <span className="text-xs text-slate-500 font-medium">{t('packages.perPerson')}</span>
               </div>
               <div className="text-xs text-slate-500 font-medium mt-1">
-                Guide for up to 20 teeth · Exact quote after photo review
-              </div>
-              <div className="text-xs text-emerald-600 font-semibold mt-1">
-                Save up to £{pkg.totalSaving.toLocaleString()} vs UK Private
+                {tr(
+                  'Guide for up to 20 teeth · Exact quote after photo review',
+                  'Cena orientacyjna do 20 zębów · Dokładna wycena po zdjęciach',
+                  'Tarif indicatif jusqu’à 20 dents · Devis exact après photos',
+                  'Precio orientativo hasta 20 dientes · Presupuesto tras fotos'
+                )}
               </div>
             </div>
           ) : (
             <div>
               <div className="flex items-baseline gap-2 flex-wrap">
                 <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-sans">
-                  £{pkg.totalPriceGBP.toLocaleString()}
+                  {formatFromMap(pkg.totalPrices)}
                 </span>
-                <span className="text-xs text-slate-600 font-bold">total</span>
+                <span className="text-xs text-slate-600 font-bold">{t('packages.total')}</span>
                 <span className="text-slate-300">·</span>
-                <span className="text-xs font-semibold text-slate-600">
-                  From £{pkg.pricePerPersonGBP.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })} per person
+                <span className="text-xs font-semibold text-emerald-700">
+                  {formatFromMap(pkg.perPersonPrices)} / {t('packages.perPerson')}
                 </span>
               </div>
               <div className="text-xs text-slate-500 font-medium mt-1">
-                Guide for up to 20 teeth per person · Exact quote after photo review
-              </div>
-              <div className="text-xs text-emerald-600 font-semibold mt-1">
-                Save up to £{pkg.totalSaving.toLocaleString()} vs UK Private
+                {tr(
+                  `Total for ${pkg.partyType === 'duo' ? '2' : '3'} patients (up to 20 teeth each)`,
+                  `Łącznie dla ${pkg.partyType === 'duo' ? '2' : '3'} osób (do 20 zębów każda)`,
+                  `Total pour ${pkg.partyType === 'duo' ? '2' : '3'} patients (jusqu’à 20 dents chacun)`,
+                  `Total para ${pkg.partyType === 'duo' ? '2' : '3'} pacientes (hasta 20 dientes c/u)`
+                )}
               </div>
             </div>
           )}
         </div>
 
-        {/* Attractive Upgrade Highlight Offer Banner (Full Package) OR Upgrade Nudge (Standard Package) */}
-        {pkg.upgradeNote ? (
+        {/* Highlight Banner (Balanced across Standard & Full) */}
+        {loc.upgradeNote ? (
           <div className="mt-3.5 p-3 rounded-xl bg-gradient-to-r from-sky-50 via-sky-50/80 to-white border border-sky-200/90 flex items-start gap-2.5 text-xs shadow-2xs">
             <Sparkles className="w-4 h-4 text-[#0284C7] shrink-0 mt-0.5" />
             <div className="leading-snug">
               <span className="font-bold text-[#0284C7] block text-[11px] uppercase tracking-wider mb-0.5">
-                ★ Most Popular With UK Patients
+                {tr('★ All-Inclusive Full Package', '★ Pełny Pakiet All-Inclusive', '★ Forfait Tout-Inclus', '★ Paquete Todo Incluido')}
               </span>
               <span className="font-semibold text-slate-800">
-                {pkg.upgradeNote}
+                {loc.upgradeNote}
               </span>
             </div>
           </div>
@@ -611,59 +454,60 @@ const BondingCard: React.FC<{ pkg: (typeof BONDING_PACKAGES)[0] }> = ({ pkg }) =
             <Sparkles className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
             <div className="leading-snug">
               <span className="font-bold text-slate-700 block text-[11px] uppercase tracking-wider mb-0.5">
-                Flexible Clinical-Only Option
+                {tr('Flexible Treatment-Only Option', 'Elastyczna Opcja Samego Zabiegu', 'Option Soins Uniquement Flexible', 'Opción Flexible Solo Tratamiento')}
               </span>
               <span className="text-slate-600">
-                Ideal if you already have a hotel in Marrakech—or upgrade to the Full Package from +£200 for stay &amp; VIP transfers.
+                {tr(
+                  `Ideal if you already have accommodation in Marrakech—or choose the Full Package for ${stayLabel}.`,
+                  `Idealne, jeśli masz już nocleg w Marrakeszu — albo wybierz Pełny Pakiet (${stayLabel}).`,
+                  `Idéal si vous avez déjà votre hébergement — ou choisissez le Forfait Complet (${stayLabel}).`,
+                  `Ideal si ya tienes alojamiento en Marrakech — o elige el Paquete Completo (${stayLabel}).`
+                )}
               </span>
             </div>
           </div>
         )}
 
-        {/* Accommodation & Transfers Details Box */}
+        {/* Accommodation & Transfers Box */}
         {isStay ? (
           <div className="mt-4 p-3 rounded-xl text-xs space-y-1 bg-sky-50/50 text-slate-700 border border-sky-100/60">
             <div className="flex items-center gap-1.5 font-semibold text-slate-800">
               <Hotel className="w-3.5 h-3.5 text-[#0284C7]" />
-              <span>{pkg.stayName}</span>
+              <span>{loc.stayName}</span>
             </div>
             <div className="flex items-center gap-1.5 text-slate-500 text-[11px]">
               <Car className="w-3.5 h-3.5 text-[#0284C7]" />
-              <span>{pkg.rideName}</span>
+              <span>{loc.rideName}</span>
             </div>
           </div>
         ) : (
           <div className="mt-4 p-3 rounded-xl text-xs space-y-1 bg-slate-50 text-slate-600 border border-slate-200/70">
             <div className="flex items-center gap-1.5 font-semibold text-slate-700">
               <Hotel className="w-3.5 h-3.5 text-slate-400" />
-              <span>Self-Arranged Marrakech Stay</span>
+              <span>{tr('Self-Arranged Marrakech Stay', 'Własne Zakwaterowanie w Marrakeszu', 'Hébergement Organisé par Vos Soins', 'Alojamiento por Tu Cuenta')}</span>
             </div>
             <div className="flex items-center gap-1.5 text-slate-500 text-[11px]">
               <Car className="w-3.5 h-3.5 text-slate-400" />
-              <span>Clinic visit ~2–3 hrs · Own transport to clinic</span>
+              <span>{tr('Own accommodation & local clinic transfers', 'Własny hotel i dojazdy lokalne', 'Votre logement & trajets locaux', 'Tu propio alojamiento y traslados')}</span>
             </div>
           </div>
         )}
 
         {/* Feature List */}
         <ul className="mt-4 space-y-2 text-xs text-slate-600">
-          {pkg.perks.map((perk, i) => (
+          {loc.perks.map((perk, i) => (
             <li key={i} className="flex items-start gap-2">
               <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0 mt-0.5" />
               <span>{perk}</span>
             </li>
           ))}
           {!isStay && (
-            <>
-              <li className="flex items-start gap-2">
-                <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0 mt-0.5" />
-                <span>Written UK &amp; Ireland Clinical Passport &amp; shade records</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0 mt-0.5" />
-                <span>£0 upfront deposit required for your tailored quote</span>
-              </li>
-            </>
+            <li className="flex items-start gap-2">
+              <Check className="w-3.5 h-3.5 text-[#0284C7] shrink-0 mt-0.5" />
+              <span>
+                {formatPrice(0)} {tr('upfront deposit required for your tailored quote', 'zaliczki wstępnej za indywidualną wycenę', 'd’acompte requis pour votre devis', 'de depósito inicial para tu presupuesto')}
+              </span>
+            </li>
           )}
         </ul>
       </div>
@@ -675,19 +519,17 @@ const BondingCard: React.FC<{ pkg: (typeof BONDING_PACKAGES)[0] }> = ({ pkg }) =
           target="_blank"
           rel="noopener noreferrer"
           className={`w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs ${
-            isStay
-              ? 'bg-[#0284C7] hover:bg-[#0369A1]'
-              : 'bg-slate-900 hover:bg-slate-800'
+            isStay ? 'bg-[#0284C7] hover:bg-[#0369A1]' : 'bg-slate-900 hover:bg-slate-800'
           }`}
         >
           <MessageCircle className="w-3.5 h-3.5 fill-white/20" />
-          <span>Get Tailored Quote on WhatsApp</span>
+          <span>{t('packages.getQuoteWa')}</span>
         </a>
         <Link
-          to={`/consultation?treatment=${encodeURIComponent('Composite Bonding (Up to 20 Teeth)')}&party=${pkg.partyType}&package=${encodeURIComponent(pkg.name)}`}
+          to={`/consultation?treatment=${encodeURIComponent(treatmentParam)}&party=${pkg.partyType}&package=${encodeURIComponent(pkg.name)}`}
           className="block text-center text-[11px] font-semibold text-slate-500 hover:text-[#0284C7] transition-colors"
         >
-          Or request quote online →
+          {t('packages.requestOnline')}
         </Link>
       </div>
     </div>

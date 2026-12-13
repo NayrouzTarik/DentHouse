@@ -11,6 +11,7 @@ import {
   ArrowRight,
   Send,
   Loader2,
+  ChevronDown,
 } from 'lucide-react';
 import {
   CLINIC_WHATSAPP_DISPLAY,
@@ -21,12 +22,16 @@ import {
 } from '../data/dentHouseData';
 import { trackGenerateLead, trackGoogleAdsConversion } from '../utils/analytics';
 import { SEOHead } from '../components/SEOHead';
+import { useLanguage } from '../contexts/LanguageContext';
+import { useCurrency } from '../contexts/CurrencyContext';
 
 interface ConsultationPageProps {
   onOpenConsultation?: () => void;
 }
 
 export const ConsultationPage: React.FC<ConsultationPageProps> = () => {
+  const { t, tr } = useLanguage();
+  const { formatPrice } = useCurrency();
   const [searchParams] = useSearchParams();
   const initialTreatmentParam = searchParams.get('treatment') || '';
   const initialPartyParam = searchParams.get('party') || '';
@@ -52,7 +57,7 @@ export const ConsultationPage: React.FC<ConsultationPageProps> = () => {
       : '1 (Solo)';
 
   const prefilledNote = initialPackageParam
-    ? `Package interest: ${initialPackageParam}${initialEstimateParam ? ` (Starting guide: From £${initialEstimateParam}/person)` : ''}. Please confirm my exact tailored quote and available dates.`
+    ? `Package interest: ${initialPackageParam}${initialEstimateParam ? ` (Starting guide: From ${initialEstimateParam}/person)` : ''}. Please confirm my exact tailored quote and available dates.`
     : '';
 
   const [formData, setFormData] = useState({
@@ -189,26 +194,31 @@ I would like to share photos of my smile for a clinical assessment.`;
           {/* Page Header */}
           <div className="max-w-3xl mb-10">
             <span className="text-xs font-bold tracking-widest text-[#0284C7] uppercase font-sans block mb-2">
-              FREE TAILORED QUOTE &amp; CLINICAL ASSESSMENT
+              {t('consultation.eyebrow')}
             </span>
             <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight">
-              Get your exact smile quote &amp; book your consultation
+              {t('consultation.title')}
             </h1>
             <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
-              Tell us what you&apos;re looking for and receive your personalised smile plan and exact GBP/EUR quote within 2 hours — with zero deposit and zero obligation.
+              {tr(
+                "Tell us what you're looking for and receive your personalised smile plan and exact tailored quote in GBP, EUR, USD, or PLN within 2 hours — with zero deposit and zero obligation.",
+                'Opisz nam swoje oczekiwania i odbierz spersonalizowany plan oraz dokładną wycenę (GBP, EUR, USD, PLN) w ciągu 2 godzin — bez zaliczki i zobowiązań.',
+                'Décrivez-nous vos attentes et recevez votre plan personnalisé et votre devis exact (GBP, EUR, USD, PLN) sous 2 heures — sans acompte ni engagement.',
+                'Cuéntanos lo que buscas y recibe tu plan personalizado y presupuesto exacto (GBP, EUR, USD o PLN) en menos de 2 horas — sin depósito ni compromiso.'
+              )}
             </p>
             <div className="mt-4 flex flex-wrap gap-2.5 text-xs font-semibold text-slate-700">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-2xs">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                <span>£0 deposit to get assessed</span>
+                <span>{formatPrice(0)} {tr('deposit to get assessed', 'zaliczki za ocenę', 'd’acompte pour votre avis', 'depósito por valoración')}</span>
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-2xs">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Direct reply within 2 hours</span>
+                <span>{tr('Direct reply within 2 hours', 'Odpowiedź w ciągu 2 godzin', 'Réponse directe sous 2 heures', 'Respuesta directa en 2 horas')}</span>
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-2xs">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                <span>30-day direct clinic quote lock</span>
+                <span>{tr('30-day direct clinic quote lock', 'Gwarancja ceny przez 30 dni', 'Tarif garanti 30 jours', 'Presupuesto garantizado 30 días')}</span>
               </span>
             </div>
           </div>
@@ -285,7 +295,7 @@ I would like to share photos of my smile for a clinical assessment.`;
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="fullName" className="block text-xs font-semibold text-slate-700 mb-1.5">
-                        Full name *
+                        {tr('Full name *', 'Imię i nazwisko *', 'Nom complet *', 'Nombre completo *')}
                       </label>
                       <input
                         id="fullName"
@@ -299,14 +309,14 @@ I would like to share photos of my smile for a clinical assessment.`;
                     </div>
                     <div>
                       <label htmlFor="phone" className="block text-xs font-semibold text-slate-700 mb-1.5">
-                        WhatsApp or phone *
+                        {tr('WhatsApp or phone *', 'WhatsApp lub telefon *', 'WhatsApp ou téléphone *', 'WhatsApp o teléfono *')}
                       </label>
                       <input
                         id="phone"
                         type="tel"
                         name="phone"
                         required
-                        placeholder="+44 ..."
+                        placeholder="+48 / +33 / +44 ..."
                         value={formData.phone}
                         onChange={handleChange}
                         className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 outline-hidden text-sm text-slate-900 transition-colors placeholder:text-slate-400"
@@ -318,7 +328,7 @@ I would like to share photos of my smile for a clinical assessment.`;
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="email" className="block text-xs font-semibold text-slate-700 mb-1.5">
-                        Email (optional)
+                        {tr('Email (optional)', 'Email (opcjonalnie)', 'E-mail (optionnel)', 'Correo electrónico (opcional)')}
                       </label>
                       <input
                         id="email"
@@ -332,22 +342,25 @@ I would like to share photos of my smile for a clinical assessment.`;
                     </div>
                     <div>
                       <label htmlFor="treatment" className="block text-xs font-semibold text-slate-700 mb-1.5">
-                        Treatment of interest *
+                        {tr('Treatment of interest *', 'Wybierz zabieg *', 'Traitement souhaité *', 'Tratamiento de interés *')}
                       </label>
-                      <select
-                        id="treatment"
-                        name="treatment"
-                        required
-                        value={formData.treatment}
-                        onChange={handleChange}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 outline-hidden text-sm text-slate-900 transition-colors bg-white"
-                      >
-                        <option value="">Select...</option>
-                        <option value="Composite Bonding (Up to 20 Teeth)">Direct Composite Bonding (Up to 20 Teeth)</option>
-                        <option value="E.max Porcelain Veneers (Set of 20 Teeth)">Handcrafted E.max Porcelain Veneers (Set of 20 Teeth)</option>
-                        <option value="Both / Compare Bonding & Veneers">Both / Compare Bonding &amp; Veneers</option>
-                        <option value="Custom treatment">Custom treatment (specify below)...</option>
-                      </select>
+                      <div className="relative">
+                        <select
+                          id="treatment"
+                          name="treatment"
+                          required
+                          value={formData.treatment}
+                          onChange={handleChange}
+                          className="w-full appearance-none px-3.5 py-2.5 pr-10 rounded-xl border border-slate-200 focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 outline-hidden text-sm text-slate-900 transition-colors bg-white cursor-pointer"
+                        >
+                          <option value="">Select...</option>
+                          <option value="Composite Bonding (Up to 20 Teeth)">Direct Composite Bonding (Up to 20 Teeth)</option>
+                          <option value="E.max Porcelain Veneers (Set of 20 Teeth)">Handcrafted E.max Porcelain Veneers (Set of 20 Teeth)</option>
+                          <option value="Both / Compare Bonding & Veneers">Both / Compare Bonding &amp; Veneers</option>
+                          <option value="Custom treatment">Custom treatment (specify below)...</option>
+                        </select>
+                        <ChevronDown className="w-4 h-4 text-slate-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+                      </div>
 
                       {formData.treatment === 'Custom treatment' && (
                         <div className="mt-2.5 animate-in fade-in duration-200">
@@ -372,13 +385,13 @@ I would like to share photos of my smile for a clinical assessment.`;
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="travelDates" className="block text-xs font-semibold text-slate-700 mb-1.5">
-                        Preferred travel dates (optional)
+                        {tr('Preferred travel dates (optional)', 'Planowany termin przylotu (opcjonalnie)', 'Dates de séjour souhaitées (optionnel)', 'Fechas de viaje aproximadas (opcional)')}
                       </label>
                       <input
                         id="travelDates"
                         type="text"
                         name="travelDates"
-                        placeholder="e.g. mid-March"
+                        placeholder={tr('e.g. mid-March', 'np. połowa marca', 'ex. mi-mars', 'ej. mediados de marzo')}
                         value={formData.travelDates}
                         onChange={handleChange}
                         className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 outline-hidden text-sm text-slate-900 transition-colors placeholder:text-slate-400"
@@ -386,38 +399,46 @@ I would like to share photos of my smile for a clinical assessment.`;
                     </div>
                     <div>
                       <label htmlFor="patients" className="block text-xs font-semibold text-slate-700 mb-1.5">
-                        Number of patients
+                        {tr('Number of patients', 'Liczba pacjentów', 'Nombre de patients', 'Número de pacientes')}
                       </label>
-                      <select
-                        id="patients"
-                        name="patients"
-                        value={formData.patients}
-                        onChange={handleChange}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 outline-hidden text-sm text-slate-900 transition-colors bg-white"
-                      >
-                        <option value="1 (Solo)">1 (Solo)</option>
-                        <option value="2 (Duo - 15% discount)">2 (Duo - 15% discount)</option>
-                        <option value="3 (Trio - 20% discount)">3 (Trio - 20% discount)</option>
-                      </select>
+                      <div className="relative">
+                        <select
+                          id="patients"
+                          name="patients"
+                          value={formData.patients}
+                          onChange={handleChange}
+                          className="w-full appearance-none px-3.5 py-2.5 pr-10 rounded-xl border border-slate-200 focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 outline-hidden text-sm text-slate-900 transition-colors bg-white cursor-pointer"
+                        >
+                          <option value="1 (Solo)">1 (Solo)</option>
+                          <option value="2 (Duo - 15% discount)">2 (Duo - 15% discount)</option>
+                          <option value="3 (Trio - 20% discount)">3 (Trio - 20% discount)</option>
+                        </select>
+                        <ChevronDown className="w-4 h-4 text-slate-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+                      </div>
                     </div>
                   </div>
 
                   {/* Row 4: Your message */}
                   <div>
                     <label htmlFor="message" className="block text-xs font-semibold text-slate-700 mb-1.5">
-                      Your message (optional)
+                      {tr('Your message (optional)', 'Twoja wiadomość (opcjonalnie)', 'Votre message (optionnel)', 'Tu mensaje (opcional)')}
                     </label>
                     <textarea
                       id="message"
                       name="message"
                       rows={4}
-                      placeholder="Tell us what you'd like to change about your smile."
+                      placeholder={tr("Tell us what you'd like to change about your smile.", 'Opowiedz nam, co chciałbyś poprawić w swoim uśmiechu.', 'Dites-nous ce que vous souhaitez améliorer dans votre sourire.', 'Cuéntanos qué te gustaría mejorar de tu sonrisa.')}
                       value={formData.message}
                       onChange={handleChange}
                       className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 outline-hidden text-sm text-slate-900 transition-colors placeholder:text-slate-400 resize-y"
                     />
                     <p className="mt-1.5 text-[11px] text-slate-500">
-                      Please don&apos;t upload photos here — send them securely on WhatsApp after submitting.
+                      {tr(
+                        "Please don't upload photos here — send them securely on WhatsApp after submitting.",
+                        'Nie dodawaj tutaj zdjęć — wyślij je bezpiecznie na WhatsApp po wysłaniu formularza.',
+                        'N’importez pas vos photos ici — envoyez-les sur WhatsApp après l’envoi.',
+                        'No subas fotos aquí — envíalas de forma segura por WhatsApp después.'
+                      )}
                     </p>
                   </div>
 
@@ -433,11 +454,16 @@ I would like to share photos of my smile for a clinical assessment.`;
                         className="mt-1 w-4 h-4 rounded text-slate-900 border-slate-300 focus:ring-slate-900 cursor-pointer"
                       />
                       <span className="text-xs text-slate-600 leading-relaxed">
-                        I consent to Dent House Marrakech processing my details, including any health information I share, to respond to my enquiry, as described in the{' '}
+                        {tr(
+                          'I consent to Dent House Marrakech processing my details, including any health information I share, to respond to my enquiry, as described in the',
+                          'Wyrażam zgodę na przetwarzanie moich danych przez Dent House Marrakech w celu udzielenia odpowiedzi zgodnie z',
+                          'J’accepte que Dent House Marrakech traite mes données pour répondre à ma demande conformément à la',
+                          'Consiento que Dent House Marrakech procese mis datos para responder a mi consulta según la'
+                        )}{' '}
                         <Link to="/privacy" className="text-slate-900 underline hover:text-[#0284C7]">
-                          Privacy Policy
+                          {tr('Privacy Policy', 'Polityką Prywatności', 'Politique de Confidentialité', 'Política de Privacidad')}
                         </Link>
-                        . My data is transferred to Morocco for this purpose.
+                        .
                       </span>
                     </label>
                   </div>
@@ -452,25 +478,25 @@ I would like to share photos of my smile for a clinical assessment.`;
                       {status === 'submitting' ? (
                         <>
                           <Loader2 className="w-4 h-4 animate-spin" />
-                          <span>Sending enquiry...</span>
+                          <span>{tr('Sending enquiry...', 'Wysyłanie...', 'Envoi en cours...', 'Enviando...')}</span>
                         </>
                       ) : (
                         <>
-                          <span>Send enquiry</span>
+                          <span>{tr('Send enquiry', 'Wyślij Zapytanie', 'Envoyer la Demande', 'Enviar Consulta')}</span>
                           <Send className="w-3.5 h-3.5" />
                         </>
                       )}
                     </button>
 
                     <div className="text-xs text-slate-500 flex items-center gap-1.5">
-                      <span>Prefer to chat?</span>
+                      <span>{tr('Prefer to chat?', 'Wolisz czat?', 'Préférez discuter ?', '¿Prefieres chat?')}</span>
                       <a
                         href={getWhatsAppUrl("Hello, I would like to enquire about a smile consultation at Dent House Marrakech.")}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="font-semibold text-slate-900 hover:text-[#0284C7] underline transition-colors"
                       >
-                        Message us on WhatsApp
+                        {tr('Message us on WhatsApp', 'Napisz na WhatsApp', 'Écrivez-nous sur WhatsApp', 'Escríbenos por WhatsApp')}
                       </a>
                     </div>
                   </div>
@@ -483,7 +509,7 @@ I would like to share photos of my smile for a clinical assessment.`;
               {/* Card 1: Clinic Details */}
               <div className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
                 <h2 className="font-serif text-2xl font-bold text-slate-900 mb-6">
-                  Clinic details
+                  {tr('Clinic details', 'Dane Kliniki', 'Coordonnées Clinique', 'Datos de la Clínica')}
                 </h2>
 
                 <div className="space-y-5 text-xs text-slate-600">
@@ -491,7 +517,7 @@ I would like to share photos of my smile for a clinical assessment.`;
                   <div className="flex items-start gap-3">
                     <MapPin className="w-4 h-4 text-slate-800 shrink-0 mt-0.5" />
                     <div>
-                      <div className="font-semibold text-slate-900 text-xs">Address</div>
+                      <div className="font-semibold text-slate-900 text-xs">{tr('Address', 'Adres', 'Adresse', 'Dirección')}</div>
                       <div className="text-slate-600 mt-0.5">Bd. Allal Al Fassi, Marrakech, Morocco</div>
                     </div>
                   </div>
@@ -510,7 +536,7 @@ I would like to share photos of my smile for a clinical assessment.`;
                         {CLINIC_WHATSAPP_DISPLAY}
                       </a>
                       <p className="text-[11px] text-slate-500 mt-0.5">
-                        Our team aims to reply on WhatsApp within 2 hours.
+                        {tr('Our team aims to reply on WhatsApp within 2 hours.', 'Nasz zespół odpowiada na WhatsApp w 2 godziny.', 'Notre équipe répond sur WhatsApp sous 2 heures.', 'Nuestro equipo responde por WhatsApp en 2 horas.')}
                       </p>
                     </div>
                   </div>
@@ -519,7 +545,7 @@ I would like to share photos of my smile for a clinical assessment.`;
                   <div className="flex items-start gap-3">
                     <Phone className="w-4 h-4 text-slate-800 shrink-0 mt-0.5" />
                     <div>
-                      <div className="font-semibold text-slate-900 text-xs">Reception</div>
+                      <div className="font-semibold text-slate-900 text-xs">{tr('Reception', 'Recepcja', 'Accueil', 'Recepción')}</div>
                       <a
                         href={`tel:${CLINIC_PHONE_DISPLAY.replace(/\s+/g, '')}`}
                         className="text-slate-900 font-medium hover:text-[#0284C7] transition-colors mt-0.5 block"
@@ -547,12 +573,25 @@ I would like to share photos of my smile for a clinical assessment.`;
                   <div className="flex items-start gap-3">
                     <Clock className="w-4 h-4 text-slate-800 shrink-0 mt-0.5" />
                     <div>
-                      <div className="font-semibold text-slate-900 text-xs">Opening hours</div>
+                      <div className="font-semibold text-slate-900 text-xs">{tr('Opening hours', 'Godziny otwarcia', 'Horaires d’ouverture', 'Horario de apertura')}</div>
                       <div className="text-slate-600 mt-0.5 leading-relaxed">
-                        Monday to Saturday: 09:00 - 19:00 (GMT+1). Closed Sundays for clinical deep-sterilisation.
+                        {tr(
+                          'Monday to Saturday: 09:00 - 19:00 (GMT+1). Closed Sundays for clinical deep-sterilisation.',
+                          'Poniedziałek – Sobota: 09:00 - 19:00 (GMT+1). W niedziele zamknięte na sterylizację kliniczną.',
+                          'Lundi au Samedi : 09h00 - 19h00 (GMT+1). Fermé le dimanche pour stérilisation clinique.',
+                          'Lunes a Sábado: 09:00 - 19:00 (GMT+1). Cerrado domingos por esterilización profunda.'
+                        )}
                       </div>
                       <p className="text-[11px] text-slate-500 mt-1">
-                        UK &amp; international patient support available 7 days a week on WhatsApp.
+                        {tr('International patient support available 7 days a week.', 'Wsparcie dla pacjentów 7 dni w tygodniu.', 'Support patients internationaux 7j/7.', 'Soporte al paciente internacional 7 días a la semana.')}{' '}
+                        <a
+                          href={getWhatsAppUrl("Hello, I have a special-case or urgent scheduling request for Dent House Marrakech.")}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold text-[#0284C7] hover:underline"
+                        >
+                          {t('consultation.specialCases')}
+                        </a>
                       </p>
                     </div>
                   </div>
@@ -566,7 +605,7 @@ I would like to share photos of my smile for a clinical assessment.`;
                     rel="noopener noreferrer"
                     className="w-full py-2.5 px-4 rounded-full border border-slate-300 hover:border-slate-400 text-slate-700 font-medium text-xs hover:bg-slate-50 transition-colors text-center block"
                   >
-                    Open in Google Maps
+                    {tr('Open in Google Maps', 'Otwórz w Google Maps', 'Ouvrir dans Google Maps', 'Abrir en Google Maps')}
                   </a>
                 </div>
               </div>
@@ -609,7 +648,7 @@ I would like to share photos of my smile for a clinical assessment.`;
                     <div>
                       <div className="font-semibold text-slate-900">Personalized Quote &amp; Advice</div>
                       <p className="text-slate-600 mt-0.5 leading-relaxed">
-                        Within 2 hours, we provide your personalised smile plan and exact tailored quote in GBP (£) and EUR (€) with zero hidden fees.
+                        Within 2 hours, we provide your personalised smile plan and exact tailored quote in GBP (£), EUR (€), USD ($), or PLN (zł) with zero hidden fees.
                       </p>
                     </div>
                   </div>

@@ -211,7 +211,7 @@ export const YourJourneySection: React.FC<YourJourneySectionProps> = ({ onOpenCo
             {/* Travel Perks Bento Box */}
             <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-4">
               <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                UK & International Concierge Inclusions
+                International Concierge Inclusions
               </div>
 
               <div className="grid grid-cols-2 gap-3 text-xs">

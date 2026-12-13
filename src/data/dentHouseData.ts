@@ -1,3 +1,5 @@
+import type { PriceMap } from '../contexts/CurrencyContext';
+
 export const CLINIC_WHATSAPP_NUMBER = '212789668454';
 export const CLINIC_WHATSAPP_DISPLAY = '+212 789-668454';
 export const CLINIC_PHONE_NUMBER = '0789668454';
@@ -54,8 +56,37 @@ export interface ExtraOption {
   id: string;
   name: string;
   priceGBP: number;
+  prices: PriceMap;
   description: string;
 }
+
+export const EXTRA_NIGHT_PRICES: PriceMap = {
+  GBP: 50,
+  EUR: 60,
+  USD: 70,
+  PLN: 280,
+};
+
+export const EXTRA_NIGHT_DELUXE_PRICES: PriceMap = {
+  GBP: 60,
+  EUR: 75,
+  USD: 85,
+  PLN: 335,
+};
+
+export const STAY_UPGRADE_BONDING_PRICES: PriceMap = {
+  GBP: 200,
+  EUR: 240,
+  USD: 270,
+  PLN: 1100,
+};
+
+export const STAY_UPGRADE_EMAX_PRICES: PriceMap = {
+  GBP: 450,
+  EUR: 530,
+  USD: 610,
+  PLN: 2510,
+};
 
 export const TREATMENTS: TreatmentOption[] = [
   {
@@ -83,9 +114,9 @@ export const TREATMENTS: TreatmentOption[] = [
     subtitle: 'Ultra-thin handcrafted ceramic shields',
     teethCount: 'Full Set of 20 Teeth',
     duration: '4 Night Luxury Stay',
-    dentHousePriceGBP: 3450,
+    dentHousePriceGBP: 3000,
     ukPrivatePriceGBP: 14500,
-    highlight: 'Top Choice for UK & International Patients',
+    highlight: 'Top Choice for International Patients',
     warranty: '5-Year Comprehensive Warranty',
     checkup: 'Full Digital Records & International Handover Files',
     description: 'Hand-layered premium E.max ceramic shields crafted in our digital lab with a 4 night luxury stay. 10 to 15 year lifespan, unmatched optical translucency, and stain resistance.',
@@ -151,92 +182,203 @@ export const EXTRAS_OPTIONS: ExtraOption[] = [
     id: 'medina-tour',
     name: 'Historic Medina & Souks Guided Tour',
     priceGBP: 45,
+    prices: { GBP: 45, EUR: 55, USD: 62, PLN: 255 },
     description: 'Private driver transfer to Medina with guided walking tour through historic quarters, Bahia Palace, and artisan souks.'
   },
   {
     id: 'agafay-tour',
     name: 'Agafay Desert Sunset Excursion & Dinner',
     priceGBP: 75,
+    prices: { GBP: 75, EUR: 90, USD: 102, PLN: 420 },
     description: 'Private chauffeur scenic drive to Agafay stone desert for sunset dinner with traditional Moroccan tagine and stargazing.'
   },
   {
     id: 'atlas-tour',
     name: 'Atlas Mountains & Ourika Valley Day Trip',
     priceGBP: 65,
+    prices: { GBP: 65, EUR: 78, USD: 88, PLN: 365 },
     description: 'Private scenic day tour through the High Atlas Mountains, Berber riverside villages, and waterfalls.'
   }
 ];
 
-export const EMAX_PACKAGES = [
+export interface SmilePackage {
+  id: string;
+  badge: string;
+  name: string;
+  subtitle: string;
+  treatmentType: string;
+  duration: string;
+  partyType: 'solo' | 'duo' | 'trio';
+  tierType: 'treatment_only' | 'with_stay';
+  treatmentId: 'bonding' | 'veneers';
+  pricePerPersonGBP: number;
+  totalPriceGBP: number;
+  perPersonPrices: PriceMap;
+  totalPrices: PriceMap;
+  stayName: string;
+  rideName: string;
+  upgradeNote?: string;
+  clinicalNote?: string;
+  perks: string[];
+}
+
+export const EMAX_PACKAGES: SmilePackage[] = [
   {
-    id: 'emax-solo',
-    badge: 'Solo Traveler',
-    name: 'E.max Solo Smile Holiday',
+    id: 'emax-solo-standard',
+    badge: 'Solo · Standard',
+    name: 'Standard E.max Package',
+    subtitle: 'Treatment-only full set of E.max Porcelain Veneers (up to 20 teeth)',
     treatmentType: 'E.max Porcelain Veneers',
-    duration: '4 Night Luxury Stay',
+    duration: 'Treatment Only · 4-Day Lab Turnaround',
     partyType: 'solo',
+    tierType: 'treatment_only',
     treatmentId: 'veneers',
-    pricePerPersonGBP: 3660,
-    totalPriceGBP: 3660,
-    ukHarleyStreetPerPerson: 14500,
-    totalSaving: 10840,
-    stayName: '4 Nights Dent House City Center House',
-    rideName: 'All Private Chauffeur Transfers Included',
+    pricePerPersonGBP: 3000,
+    totalPriceGBP: 3000,
+    perPersonPrices: { GBP: 3000, EUR: 3520, USD: 4040, PLN: 16740 },
+    totalPrices: { GBP: 3000, EUR: 3520, USD: 4040, PLN: 16740 },
+    stayName: '',
+    rideName: '',
+    clinicalNote: 'Treatment subject to the dentist’s clinical assessment',
     perks: [
-      'Full set of 20 Handcrafted E.max Porcelain Veneers',
-      '4 Night luxury stay for precision laboratory crafting',
-      '4 Nights Private City Center House',
-      'All Private Chauffeur Transfers Included (Airport & Clinic)',
-      'Dedicated Aftercare & Clinical Follow-Up'
+      'Full Set of Handcrafted E.max Veneers (Up to 20 Teeth)',
+      'Bespoke Smile Design & Natural Shade Matching',
+      'Conservative Sub-0.3mm Enamel Preparation',
+      '5-Year Comprehensive Replacement Warranty',
+      'Treatment subject to the dentist’s clinical assessment'
     ]
   },
   {
-    id: 'emax-duo',
-    badge: 'Best Value for 2',
-    name: 'E.max Duo Smile Holiday',
+    id: 'emax-solo-full',
+    badge: 'Solo · Full Package',
+    name: 'E.max Solo Smile Holiday',
+    subtitle: 'Full set of E.max Porcelain Veneers with 4 nights luxury stay & VIP transfers',
     treatmentType: 'E.max Porcelain Veneers',
-    duration: '4 Night Luxury Stay',
-    partyType: 'duo',
+    duration: '4 Nights Luxury Stay',
+    partyType: 'solo',
+    tierType: 'with_stay',
     treatmentId: 'veneers',
-    pricePerPersonGBP: 3090,
-    totalPriceGBP: 6180,
-    ukHarleyStreetPerPerson: 14500,
-    totalSaving: 22820,
-    stayName: '4 Nights Dent House City Center House',
-    rideName: 'All Private Chauffeur Transfers Included',
+    pricePerPersonGBP: 3450,
+    totalPriceGBP: 3450,
+    perPersonPrices: { GBP: 3450, EUR: 4050, USD: 4650, PLN: 19250 },
+    totalPrices: { GBP: 3450, EUR: 4050, USD: 4650, PLN: 19250 },
+    stayName: '4 Nights Luxury Stay in Marrakech Included',
+    rideName: 'Private Airport & Clinic Chauffeur Transfers Included',
+    upgradeNote: 'All-inclusive convenience — add 4 nights luxury city-center stay & private VIP transfers (upgrade from +£450 / +€530 / +$610 / +2,510 zł)!',
+    clinicalNote: 'Treatment subject to the dentist’s clinical assessment',
+    perks: [
+      'Full Set of Handcrafted E.max Veneers (Up to 20 Teeth)',
+      '4 Nights Luxury Stay for Precision Lab Crafting',
+      'Private Airport & Clinic Chauffeur Transfers',
+      '5-Year Comprehensive Replacement Warranty',
+      'Treatment subject to the dentist’s clinical assessment'
+    ]
+  },
+  {
+    id: 'emax-duo-standard',
+    badge: 'Duo · Standard (-15%)',
+    name: 'Standard Duo E.max Package',
+    subtitle: 'Treatment-only E.max Porcelain Veneers for 2 patients (15% group saving)',
+    treatmentType: 'E.max Porcelain Veneers',
+    duration: 'Treatment Only · 2 People',
+    partyType: 'duo',
+    tierType: 'treatment_only',
+    treatmentId: 'veneers',
+    pricePerPersonGBP: 2550,
+    totalPriceGBP: 5100,
+    perPersonPrices: { GBP: 2550, EUR: 2992.5, USD: 3435, PLN: 14230 },
+    totalPrices: { GBP: 5100, EUR: 5985, USD: 6870, PLN: 28460 },
+    stayName: '',
+    rideName: '',
+    clinicalNote: 'Treatment subject to the dentist’s clinical assessment',
     perks: [
       '20 E.max Porcelain Veneers for EACH person (2 patients)',
-      'Save up to £570/person by traveling together',
-      '4 Night luxury stay for precision laboratory crafting',
-      '4 Nights Private City Center House Included',
-      'Dedicated Aftercare & Clinical Follow-Up'
+      '15% Duo Group Rate Applied',
+      'Bespoke Smile Design & Natural Shade Matching',
+      '5-Year Comprehensive Replacement Warranty',
+      'Treatment subject to the dentist’s clinical assessment'
     ]
   },
   {
-    id: 'emax-trio',
-    badge: 'Maximum Savings',
-    name: 'E.max Trio Smile Holiday',
+    id: 'emax-duo-full',
+    badge: 'Duo · Full Package (-15%)',
+    name: 'E.max Duo Smile Holiday',
+    subtitle: 'E.max Porcelain Veneers for 2 with 4 nights luxury stay & VIP transfers',
     treatmentType: 'E.max Porcelain Veneers',
-    duration: '4 Night Luxury Stay',
-    partyType: 'trio',
+    duration: '4 Nights Luxury Stay · 2 People',
+    partyType: 'duo',
+    tierType: 'with_stay',
     treatmentId: 'veneers',
-    pricePerPersonGBP: 2820,
-    totalPriceGBP: 8460,
-    ukHarleyStreetPerPerson: 14500,
-    totalSaving: 35040,
-    stayName: 'Deluxe 2-Room City House (Stay Together Free)',
-    rideName: 'All Private Chauffeur Transfers Included',
+    pricePerPersonGBP: 2775,
+    totalPriceGBP: 5550,
+    perPersonPrices: { GBP: 2775, EUR: 3257.5, USD: 3740, PLN: 15485 },
+    totalPrices: { GBP: 5550, EUR: 6515, USD: 7480, PLN: 30970 },
+    stayName: '4 Nights Luxury Stay in Marrakech Included',
+    rideName: 'Private Airport & Clinic Chauffeur Transfers Included',
+    upgradeNote: 'Best value for couples & friends — 15% group rate + 4 nights luxury stay & VIP airport/clinic transfers!',
+    clinicalNote: 'Treatment subject to the dentist’s clinical assessment',
+    perks: [
+      '20 E.max Porcelain Veneers for EACH person (2 patients)',
+      '15% Duo Group Rate Applied',
+      '4 Nights Luxury Stay in Marrakech Included',
+      'Private Airport & Clinic Chauffeur Transfers',
+      '5-Year Comprehensive Replacement Warranty'
+    ]
+  },
+  {
+    id: 'emax-trio-standard',
+    badge: 'Trio · Standard (-20%)',
+    name: 'Standard Trio E.max Package',
+    subtitle: 'Treatment-only E.max Porcelain Veneers for 3 patients (20% group saving)',
+    treatmentType: 'E.max Porcelain Veneers',
+    duration: 'Treatment Only · 3 People',
+    partyType: 'trio',
+    tierType: 'treatment_only',
+    treatmentId: 'veneers',
+    pricePerPersonGBP: 2400,
+    totalPriceGBP: 7200,
+    perPersonPrices: { GBP: 2400, EUR: 2816.67, USD: 3233.33, PLN: 13393.33 },
+    totalPrices: { GBP: 7200, EUR: 8450, USD: 9700, PLN: 40180 },
+    stayName: '',
+    rideName: '',
+    clinicalNote: 'Treatment subject to the dentist’s clinical assessment',
     perks: [
       '20 E.max Porcelain Veneers for EACH person (3 patients)',
-      'Save up to £840/person with group rate',
-      '4 Night luxury stay for precision laboratory crafting',
-      'Deluxe 2-Room City House (Guests stay free)',
-      'Dedicated Aftercare & Clinical Follow-Up'
+      '20% Trio Group Rate Applied',
+      'Bespoke Smile Design & Natural Shade Matching',
+      '5-Year Comprehensive Replacement Warranty',
+      'Treatment subject to the dentist’s clinical assessment'
+    ]
+  },
+  {
+    id: 'emax-trio-full',
+    badge: 'Trio · Full Package (-20%)',
+    name: 'E.max Trio Smile Holiday',
+    subtitle: 'E.max Porcelain Veneers for 3 with 4 nights luxury stay & VIP transfers',
+    treatmentType: 'E.max Porcelain Veneers',
+    duration: '4 Nights Luxury Stay · 3 People',
+    partyType: 'trio',
+    tierType: 'with_stay',
+    treatmentId: 'veneers',
+    pricePerPersonGBP: 2550,
+    totalPriceGBP: 7650,
+    perPersonPrices: { GBP: 2550, EUR: 2993.33, USD: 3436.67, PLN: 14230 },
+    totalPrices: { GBP: 7650, EUR: 8980, USD: 10310, PLN: 42690 },
+    stayName: '4 Nights Deluxe 2-Room City House Included',
+    rideName: 'Private Airport & Clinic Chauffeur Transfers Included',
+    upgradeNote: 'Maximum 20% group savings + 4 nights luxury city residence & private Mercedes transfers for all 3 guests!',
+    clinicalNote: 'Treatment subject to the dentist’s clinical assessment',
+    perks: [
+      '20 E.max Porcelain Veneers for EACH person (3 patients)',
+      '20% Trio Group Rate Applied',
+      '4 Nights Deluxe 2-Room City Residence Included',
+      'Private Airport & Clinic Chauffeur Transfers',
+      '5-Year Comprehensive Replacement Warranty'
     ]
   }
 ];
 
-export const BONDING_PACKAGES = [
+export const BONDING_PACKAGES: SmilePackage[] = [
   {
     id: 'bonding-pkg1-treatment-only',
     badge: 'Solo · Standard',
@@ -249,8 +391,8 @@ export const BONDING_PACKAGES = [
     treatmentId: 'bonding',
     pricePerPersonGBP: 1299,
     totalPriceGBP: 1299,
-    ukHarleyStreetPerPerson: 5500,
-    totalSaving: 4201,
+    perPersonPrices: { GBP: 1299, EUR: 1519, USD: 1749, PLN: 7299 },
+    totalPrices: { GBP: 1299, EUR: 1519, USD: 1749, PLN: 7299 },
     stayName: '',
     rideName: '',
     clinicalNote: 'Treatment subject to the dentist’s clinical assessment',
@@ -275,11 +417,11 @@ export const BONDING_PACKAGES = [
     treatmentId: 'bonding',
     pricePerPersonGBP: 1499,
     totalPriceGBP: 1499,
-    ukHarleyStreetPerPerson: 6500,
-    totalSaving: 5001,
+    perPersonPrices: { GBP: 1499, EUR: 1749, USD: 2019, PLN: 8399 },
+    totalPrices: { GBP: 1499, EUR: 1749, USD: 2019, PLN: 8399 },
     stayName: '2 Nights Luxury Stay in Marrakech Included',
     rideName: 'Private Airport & Clinic Transfers Included',
-    upgradeNote: 'Upgrade from only £200 extra — don\'t bother yourself with accommodation or taxis, we handle your entire 2-night luxury stay & private transfers!',
+    upgradeNote: 'Don\'t bother yourself with accommodation or taxis — we handle your entire 2-night luxury stay & private transfers!',
     clinicalNote: 'Treatment subject to the dentist’s clinical assessment',
     perks: [
       'Full Set Composite Bonding (20 Teeth)',
@@ -304,8 +446,8 @@ export const BONDING_PACKAGES = [
     treatmentId: 'bonding',
     pricePerPersonGBP: 1199.5,
     totalPriceGBP: 2399,
-    ukHarleyStreetPerPerson: 5500,
-    totalSaving: 8601,
+    perPersonPrices: { GBP: 1199.5, EUR: 1399.5, USD: 1624.5, PLN: 6699.5 },
+    totalPrices: { GBP: 2399, EUR: 2799, USD: 3249, PLN: 13399 },
     stayName: '',
     rideName: '',
     clinicalNote: 'Treatment subject to the dentist’s clinical assessment',
@@ -330,11 +472,11 @@ export const BONDING_PACKAGES = [
     treatmentId: 'bonding',
     pricePerPersonGBP: 1299.5,
     totalPriceGBP: 2599,
-    ukHarleyStreetPerPerson: 6500,
-    totalSaving: 10401,
+    perPersonPrices: { GBP: 1299.5, EUR: 1524.5, USD: 1749.5, PLN: 7249.5 },
+    totalPrices: { GBP: 2599, EUR: 3049, USD: 3499, PLN: 14499 },
     stayName: '2 Nights Luxury Stay in Marrakech Included',
     rideName: 'Private Airport & Clinic Transfers Included',
-    upgradeNote: 'Upgrade from just £200 extra for both people — no accommodation or transfer hassle, we handle everything for you!',
+    upgradeNote: 'No accommodation or transfer hassle for both guests — we handle your stay and all transfers together!',
     clinicalNote: 'Treatment subject to the dentist’s clinical assessment',
     perks: [
       'Full Set Composite Bonding (20 Teeth per person)',
@@ -359,8 +501,8 @@ export const BONDING_PACKAGES = [
     treatmentId: 'bonding',
     pricePerPersonGBP: 1166.33,
     totalPriceGBP: 3499,
-    ukHarleyStreetPerPerson: 5500,
-    totalSaving: 13001,
+    perPersonPrices: { GBP: 1166.33, EUR: 1366.33, USD: 1566.33, PLN: 6499.67 },
+    totalPrices: { GBP: 3499, EUR: 4099, USD: 4699, PLN: 19499 },
     stayName: '',
     rideName: '',
     clinicalNote: 'Treatment subject to the dentist’s clinical assessment',
@@ -385,11 +527,11 @@ export const BONDING_PACKAGES = [
     treatmentId: 'bonding',
     pricePerPersonGBP: 1233,
     totalPriceGBP: 3699,
-    ukHarleyStreetPerPerson: 6500,
-    totalSaving: 15801,
+    perPersonPrices: { GBP: 1233, EUR: 1449.67, USD: 1666.33, PLN: 6866.33 },
+    totalPrices: { GBP: 3699, EUR: 4349, USD: 4999, PLN: 20599 },
     stayName: '2 Nights Luxury Stay in Marrakech Included',
     rideName: 'Private Airport & Clinic Transfers Included',
-    upgradeNote: 'Upgrade from just £200 extra for the whole group — no accommodation or transfer hassle, we handle everything for you!',
+    upgradeNote: 'No accommodation or transfer hassle for your group of 3 — stay & transfers coordinated end-to-end!',
     clinicalNote: 'Treatment subject to the dentist’s clinical assessment',
     perks: [
       'Full Set Composite Bonding (20 Teeth per person)',
@@ -580,7 +722,7 @@ export const MARRAKECH_SEASONALITY_DATA = [
     dentHouseGBP: 110,
     savingGBP: 270,
     demand: 'Peak',
-    status: 'Top Season for UK & International Patients',
+    status: 'Top Season for International Patients',
     note: 'Marrakech film and cultural season. Superb weather for walking through Jardin Majorelle between fittings.'
   },
   {
@@ -752,8 +894,8 @@ export const JOURNEY_STEPS = [
     points: [
       {
         time: 'Flexible',
-        label: 'Direct Flight Back Home (UK & International)',
-        desc: 'Private chauffeur transfer to Marrakech Menara Airport for your flight back to the UK, Europe, or beyond.'
+        label: 'Direct Flight Back Home (International)',
+        desc: 'Private chauffeur transfer to Marrakech Menara Airport for your flight back to Europe, the UK, USA, or beyond.'
       },
       {
         time: 'Ongoing',
@@ -979,7 +1121,7 @@ export const PATIENT_STORIES = [
 
 export const FAQS = [
   {
-    q: 'Is composite bonding in Morocco safe for UK patients?',
+    q: 'Is composite bonding in Morocco safe for international patients?',
     a: 'Yes. At Dent House Marrakech, all cosmetic dentistry is performed by licensed specialists registered with the Ordre National des Médecins Dentistes du Maroc, following strict international hygiene and clinical standards. We exclusively use high-grade aesthetic composite resin and handcrafted E.max porcelain veneers alongside bespoke smile design and shade matching.'
   },
   {
@@ -988,23 +1130,23 @@ export const FAQS = [
   },
   {
     q: 'How much is a full set of composite bonding or E.max veneers in Marrakech?',
-    a: 'A full set of Direct Composite Bonding (up to 20 teeth) starts from £1,299 (approx. €1,520) for treatment only, or from £1,499 (approx. €1,755) with a 2-night central Marrakech luxury stay and VIP chauffeur transfers. Handcrafted E.max Porcelain Veneers (20 teeth) start from £3,450 (approx. €4,040) including a 4-night luxury stay and private transfers—saving up to 70% compared to UK (£5,500–£14,500) and Irish (€6,000–€16,000) private clinic prices. Your exact tailored quote is confirmed free after clinical photo review.'
+    a: 'A full set of Direct Composite Bonding (up to 20 teeth) starts from £1,299 (€1,519 / $1,749 / 7,299 zł) for treatment only, or from £1,499 (€1,749 / $2,019 / 8,399 zł) with a 2-night central Marrakech luxury stay and VIP chauffeur transfers. Handcrafted E.max Porcelain Veneers (up to 20 teeth) start from £3,000 (€3,520 / $4,040 / 16,740 zł) for treatment only, or from £3,450 (€4,050 / $4,650 / 19,250 zł) including a 4-night luxury stay and private transfers—saving up to 70% compared to private dental fees across Europe, the UK, and North America. Your exact tailored quote is confirmed free after clinical photo review.'
   },
   {
-    q: 'How many nights do I need in Marrakech from London, Manchester, or Dublin?',
-    a: 'Direct Composite Bonding is completed in a single clinical visit during a 2-night stay in Marrakech. Handcrafted E.max Porcelain Veneers require a 4-night stay to allow for bespoke smile design, custom ceramic layering, trial smile fitting, and final bonding. Direct ~3.5-hour flights operate daily to Marrakech Menara (RAK) from London (Gatwick, Stansted, Luton), Manchester, Birmingham, Bristol, and Dublin (with easy connections from Cardiff and Belfast).'
+    q: 'How many nights do I need in Marrakech when flying from abroad?',
+    a: 'Direct Composite Bonding is completed in a single clinical visit during a 2-night stay in Marrakech. Handcrafted E.max Porcelain Veneers require a 4-night stay to allow for bespoke smile design, custom ceramic layering, trial smile fitting, and final bonding. Direct flights operate daily to Marrakech Menara (RAK) from major cities across Europe, the UK, Poland, Spain, Italy, the Netherlands, and international connections including the USA.'
   },
   {
     q: 'How natural and durable are your composite bonding and E.max porcelain veneers?',
-    a: 'Every smile is crafted for a lifelike, natural finish rather than an artificial look. Our direct composite bonding uses high-grade aesthetic composite resin layered to match natural enamel translucency and lasts 5–7 years with chairside repairability. Our handcrafted E.max porcelain veneers are non-porous, stain-resistant, and engineered to last 10–15 years, accompanied by your written clinical passport.'
+    a: 'Every smile is crafted for a lifelike, natural finish rather than an artificial look. Our direct composite bonding uses high-grade aesthetic composite resin layered to match natural enamel translucency and lasts 5–7 years with chairside repairability. Our handcrafted E.max porcelain veneers are non-porous, stain-resistant, and engineered to last 10–15 years, accompanied by your written clinical records.'
   },
   {
-    q: 'What happens if I need a touch-up once back in the UK or Ireland?',
-    a: 'Every UK and Irish patient leaves Marrakech with a written Clinical Passport detailing your exact shade codes, clinical records, and treatment documentation so any local dentist in the UK or Ireland can maintain your smile effortlessly. Composite bonding includes a 1-year warranty plus a complimentary 6-month review and diamond polish; E.max porcelain veneers include a 5-year comprehensive replacement warranty backed by direct WhatsApp clinician support.'
+    q: 'What happens if I need a touch-up once back home?',
+    a: 'Every international patient leaves Marrakech with digital treatment records detailing your clinical summary and documentation so any local dentist worldwide can maintain your smile effortlessly. Composite bonding includes a 1-year warranty plus a complimentary 6-month review and diamond polish; E.max porcelain veneers include a 5-year comprehensive replacement warranty backed by direct WhatsApp clinician support.'
   },
   {
     q: 'Are flights included in the dental packages?',
-    a: 'No. Flights are not included and are booked independently by the patient. Direct flights to Marrakech Menara (RAK) operate daily from London, Manchester, Birmingham, Bristol, and Dublin (approx. 3h 25m to 3h 45m). Dedicated private chauffeur transfers within Marrakech are arranged as part of your package.'
+    a: 'No. Flights are not included and are booked independently by the patient. Direct flights to Marrakech Menara (RAK) operate daily from major airports across Europe, the UK, and international hubs. Dedicated private chauffeur transfers within Marrakech are arranged as part of your package.'
   },
   {
     q: 'What treatments do you offer at Dent House Marrakech?',

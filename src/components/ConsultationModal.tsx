@@ -6,6 +6,7 @@ import {
   getWhatsAppUrl,
 } from '../data/dentHouseData';
 import { trackWhatsAppClick, trackBookingClick } from '../utils/analytics';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface ConsultationModalProps {
   isOpen: boolean;
@@ -19,6 +20,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   prefilledPlan,
 }) => {
   const [message, setMessage] = useState<string>(DEFAULT_CONSULTATION_MESSAGE);
+  const { tr } = useLanguage();
 
   useEffect(() => {
     if (prefilledPlan) {
@@ -30,9 +32,12 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
           ? 'Duo (2 patients - 15% discount)'
           : 'Trio (3 patients - 20% discount)';
       const stayText = prefilledPlan.stay || 'City Center Residence';
-      const priceText = prefilledPlan.perPersonPrice
-        ? `Starting from £${prefilledPlan.perPersonPrice.toLocaleString()} / person`
-        : '';
+      const priceText =
+        prefilledPlan.formattedPerPerson
+          ? `Starting from ${prefilledPlan.formattedPerPerson} / person`
+          : prefilledPlan.perPersonPrice
+          ? `Starting from £${prefilledPlan.perPersonPrice.toLocaleString()} / person`
+          : '';
 
       const planMessage = [
         "Hi Dent House Marrakech, I'd like to book a free consultation with my custom plan:",
@@ -84,10 +89,10 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
             </div>
             <div>
               <span className="text-[11px] uppercase tracking-wider font-semibold text-slate-500 block">
-                Direct WhatsApp
+                {tr('Direct WhatsApp', 'Bezpośredni WhatsApp', 'WhatsApp Direct', 'WhatsApp Directo')}
               </span>
               <h3 className="text-base font-bold text-slate-900 leading-none">
-                Message {CLINIC_WHATSAPP_DISPLAY}
+                {tr('Message', 'Wiadomość do', 'Message à', 'Mensaje a')} {CLINIC_WHATSAPP_DISPLAY}
               </h3>
             </div>
           </div>
@@ -105,13 +110,13 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
           {prefilledPlan && (
             <div className="flex items-center gap-2 p-2.5 rounded-xl bg-sky-50 border border-sky-100 text-xs text-[#0284C7] font-medium">
               <Sparkles className="w-4 h-4 shrink-0 text-[#0284C7]" />
-              <span>Your custom plan has been compiled into the message below.</span>
+              <span>{tr('Your custom plan has been compiled into the message below.', 'Twój plan został wpisany do poniższej wiadomości.', 'Votre plan personnalisé est prêt dans le message ci-dessous.', 'Tu plan personalizado está listo en el mensaje abajo.')}</span>
             </div>
           )}
 
           <div>
             <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">
-              Message preview
+              {tr('Message preview', 'Podgląd wiadomości', 'Aperçu du message', 'Vista previa del mensaje')}
             </label>
             <div className="relative">
               <textarea
@@ -119,11 +124,11 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                 onChange={(e) => setMessage(e.target.value)}
                 rows={prefilledPlan ? 6 : 3}
                 className="w-full text-sm rounded-xl border border-slate-200 p-3.5 bg-slate-50/50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0284C7] focus:bg-white transition-all resize-none font-sans leading-relaxed"
-                placeholder="Type your message..."
+                placeholder={tr('Type your message...', 'Wpisz wiadomość...', 'Écrivez votre message...', 'Escribe tu mensaje...')}
               />
             </div>
             <p className="text-[11px] text-slate-400 mt-1">
-              You can edit this message or send it directly.
+              {tr('You can edit this message or send it directly.', 'Możesz edytować treść przed wysłaniem.', 'Vous pouvez modifier ce message ou l’envoyer directement.', 'Puedes editar este mensaje o enviarlo directamente.')}
             </p>
           </div>
 
@@ -134,7 +139,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
               className="w-full py-3.5 px-6 rounded-xl font-semibold text-white bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.99] shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5 text-sm cursor-pointer"
             >
               <MessageCircle className="w-5 h-5 fill-white/20" />
-              <span>Open in WhatsApp</span>
+              <span>{tr('Open in WhatsApp', 'Otwórz w WhatsApp', 'Ouvrir dans WhatsApp', 'Abrir en WhatsApp')}</span>
               <ArrowUpRight className="w-4 h-4 opacity-80" />
             </button>
           </div>
@@ -142,7 +147,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
           {/* Reassurance */}
           <div className="flex items-center justify-center gap-2 text-[11px] text-slate-500 pt-1">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-            <span>Fast response within 2 hours • Direct clinical team</span>
+            <span>{tr('Fast response within 2 hours • Direct clinical team', 'Odpowiedź w 2 godz. • Zespół kliniki', 'Réponse sous 2h • Équipe clinique directe', 'Respuesta en 2h • Equipo clínico directo')}</span>
           </div>
         </div>
       </div>

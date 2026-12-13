@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import { ProtectedImage } from './ProtectedImage';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface BeforeAfterSliderProps {
   beforeImage: string;
@@ -20,8 +21,8 @@ interface BeforeAfterSliderProps {
 export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
   beforeImage,
   afterImage,
-  beforeLabel = 'Before',
-  afterLabel = 'After',
+  beforeLabel,
+  afterLabel,
   beforeAlt = 'Before smile treatment',
   afterAlt = 'After smile transformation',
   width = 580,
@@ -31,6 +32,9 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
   badge,
   initialPosition = 50,
 }) => {
+  const { tr } = useLanguage();
+  const displayBefore = beforeLabel ?? tr('Before', 'Przed', 'Avant', 'Antes');
+  const displayAfter = afterLabel ?? tr('After', 'Po', 'Après', 'Después');
   const [sliderPosition, setSliderPosition] = useState<number>(initialPosition);
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -169,7 +173,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
                 : 'bg-slate-950/80 backdrop-blur-md text-white shadow-sm border border-white/10'
             }`}
           >
-            {beforeLabel}
+            {displayBefore}
           </span>
         </div>
 
@@ -181,7 +185,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
                 : 'bg-[#0284C7]/90 backdrop-blur-md text-white shadow-sm border border-sky-400/30'
             }`}
           >
-            {afterLabel}
+            {displayAfter}
           </span>
         </div>
       </div>
@@ -192,7 +196,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
           <span className="inline-block w-3 h-3 rounded-full border border-slate-300 text-center leading-none text-[8px] font-bold">
             ↔
           </span>
-          <span>Slide left/right to compare</span>
+          <span>{tr('Slide left/right to compare', 'Przesuń, aby porównać', 'Glisser pour comparer', 'Desliza para comparar')}</span>
         </span>
 
         {/* Preset View Switcher Buttons */}
@@ -206,7 +210,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
                 : 'text-slate-500 hover:text-slate-900'
             }`}
           >
-            Full Before
+            {tr('Full Before', 'Przed', 'Tout Avant', 'Solo Antes')}
           </button>
           <button
             type="button"
@@ -217,7 +221,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
                 : 'text-slate-500 hover:text-slate-900'
             }`}
           >
-            50/50 Split
+            {tr('50/50 Split', 'Podział 50/50', 'Partagé 50/50', 'Mitad 50/50')}
           </button>
           <button
             type="button"
@@ -228,7 +232,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
                 : 'text-slate-500 hover:text-slate-900'
             }`}
           >
-            Full After
+            {tr('Full After', 'Po', 'Tout Après', 'Solo Después')}
           </button>
         </div>
       </div>
