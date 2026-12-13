@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { CLINIC_HIGHLIGHTS, getWhatsAppUrl } from '../data/dentHouseData';
+import { ProtectedImage } from './ProtectedImage';
 import {
   ShieldCheck,
   Award,
@@ -42,19 +43,20 @@ export const TheClinicSection: React.FC<TheClinicSectionProps> = ({ onOpenConsul
           {/* Clinic Photo & Inset Specs (6 Cols) */}
           <div className="lg:col-span-6 relative">
             <div className="rounded-2xl overflow-hidden shadow-2xl border border-slate-100 bg-slate-100 relative group aspect-[16/10]">
-              <img
+              <ProtectedImage
                 src="/images/cabinet/cabinet.webp"
                 alt="Dent House Marrakech Luxury Cosmetic Dental Suite"
                 width={1529}
                 height={2048}
-                className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-500"
+                className="group-hover:scale-102 transition-transform duration-500"
                 loading="lazy"
                 decoding="async"
+                blurOnFocusLoss={true}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent pointer-events-none z-10" />
 
               {/* Inset Badge */}
-              <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md rounded-xl p-3.5 border border-white/50 shadow-md flex items-center justify-between">
+              <div className="absolute bottom-4 left-4 right-4 z-20 bg-white/95 backdrop-blur-md rounded-xl p-3.5 border border-white/50 shadow-md flex items-center justify-between">
                 <div>
                   <div className="text-xs font-bold text-slate-900">
                     Suite 01 · Modern Clinical Suite

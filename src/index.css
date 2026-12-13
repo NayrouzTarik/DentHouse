@@ -22,3 +22,22 @@
 .font-display {
   font-family: 'Playfair Display', Georgia, serif;
 }
+
+/* Multi-layer image protection against touch-hold save, drag, selection, and Print-to-PDF */
+.protected-media,
+.protected-media img,
+.protected-media canvas {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@media print {
+  .protected-media,
+  img:not(.brand-logo),
+  canvas {
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
+}

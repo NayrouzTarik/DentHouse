@@ -12,13 +12,14 @@ export const Hero: React.FC<HeroProps> = () => {
   return (
     <section className="relative overflow-hidden min-h-[480px] sm:min-h-[540px] lg:min-h-[580px] flex items-center justify-center py-16 sm:py-20 lg:py-24">
       {/* Background Clinic Image - Using the New Cabinet Picture */}
-      <div className="absolute inset-0 z-0">
+      <div className="protected-media absolute inset-0 z-0 select-none" onContextMenu={(e) => e.preventDefault()}>
         <img
           src="/images/cabinet/background_website.webp"
           alt="Dent House Marrakech cosmetic dentistry clinic suite in Morocco"
           width={2048}
           height={1374}
-          className="w-full h-full object-cover object-center blur-[0.75px] scale-[1.01]"
+          draggable={false}
+          className="w-full h-full object-cover object-center blur-[0.75px] scale-[1.01] pointer-events-none select-none"
           loading="eager"
           decoding="async"
           fetchPriority="high"

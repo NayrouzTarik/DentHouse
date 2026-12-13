@@ -11,6 +11,7 @@ import { Footer } from './components/Footer';
 import { ConsultationModal } from './components/ConsultationModal';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { EnquiryTrackingProvider } from './components/EnquiryTrackingProvider';
+import { ImageProtectionProvider } from './components/ImageProtectionProvider';
 import { trackBookingClick, initClarity } from './utils/analytics';
 import { MessageCircle } from 'lucide-react';
 import { getWhatsAppUrl } from './data/dentHouseData';
@@ -61,7 +62,7 @@ export function AppContent() {
   };
 
   return (
-    <>
+    <ImageProtectionProvider>
       <ScrollToTop />
       <EnquiryTrackingProvider>
         <div className="min-h-screen bg-white text-slate-800 flex flex-col font-sans selection:bg-sky-100 selection:text-sky-900">
@@ -178,7 +179,7 @@ export function AppContent() {
         </div>
       </div>
       </EnquiryTrackingProvider>
-    </>
+    </ImageProtectionProvider>
   );
 }
 

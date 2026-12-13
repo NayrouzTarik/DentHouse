@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Plane, Car, Sparkles, ShieldCheck, MapPin, MessageCircle, ArrowRight, CheckCircle2, Clock, UserCheck, Stethoscope, Award, Calculator } from 'lucide-react';
 import { getWhatsAppUrl } from '../data/dentHouseData';
 import { SEOHead } from '../components/SEOHead';
+import { ProtectedImage } from '../components/ProtectedImage';
 
 interface JourneyPageProps {
   onOpenConsultation: () => void;
@@ -65,12 +66,13 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
       tag: 'Mercedes VIP Van',
     },
     {
-      src: '/images/cabinet/team_patient.webp',
-      width: 1529,
-      height: 2048,
+      src: '/images/cabinet/docteur_patient.png',
+      width: 886,
+      height: 1600,
       title: 'Gentle Chairside Treatment',
       subtitle: 'Precision cosmetic care and gentle chairside treatment by our experienced aesthetic dentist',
       tag: 'Chairside Care',
+      focalPoint: { x: 0.5, y: 0.45 },
     },
     {
       src: '/images/cabinet/cabinet.webp',
@@ -255,17 +257,18 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
               {/* Image Right */}
               <div className="w-full lg:w-1/2 shrink-0">
                 <div className="relative rounded-2xl overflow-hidden shadow-lg border border-slate-200 aspect-4/3 sm:aspect-16/10 group">
-                  <img
+                  <ProtectedImage
                     src="/images/cabinet/chauffeur.webp"
                     alt="Private Chauffeur with Black VIP Van at Marrakech Airport"
                     width={2048}
                     height={1143}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                     decoding="async"
+                    blurOnFocusLoss={true}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-xs">
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none z-10" />
+                  <div className="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between text-white text-xs pointer-events-none">
                     <span className="font-semibold bg-slate-950/60 backdrop-blur-xs px-2.5 py-1 rounded-lg">
                       Marrakech Menara Airport (RAK)
                     </span>
@@ -317,17 +320,19 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
               {/* Image Left */}
               <div className="w-full lg:w-1/2 shrink-0">
                 <div className="relative rounded-2xl overflow-hidden shadow-lg border border-slate-200 aspect-4/3 sm:aspect-16/10 group">
-                  <img
-                    src="/images/cabinet/team_patient.webp"
+                  <ProtectedImage
+                    src="/images/cabinet/docteur_patient.png"
                     alt="Dr. Mouad performing gentle chairside cosmetic bonding treatment at Dent House Marrakech"
-                    width={1529}
-                    height={2048}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    width={886}
+                    height={1600}
+                    focalPoint={{ x: 0.5, y: 0.45 }}
+                    className="group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                     decoding="async"
+                    blurOnFocusLoss={true}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-xs">
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none z-10" />
+                  <div className="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between text-white text-xs pointer-events-none">
                     <span className="font-semibold bg-slate-950/60 backdrop-blur-xs px-2.5 py-1 rounded-lg">
                       Gentle Chairside Treatment
                     </span>
@@ -379,17 +384,19 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
               {/* Image Right - Reception with Logo */}
               <div className="w-full lg:w-1/2 shrink-0">
                 <div className="relative rounded-2xl overflow-hidden shadow-lg border border-slate-200 aspect-4/3 sm:aspect-16/10 group">
-                  <img
-                    src="/images/cabinet/reception.webp"
+                  <ProtectedImage
+                    src="/images/cabinet/reception_denthouse.png"
                     alt="Dent House Marrakech Clinic Reception with Official 3D Logo"
-                    width={960}
-                    height={1280}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    width={1086}
+                    height={1448}
+                    focalPoint={{ x: 0.5, y: 0.35 }}
+                    className="group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                     decoding="async"
+                    blurOnFocusLoss={true}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-xs">
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none z-10" />
+                  <div className="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between text-white text-xs pointer-events-none">
                     <span className="font-semibold bg-slate-950/60 backdrop-blur-xs px-2.5 py-1 rounded-lg">
                       Dent House Marrakech Reception
                     </span>
@@ -424,16 +431,18 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
                 className="group rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xs hover:shadow-md transition-all flex flex-col"
               >
                 <div className="aspect-4/3 w-full overflow-hidden bg-slate-100 relative">
-                  <img
+                  <ProtectedImage
                     src={photo.src}
                     alt={`${photo.title} — Dent House Marrakech cosmetic dentistry`}
                     width={photo.width}
                     height={photo.height}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    focalPoint={'focalPoint' in photo ? photo.focalPoint : undefined}
+                    className="group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                     decoding="async"
+                    blurOnFocusLoss={true}
                   />
-                  <div className="absolute top-2.5 right-2.5 bg-slate-950/70 backdrop-blur-xs text-white text-[10px] font-bold px-2 py-0.5 rounded-md">
+                  <div className="absolute top-2.5 right-2.5 z-20 bg-slate-950/70 backdrop-blur-xs text-white text-[10px] font-bold px-2 py-0.5 rounded-md pointer-events-none">
                     {photo.tag}
                   </div>
                 </div>
@@ -457,16 +466,17 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Visual Photo */}
             <div className="lg:col-span-5 rounded-2xl overflow-hidden shadow-md aspect-4/3 bg-slate-200 relative group">
-              <img
+              <ProtectedImage
                 src="/images/cabinet/cabinet.webp"
                 alt="Dent House Marrakech Modern Clinic Suite on Bd. Allal Al Fassi"
                 width={1529}
                 height={2048}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                className="group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
                 decoding="async"
+                blurOnFocusLoss={true}
               />
-              <div className="absolute bottom-3 left-3 right-3 bg-slate-950/80 backdrop-blur-xs text-white p-2.5 rounded-xl text-xs flex items-center justify-between">
+              <div className="absolute bottom-3 left-3 right-3 z-20 bg-slate-950/80 backdrop-blur-xs text-white p-2.5 rounded-xl text-xs flex items-center justify-between pointer-events-none">
                 <span className="font-semibold">Modern Clinical Suite</span>
                 <span className="text-sky-300 font-bold">Marrakech</span>
               </div>

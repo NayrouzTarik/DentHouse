@@ -31,7 +31,8 @@ export const DentHouseLogo: React.FC<DentHouseLogoProps> = ({
         alt="Dent House Marrakech"
         width={1184}
         height={386}
-        className={`${heightClasses} w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]`}
+        draggable={false}
+        className={`brand-logo ${heightClasses} w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02] pointer-events-none select-none`}
         decoding="async"
         onError={(e) => {
           // Robust fallback if webp is unsupported or missing

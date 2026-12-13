@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
+import { ProtectedImage } from './ProtectedImage';
 
 interface BeforeAfterSliderProps {
   beforeImage: string;
@@ -107,16 +108,17 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
         }}
       >
         {/* Layer 1: After Image (Full background) */}
-        <img
-          src={afterImage}
-          alt={afterAlt}
-          width={width}
-          height={height}
-          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-          draggable={false}
-          loading="lazy"
-          decoding="async"
-        />
+        <div className="absolute inset-0 w-full h-full pointer-events-none">
+          <ProtectedImage
+            src={afterImage}
+            alt={afterAlt}
+            width={width}
+            height={height}
+            loading="lazy"
+            decoding="async"
+            blurOnFocusLoss={true}
+          />
+        </div>
 
         {/* Layer 2: Before Image (Clipped overlay) */}
         <div
@@ -125,15 +127,14 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
             clipPath: `polygon(0 0, ${sliderPosition}% 0, ${sliderPosition}% 100%, 0 100%)`,
           }}
         >
-          <img
+          <ProtectedImage
             src={beforeImage}
             alt={beforeAlt}
             width={width}
             height={height}
-            className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-            draggable={false}
             loading="lazy"
             decoding="async"
+            blurOnFocusLoss={true}
           />
         </div>
 

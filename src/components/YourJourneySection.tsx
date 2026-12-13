@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { JOURNEY_STEPS, getWhatsAppUrl } from '../data/dentHouseData';
+import { ProtectedImage } from './ProtectedImage';
 import {
   Calendar,
   Clock,
@@ -164,8 +165,8 @@ export const YourJourneySection: React.FC<YourJourneySectionProps> = ({ onOpenCo
           {/* Visual Experience Card (5 Cols) */}
           <div className="lg:col-span-5 space-y-6">
             {/* Contextual Visual according to active day */}
-            <div className="rounded-2xl overflow-hidden shadow-lg border border-slate-200/80 bg-slate-100 relative group">
-              <img
+            <div className="rounded-2xl overflow-hidden shadow-lg border border-slate-200/80 bg-slate-100 relative group h-72 sm:h-80">
+              <ProtectedImage
                 src={
                   activeDay === 0
                     ? '/images/cabinet/chauffeur.webp'
@@ -182,13 +183,14 @@ export const YourJourneySection: React.FC<YourJourneySectionProps> = ({ onOpenCo
                 }
                 width={activeDay === 2 ? 1200 : 2048}
                 height={activeDay === 2 ? 896 : 1143}
-                className="w-full h-72 sm:h-80 object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                className="group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
                 decoding="async"
+                blurOnFocusLoss={true}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent pointer-events-none z-10" />
 
-              <div className="absolute bottom-4 left-4 right-4 text-white">
+              <div className="absolute bottom-4 left-4 right-4 z-20 text-white pointer-events-none">
                 <span className="text-[10px] uppercase font-bold tracking-widest text-sky-300">
                   {activeDay === 0
                     ? 'VIP Welcome & Transfers'

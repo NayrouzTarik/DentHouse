@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Hero } from '../components/Hero';
 import { SEOHead } from '../components/SEOHead';
+import { ProtectedImage } from '../components/ProtectedImage';
 import { Check, ArrowRight, MessageCircle, Star, Sparkles } from 'lucide-react';
 import { getWhatsAppUrl } from '../data/dentHouseData';
 
@@ -309,14 +310,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
                 className="group rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-xs hover:shadow-md transition-all flex flex-col"
               >
                 <div className="aspect-4/3 w-full overflow-hidden bg-slate-200">
-                  <img
+                  <ProtectedImage
                     src={photo.src}
                     alt={photo.alt || photo.label}
                     width={photo.width}
                     height={photo.height}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="group-hover:scale-105 transition-transform duration-300"
                     loading="lazy"
                     decoding="async"
+                    blurOnFocusLoss={true}
                   />
                 </div>
                 <div className="p-3.5 flex-1 flex flex-col justify-between">
