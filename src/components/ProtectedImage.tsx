@@ -1,6 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ShieldCheck } from 'lucide-react';
-import { useImageProtection } from './ImageProtectionProvider';
 
 interface ProtectedImageProps {
   src: string;
@@ -12,19 +10,21 @@ interface ProtectedImageProps {
   decoding?: 'sync' | 'async' | 'auto';
   /** Horizontal/vertical focal point (0 to 1, default 0.5 center) for canvas object-cover crop */
   focalPoint?: { x?: number; y?: number };
-  /** Show subtle corner clinic attribution + diagonal watermark baked into canvas pixels */
-  watermarkText?: string;
-  /** Blur photo when browser loses focus (e.g. Snipping Tool / PrintScreen) */
+  /** Show subtle single centered Dent House Marrakech logo watermark */
+  showWatermark?: boolean;
+  /** Optional legacy prop kept for compatibility */
   blurOnFocusLoss?: boolean;
 }
 
+const WATERMARK_LOGO_SRC = '/images/logo-transparent.webp';
+const WATERMARK_LOGO_FALLBACK = '/images/logo-transparent.png';
+
 /**
- * Multi-layer protected media renderer:
+ * Multi-layer protected image component:
  * 1. Renders SEO-accessible <img> during SSR and initial mount (zero hydration mismatch).
- * 2. Hydrates into an HTML5 <canvas> with baked-in translucent diagonal + corner watermarks,
- *    and unmounts the raw downloadable <img> URL from the live DOM.
- * 3. Adds a transparent anti-drag / anti-context-menu / anti-iOS-touch-callout shield.
- * 4. Optionally blurs on focus loss / PrintScreen to deter Snipping Tool capture.
+ * 2. Hydrates into an HTML5 <canvas> with a single subtle, centered translucent white
+ *    Dent House Marrakech logo watermark baked into the canvas pixels, and removes the raw <img>.
+ * 3. Wraps with a transparent anti-save / anti-copy / anti-drag / anti-iOS-touch-callout shield.
  */
 export const ProtectedImage: React.FC<ProtectedImageProps> = ({
   src,
@@ -35,14 +35,13 @@ export const ProtectedImage: React.FC<ProtectedImageProps> = ({
   loading = 'lazy',
   decoding = 'async',
   focalPoint,
-  watermarkText = 'DENT HOUSE MARRAKECH',
-  blurOnFocusLoss = true,
+  showWatermark = true,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const loadedImgRef = useRef<HTMLImageElement | null>(null);
+  const loadedLogoRef = useRef<HTMLImageElement | null>(null);
   const [canvasReady, setCanvasReady] = useState(false);
-  const { isWindowShielded, clearShield } = useImageProtection();
 
   const xRatio = focalPoint?.x ?? 0.5;
   const yRatio = focalPoint?.y ?? 0.5;
@@ -89,42 +88,46 @@ export const ProtectedImage: React.FC<ProtectedImageProps> = ({
 
     ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
 
-    // Bake subtle diagonal tiled watermark into the canvas pixels (travels with screenshots)
-    if (watermarkText) {
-      ctx.save();
-      ctx.translate(boxWidth / 2, boxHeight / 2);
-      ctx.rotate(-Math.PI / 7);
+    // Draw single subtle white Dent House logo in the exact middle of the image
+    const logo = loadedLogoRef.current;
+    if (showWatermark && logo && logo.naturalWidth && logo.naturalHeight) {
+      const logoAspect = logo.naturalWidth / logo.naturalHeight;
+      const maxWmWidth = boxWidth * 0.52;
+      const maxWmHeight = boxHeight * 0.34;
+      let wmWidth = Math.max(110, maxWmWidth);
+      let wmHeight = wmWidth / logoAspect;
 
-      const fontSize = Math.max(11, Math.min(16, Math.round(boxWidth * 0.032)));
-      ctx.font = `600 ${fontSize}px "Plus Jakarta Sans", Arial, sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-
-      const stepX = Math.max(170, Math.round(boxWidth * 0.45));
-      const stepY = Math.max(85, Math.round(boxHeight * 0.36));
-
-      for (let y = -boxHeight; y <= boxHeight; y += stepY) {
-        for (let x = -boxWidth; x <= boxWidth; x += stepX) {
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
-          ctx.fillText(watermarkText, x, y);
-          ctx.strokeStyle = 'rgba(15, 23, 42, 0.14)';
-          ctx.lineWidth = 0.6;
-          ctx.strokeText(watermarkText, x, y);
-        }
+      if (wmHeight > maxWmHeight) {
+        wmHeight = maxWmHeight;
+        wmWidth = wmHeight * logoAspect;
       }
-      ctx.restore();
 
-      // Subtle corner brand stamp
-      ctx.save();
-      const cornerFontSize = Math.max(9, Math.min(11, Math.round(boxWidth * 0.022)));
-      ctx.font = `700 ${cornerFontSize}px "Plus Jakarta Sans", Arial, sans-serif`;
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'top';
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
-      ctx.shadowColor = 'rgba(15, 23, 42, 0.65)';
-      ctx.shadowBlur = 4;
-      ctx.fillText('© denthousemarrakech.com', boxWidth - 10, 10);
-      ctx.restore();
+      // Render monochrome white version of the logo onto an offscreen canvas
+      const offscreen = document.createElement('canvas');
+      offscreen.width = Math.max(1, Math.round(wmWidth * dpr));
+      offscreen.height = Math.max(1, Math.round(wmHeight * dpr));
+      const octx = offscreen.getContext('2d');
+
+      if (octx) {
+        octx.scale(dpr, dpr);
+        octx.drawImage(logo, 0, 0, wmWidth, wmHeight);
+        octx.globalCompositeOperation = 'source-in';
+        octx.fillStyle = '#ffffff';
+        octx.fillRect(0, 0, wmWidth, wmHeight);
+
+        ctx.save();
+        ctx.globalAlpha = 0.28;
+        ctx.shadowColor = 'rgba(15, 23, 42, 0.32)';
+        ctx.shadowBlur = 6;
+        ctx.drawImage(
+          offscreen,
+          (boxWidth - wmWidth) / 2,
+          (boxHeight - wmHeight) / 2,
+          wmWidth,
+          wmHeight
+        );
+        ctx.restore();
+      }
     }
 
     ctx.restore();
@@ -134,15 +137,38 @@ export const ProtectedImage: React.FC<ProtectedImageProps> = ({
     if (typeof window === 'undefined') return;
     let isCancelled = false;
 
+    const tryRender = () => {
+      if (isCancelled || !loadedImgRef.current) return;
+      drawWatermarkedCanvas();
+      setCanvasReady(true);
+    };
+
     const img = new Image();
     img.decoding = 'async';
     img.onload = () => {
       if (isCancelled) return;
       loadedImgRef.current = img;
-      drawWatermarkedCanvas();
-      setCanvasReady(true);
+      tryRender();
     };
     img.src = src;
+
+    if (showWatermark) {
+      const logo = new Image();
+      logo.decoding = 'async';
+      logo.onload = () => {
+        if (isCancelled) return;
+        loadedLogoRef.current = logo;
+        if (loadedImgRef.current) {
+          drawWatermarkedCanvas();
+        }
+      };
+      logo.onerror = () => {
+        if (!logo.src.endsWith(WATERMARK_LOGO_FALLBACK)) {
+          logo.src = WATERMARK_LOGO_FALLBACK;
+        }
+      };
+      logo.src = WATERMARK_LOGO_SRC;
+    }
 
     const container = containerRef.current;
     let observer: ResizeObserver | undefined;
@@ -160,21 +186,14 @@ export const ProtectedImage: React.FC<ProtectedImageProps> = ({
       observer?.disconnect();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [src, xRatio, yRatio, watermarkText]);
-
-  const showShieldBlur = blurOnFocusLoss && isWindowShielded;
+  }, [src, xRatio, yRatio, showWatermark]);
 
   return (
     <div
       ref={containerRef}
       onContextMenu={(e) => e.preventDefault()}
       onDragStart={(e) => e.preventDefault()}
-      onClick={() => {
-        if (showShieldBlur) clearShield();
-      }}
-      className={`protected-media relative w-full h-full overflow-hidden select-none ${
-        className
-      }`}
+      className={`protected-media relative w-full h-full overflow-hidden select-none ${className}`}
       role="img"
       aria-label={alt}
     >
@@ -191,9 +210,7 @@ export const ProtectedImage: React.FC<ProtectedImageProps> = ({
           style={{
             objectPosition: `${Math.round(xRatio * 100)}% ${Math.round(yRatio * 100)}%`,
           }}
-          className={`w-full h-full object-cover pointer-events-none select-none transition-all duration-200 ${
-            showShieldBlur ? 'blur-xl scale-105' : ''
-          }`}
+          className="w-full h-full object-cover pointer-events-none select-none"
         />
       )}
 
@@ -201,31 +218,18 @@ export const ProtectedImage: React.FC<ProtectedImageProps> = ({
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        className={`w-full h-full block pointer-events-none select-none transition-all duration-200 ${
+        className={`w-full h-full block pointer-events-none select-none ${
           canvasReady ? 'opacity-100' : 'opacity-0 absolute inset-0'
-        } ${showShieldBlur ? 'blur-xl scale-105' : ''}`}
+        }`}
       />
 
-      {/* Transparent Anti-Save / Anti-Touch-Callout Glass Shield */}
+      {/* Transparent Anti-Save / Anti-Copy / Anti-Touch-Callout Glass Shield */}
       <div
         aria-hidden="true"
         onContextMenu={(e) => e.preventDefault()}
         onDragStart={(e) => e.preventDefault()}
         className="absolute inset-0 z-[5] bg-transparent select-none"
       />
-
-      {/* Protective Focus-Loss Overlay (appears when window loses focus / Snipping Tool opens) */}
-      {showShieldBlur && (
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 z-20 bg-slate-950/55 backdrop-blur-md flex items-center justify-center p-3 text-center"
-        >
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/90 border border-white/20 text-white text-[11px] font-semibold shadow-lg">
-            <ShieldCheck className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-            <span>Protected Clinic Media · Click to view</span>
-          </div>
-        </div>
-      )}
     </div>
   );
 };
