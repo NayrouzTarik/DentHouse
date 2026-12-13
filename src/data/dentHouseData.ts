@@ -264,7 +264,7 @@ export const EMAX_PACKAGES: SmilePackage[] = [
     totalPrices: { GBP: 3450, EUR: 4050, USD: 4650, PLN: 19250 },
     stayName: '4 Nights Luxury Stay in Marrakech Included',
     rideName: 'Private Airport & Clinic Chauffeur Transfers Included',
-    upgradeNote: 'All-inclusive convenience — add 4 nights luxury city-center stay & private VIP transfers (upgrade from +£450 / +€530 / +$610 / +2,510 zł)!',
+    upgradeNote: 'All-inclusive convenience — 4 nights luxury city-center stay & all private VIP chauffeur transfers handled end-to-end!',
     clinicalNote: 'Treatment subject to the dentist’s clinical assessment',
     perks: [
       'Full Set of Handcrafted E.max Veneers (Up to 20 Teeth)',
@@ -1130,7 +1130,7 @@ export const FAQS = [
   },
   {
     q: 'How much is a full set of composite bonding or E.max veneers in Marrakech?',
-    a: 'A full set of Direct Composite Bonding (up to 20 teeth) starts from £1,299 (€1,519 / $1,749 / 7,299 zł) for treatment only, or from £1,499 (€1,749 / $2,019 / 8,399 zł) with a 2-night central Marrakech luxury stay and VIP chauffeur transfers. Handcrafted E.max Porcelain Veneers (up to 20 teeth) start from £3,000 (€3,520 / $4,040 / 16,740 zł) for treatment only, or from £3,450 (€4,050 / $4,650 / 19,250 zł) including a 4-night luxury stay and private transfers—saving up to 70% compared to private dental fees across Europe, the UK, and North America. Your exact tailored quote is confirmed free after clinical photo review.'
+    a: 'A full set of Direct Composite Bonding (up to 20 teeth) starts from £1,299 for treatment only, or from £1,499 with a 2-night central Marrakech luxury stay and VIP chauffeur transfers. Handcrafted E.max Porcelain Veneers (up to 20 teeth) start from £3,000 for treatment only, or from £3,450 including a 4-night luxury stay and private transfers—saving up to 70% compared to private dental fees across Europe, the UK, and North America. Your exact tailored quote is confirmed free after clinical photo review.'
   },
   {
     q: 'How many nights do I need in Marrakech when flying from abroad?',

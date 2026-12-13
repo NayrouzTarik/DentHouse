@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { getWhatsAppUrl } from '../data/dentHouseData';
+import { BONDING_PACKAGES, EMAX_PACKAGES, getWhatsAppUrl } from '../data/dentHouseData';
 import { getTranslatedFaqs } from '../contexts/siteLocales';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useCurrency } from '../contexts/CurrencyContext';
 import { ChevronDown, MessageCircle } from 'lucide-react';
 
 interface FaqSectionProps {
@@ -11,7 +12,17 @@ interface FaqSectionProps {
 export const FaqSection: React.FC<FaqSectionProps> = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const { lang, tr } = useLanguage();
+  const { currency, formatFromMap } = useCurrency();
   const localizedFaqs = getTranslatedFaqs(lang);
+
+  const formatFaqAnswer = (text: string) => {
+    if (currency === 'GBP') return text;
+    return text
+      .replace('£1,299', formatFromMap(BONDING_PACKAGES[0].totalPrices))
+      .replace('£1,499', formatFromMap(BONDING_PACKAGES[1].totalPrices))
+      .replace('£3,000', formatFromMap(EMAX_PACKAGES[0].totalPrices))
+      .replace('£3,450', formatFromMap(EMAX_PACKAGES[1].totalPrices));
+  };
 
   const toggle = (idx: number) => {
     setOpenIndex(openIndex === idx ? null : idx);
@@ -69,7 +80,7 @@ export const FaqSection: React.FC<FaqSectionProps> = () => {
                     isOpen ? 'block' : 'hidden'
                   }`}
                 >
-                  <p>{faq.a}</p>
+                  <p>{formatFaqAnswer(faq.a)}</p>
                 </div>
               </div>
             );

@@ -18,7 +18,7 @@ const FAQS_LOCALIZED: Record<Exclude<LanguageCode, 'en'>, FaqItem[]> = {
     },
     {
       q: 'Ile kosztuje pełny zestaw bondingu lub licówek E.max w Marrakeszu?',
-      a: 'Pełny zestaw Direct Composite Bonding (do 20 zębów) zaczyna się od £1,299 (€1,519 / $1,749 / 7,299 zł) za sam zabieg lub od £1,499 (€1,749 / $2,019 / 8,399 zł) z 2-dniowym pobytem i transferami VIP. Licówki porcelanowe E.max (do 20 zębów) zaczynają się od £3,000 (€3,520 / $4,040 / 16,740 zł) za sam zabieg lub od £3,450 (€4,050 / $4,650 / 19,250 zł) z 4-nocnym pobytem i prywatnymi transferami — nawet do 70% taniej niż w klinikach w Europie i USA.'
+      a: 'Pełny zestaw Direct Composite Bonding (do 20 zębów) zaczyna się od £1,299 za sam zabieg lub od £1,499 z 2-dniowym pobytem i transferami VIP. Licówki porcelanowe E.max (do 20 zębów) zaczynają się od £3,000 za sam zabieg lub od £3,450 z 4-nocnym pobytem i prywatnymi transferami — nawet do 70% taniej niż w klinikach w Europie i USA.'
     },
     {
       q: 'Ile nocy muszę spędzić w Marrakeszu przy przylocie z zagranicy?',
@@ -68,7 +68,7 @@ const FAQS_LOCALIZED: Record<Exclude<LanguageCode, 'en'>, FaqItem[]> = {
     },
     {
       q: 'Quel est le tarif d’un traitement complet Composite Bonding ou facettes E.max à Marrakech ?',
-      a: 'Le Composite Bonding complet (jusqu’à 20 dents) démarre à £1,299 (€1,519 / $1,749 / 7,299 zł) pour les soins seuls, ou £1,499 (€1,749 / $2,019 / 8,399 zł) avec 2 nuits de séjour et transferts VIP. Les facettes E.max artisanales (jusqu’à 20 dents) démarrent à £3,000 (€3,520 / $4,040 / 16,740 zł) en soins seuls, ou £3,450 (€4,050 / $4,650 / 19,250 zł) avec 4 nuits et transferts privés — jusqu’à 70% d’économie.'
+      a: 'Le Composite Bonding complet (jusqu’à 20 dents) démarre à £1,299 pour les soins seuls, ou £1,499 avec 2 nuits de séjour et transferts VIP. Les facettes E.max artisanales (jusqu’à 20 dents) démarrent à £3,000 en soins seuls, ou £3,450 avec 4 nuits et transferts privés — jusqu’à 70% d’économie.'
     },
     {
       q: 'Combien de nuits faut-il rester à Marrakech depuis l’étranger ?',
@@ -118,7 +118,7 @@ const FAQS_LOCALIZED: Record<Exclude<LanguageCode, 'en'>, FaqItem[]> = {
     },
     {
       q: '¿Cuánto cuesta un juego completo de bonding o carillas E.max en Marrakech?',
-      a: 'Un juego completo de Composite Bonding Directo (hasta 20 dientes) empieza desde £1,299 (€1,519 / $1,749 / 7,299 zł) solo tratamiento, o desde £1,499 (€1,749 / $2,019 / 8,399 zł) con estancia de 2 noches y traslados VIP. Las carillas E.max (hasta 20 dientes) empiezan desde £3,000 (€3,520 / $4,040 / 16,740 zł) solo tratamiento, o desde £3,450 (€4,050 / $4,650 / 19,250 zł) con 4 noches de estancia y traslados.'
+      a: 'Un juego completo de Composite Bonding Directo (hasta 20 dientes) empieza desde £1,299 solo tratamiento, o desde £1,499 con estancia de 2 noches y traslados VIP. Las carillas E.max (hasta 20 dientes) empiezan desde £3,000 solo tratamiento, o desde £3,450 con 4 noches de estancia y traslados.'
     },
     {
       q: '¿Cuántas noches necesito en Marrakech al viajar desde el extranjero?',
