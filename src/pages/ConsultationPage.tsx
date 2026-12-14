@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   MapPin,
@@ -86,6 +86,8 @@ export const ConsultationPage: React.FC<ConsultationPageProps> = () => {
     }
   }, [mappedTreatment, initialPackageParam, initialPartyParam, mappedPatients, prefilledNote]);
 
+  const formLoadedAtRef = useRef<number>(Date.now());
+  const [honeypot, setHoneypot] = useState('');
   const [customTreatment, setCustomTreatment] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
@@ -115,13 +117,63 @@ export const ConsultationPage: React.FC<ConsultationPageProps> = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    // Silent bot trap: honeypot filled or automated sub-second submission
+    if (honeypot.trim() !== '' || Date.now() - formLoadedAtRef.current < 800) {
+      setStatus('success');
+      return;
+    }
+
+    // Brief per-session cooldown to prevent rapid-fire repeat spam (stores timestamp only, no PII)
+    try {
+      const lastSubmitRaw = sessionStorage.getItem('denthouse_last_submit_at');
+      if (lastSubmitRaw && Date.now() - Number(lastSubmitRaw) < 30_000) {
+        setErrorMessage(
+          tr(
+            'Your enquiry was just received. Please wait 30 seconds before submitting another request.',
+            'Twoje zgłoszenie zostało już wysłane. Odczekaj 30 sekund przed wysłaniem kolejnego.',
+            'Votre demande vient d’être envoyée. Merci de patienter 30 secondes avant un nouvel envoi.',
+            'Tu solicitud ya ha sido enviada. Espera 30 segundos antes de enviar otra.'
+          )
+        );
+        return;
+      }
+    } catch {
+      // sessionStorage unavailable
+    }
+
     if (!formData.fullName.trim() || !formData.phone.trim() || !finalTreatmentName) {
-      setErrorMessage('Please fill in your name, phone number, and select or specify your treatment.');
+      setErrorMessage(
+        tr(
+          'Please fill in your name, phone number, and select or specify your treatment.',
+          'Wpisz imię i nazwisko, numer telefonu oraz wybierz zabieg.',
+          'Veuillez renseigner votre nom, téléphone et traitement souhaité.',
+          'Por favor, indica tu nombre, teléfono y el tratamiento de interés.'
+        )
+      );
+      return;
+    }
+
+    if (formData.phone.replace(/\D/g, '').length < 6) {
+      setErrorMessage(
+        tr(
+          'Please enter a valid WhatsApp or phone number with country code.',
+          'Podaj prawidłowy numer telefonu lub WhatsApp z kodem kraju.',
+          'Veuillez saisir un numéro de téléphone ou WhatsApp valide.',
+          'Por favor, introduce un número de teléfono o WhatsApp válido.'
+        )
+      );
       return;
     }
 
     if (!formData.consent) {
-      setErrorMessage('Please confirm your consent to process your enquiry details.');
+      setErrorMessage(
+        tr(
+          'Please confirm your consent to process your enquiry details.',
+          'Potwierdź zgodę na przetwarzanie danych w celu kontaktu.',
+          'Veuillez confirmer votre consentement pour traiter votre demande.',
+          'Por favor, confirma tu consentimiento para procesar tu solicitud.'
+        )
+      );
       return;
     }
 
@@ -131,27 +183,18 @@ export const ConsultationPage: React.FC<ConsultationPageProps> = () => {
     const submissionPayload = {
       timestamp: new Date().toISOString(),
       formattedDate: new Date().toLocaleString('en-GB', { timeZone: 'Africa/Casablanca' }),
-      fullName: formData.fullName.trim(),
-      phone: formData.phone.trim(),
-      email: formData.email.trim(),
-      treatment: finalTreatmentName,
-      travelDates: formData.travelDates.trim(),
+      fullName: formData.fullName.trim().slice(0, 120),
+      phone: formData.phone.trim().slice(0, 40),
+      email: formData.email.trim().slice(0, 160),
+      treatment: finalTreatmentName.slice(0, 160),
+      travelDates: formData.travelDates.trim().slice(0, 100),
       patients: formData.patients,
-      message: formData.message.trim(),
+      message: formData.message.trim().slice(0, 2000),
       consent: formData.consent ? 'Yes' : 'No',
       source: 'consultation_page',
     };
 
-    // 1. Local storage backup so leads are never lost
-    try {
-      const existing = JSON.parse(localStorage.getItem('denthouse_leads') || '[]');
-      existing.unshift(submissionPayload);
-      localStorage.setItem('denthouse_leads', JSON.stringify(existing.slice(0, 50)));
-    } catch {
-      // LocalStorage access restricted or unavailable
-    }
-
-    // 2. Attach Enhanced Conversions first-party data & track analytics / Google Ads conversions
+    // 1. Attach Enhanced Conversions first-party data & track analytics / Google Ads conversions
     try {
       setEnhancedConversionUserData({
         email: formData.email,
@@ -168,7 +211,7 @@ export const ConsultationPage: React.FC<ConsultationPageProps> = () => {
       // Fail-safe tracking
     }
 
-    // 3. Send to Google Sheets webhook (Google Apps Script Web App)
+    // 2. Send to Google Sheets webhook (Google Apps Script Web App)
     if (GOOGLE_SHEET_LEAD_WEBHOOK_URL && GOOGLE_SHEET_LEAD_WEBHOOK_URL.startsWith('http')) {
       try {
         await fetch(GOOGLE_SHEET_LEAD_WEBHOOK_URL, {
@@ -180,8 +223,14 @@ export const ConsultationPage: React.FC<ConsultationPageProps> = () => {
           body: JSON.stringify(submissionPayload),
         });
       } catch (err) {
-        console.warn('Google Sheet webhook network error, saved to local backup:', err);
+        console.warn('Google Sheet webhook network error:', err);
       }
+    }
+
+    try {
+      sessionStorage.setItem('denthouse_last_submit_at', String(Date.now()));
+    } catch {
+      // sessionStorage unavailable
     }
 
     setStatus('success');
@@ -273,6 +322,9 @@ I would like to share photos of my smile for a clinical assessment.`;
                     <button
                       type="button"
                       onClick={() => {
+                        formLoadedAtRef.current = Date.now();
+                        setHoneypot('');
+                        setErrorMessage('');
                         setStatus('idle');
                         setCustomTreatment('');
                         setFormData({
@@ -293,7 +345,23 @@ I would like to share photos of my smile for a clinical assessment.`;
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form onSubmit={handleSubmit} className="space-y-5 relative">
+                  {/* Anti-spam honeypot field — invisible to real patients */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute -left-[9999px] top-auto w-px h-px overflow-hidden opacity-0 pointer-events-none"
+                  >
+                    <label htmlFor="companyWebsite">Leave this field empty</label>
+                    <input
+                      id="companyWebsite"
+                      type="text"
+                      name="companyWebsite"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                    />
+                  </div>
                   {errorMessage && (
                     <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs">
                       {errorMessage}
@@ -311,6 +379,7 @@ I would like to share photos of my smile for a clinical assessment.`;
                         type="text"
                         name="fullName"
                         required
+                        maxLength={120}
                         value={formData.fullName}
                         onChange={handleChange}
                         className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 outline-hidden text-sm text-slate-900 transition-colors"
@@ -325,6 +394,7 @@ I would like to share photos of my smile for a clinical assessment.`;
                         type="tel"
                         name="phone"
                         required
+                        maxLength={40}
                         placeholder="+48 / +33 / +44 ..."
                         value={formData.phone}
                         onChange={handleChange}
@@ -343,6 +413,7 @@ I would like to share photos of my smile for a clinical assessment.`;
                         id="email"
                         type="email"
                         name="email"
+                        maxLength={160}
                         placeholder="name@example.com"
                         value={formData.email}
                         onChange={handleChange}
@@ -400,6 +471,7 @@ I would like to share photos of my smile for a clinical assessment.`;
                         id="travelDates"
                         type="text"
                         name="travelDates"
+                        maxLength={100}
                         placeholder={tr('e.g. mid-March', 'np. połowa marca', 'ex. mi-mars', 'ej. mediados de marzo')}
                         value={formData.travelDates}
                         onChange={handleChange}
@@ -436,6 +508,7 @@ I would like to share photos of my smile for a clinical assessment.`;
                       id="message"
                       name="message"
                       rows={4}
+                      maxLength={2000}
                       placeholder={tr("Tell us what you'd like to change about your smile.", 'Opowiedz nam, co chciałbyś poprawić w swoim uśmiechu.', 'Dites-nous ce que vous souhaitez améliorer dans votre sourire.', 'Cuéntanos qué te gustaría mejorar de tu sonrisa.')}
                       value={formData.message}
                       onChange={handleChange}
