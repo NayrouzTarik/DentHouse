@@ -1,9 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getWhatsAppUrl, CLINIC_WHATSAPP_DISPLAY } from '../data/dentHouseData';
 import { SEOHead } from '../components/SEOHead';
+import { ProtectedPdfModal, type DossierId } from '../components/ProtectedPdfModal';
 import { useLanguage } from '../contexts/LanguageContext';
-import { ShieldCheck, Sparkles, MessageCircle, ArrowRight, Clock, HelpCircle, Microscope } from 'lucide-react';
+import {
+  ShieldCheck,
+  Sparkles,
+  MessageCircle,
+  ArrowRight,
+  Clock,
+  HelpCircle,
+  Microscope,
+  FileText,
+} from 'lucide-react';
 
 interface TreatmentsPageProps {
   onOpenConsultation: () => void;
@@ -12,6 +22,7 @@ interface TreatmentsPageProps {
 
 export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
   const { t, tr } = useLanguage();
+  const [openPdf, setOpenPdf] = useState<DossierId | null>(null);
   const comparisonRows = [
     {
       feature: tr('Aesthetic Material', 'Materiał Estetyczny', 'Matériau Esthétique', 'Material Estético'),
@@ -196,6 +207,28 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
 
             {/* CTAs */}
             <div className="mt-8 pt-6 border-t border-slate-100 space-y-2.5">
+              <button
+                type="button"
+                onClick={() => setOpenPdf('composite')}
+                className="w-full py-2.5 px-4 rounded-xl bg-sky-50/70 hover:bg-sky-100/80 text-slate-900 border border-sky-200 transition-all flex items-center justify-between gap-3 group cursor-pointer text-left"
+              >
+                <div className="flex items-center gap-2 min-w-0">
+                  <FileText className="w-4 h-4 text-[#0284C7] shrink-0" />
+                  <span className="text-xs font-bold truncate">
+                    {tr(
+                      'Clinical Material Dossier · IPS Empress® Direct',
+                      'Dokumentacja Materiałowa · IPS Empress® Direct',
+                      'Dossier Matériaux · IPS Empress® Direct',
+                      'Dossier de Materiales · IPS Empress® Direct'
+                    )}
+                  </span>
+                </div>
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0284C7] shrink-0 group-hover:translate-x-0.5 transition-transform">
+                  <span>{tr('Open PDF', 'Otwórz PDF', 'Ouvrir PDF', 'Ver PDF')}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </button>
+
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link
                   to="/packages"
@@ -272,6 +305,28 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
 
             {/* CTAs */}
             <div className="mt-8 pt-6 border-t border-slate-100 space-y-2.5">
+              <button
+                type="button"
+                onClick={() => setOpenPdf('emax')}
+                className="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-900 border border-slate-200 transition-all flex items-center justify-between gap-3 group cursor-pointer text-left"
+              >
+                <div className="flex items-center gap-2 min-w-0">
+                  <FileText className="w-4 h-4 text-[#0284C7] shrink-0" />
+                  <span className="text-xs font-bold truncate">
+                    {tr(
+                      'Clinical Material Dossier · IPS e.max® Ceramic',
+                      'Dokumentacja Materiałowa · Ceramika IPS e.max®',
+                      'Dossier Matériaux · Céramique IPS e.max®',
+                      'Dossier de Materiales · Cerámica IPS e.max®'
+                    )}
+                  </span>
+                </div>
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0284C7] shrink-0 group-hover:translate-x-0.5 transition-transform">
+                  <span>{tr('Open PDF', 'Otwórz PDF', 'Ouvrir PDF', 'Ver PDF')}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </button>
+
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link
                   to="/packages"
@@ -430,6 +485,13 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
           </div>
         </div>
       </div>
+
+      {/* Strict Protected Read-Only PDF Viewer */}
+      <ProtectedPdfModal
+        isOpen={openPdf !== null}
+        initialDossier={openPdf ?? 'composite'}
+        onClose={() => setOpenPdf(null)}
+      />
     </div>
   );
 };
