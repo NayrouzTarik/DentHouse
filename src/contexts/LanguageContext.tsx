@@ -34,7 +34,7 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'hero.eyebrow': 'Your Smile. Your Signature.',
     'hero.title': 'Composite Bonding & E.max Veneers in Marrakech',
     'hero.subtitle':
-      'Bespoke cosmetic dentistry in Morocco for international patients—save up to 70% vs private clinic fees with zero-drill composite bonding, handcrafted E.max porcelain veneers, luxury stay, and VIP chauffeur transfers.',
+      'Bespoke cosmetic dentistry in Marrakech for UK, European & International patients—save up to 70% vs private clinic fees with zero-drill composite bonding, handcrafted E.max porcelain veneers, luxury stay, and VIP chauffeur transfers.',
     'hero.ctaQuote': 'Get Free Smile Quote',
     'hero.ctaExplore': 'Explore Treatments',
     'hero.onlinePrompt': 'Prefer email or callback?',
@@ -161,7 +161,7 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'hero.eyebrow': 'Twój Uśmiech. Twój Podpis.',
     'hero.title': 'Bonding Kompozytowy i Licówki E.max w Marrakeszu',
     'hero.subtitle':
-      'Stomatologia estetyczna szyta na miarę w Maroku dla pacjentów z całego świata — oszczędź do 70% dzięki bezinwazyjnemu bondingowi, ręcznie wykonanym licówkom porcelanowym E.max, luksusowemu pobytowi i transferom VIP.',
+      'Stomatologia estetyczna szyta na miarę w Marrakeszu dla pacjentów z Wielkiej Brytanii, Europy i całego świata — oszczędź do 70% dzięki bezinwazyjnemu bondingowi, ręcznie wykonanym licówkom porcelanowym E.max, luksusowemu pobytowi i transferom VIP.',
     'hero.ctaQuote': 'Darmowa Wycena Uśmiechu',
     'hero.ctaExplore': 'Zobacz Zabiegi',
     'hero.onlinePrompt': 'Wolisz e-mail lub kontakt telefoniczny?',
@@ -288,7 +288,7 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'hero.eyebrow': 'Votre Sourire. Votre Signature.',
     'hero.title': 'Composite Bonding & Facettes E.max à Marrakech',
     'hero.subtitle':
-      'Dentisterie esthétique sur mesure au Maroc pour une clientèle internationale — économisez jusqu’à 70% par rapport aux cliniques privées avec composite sans limage, facettes E.max artisanales, séjour de luxe et chauffeur VIP.',
+      'Dentisterie esthétique sur mesure à Marrakech pour une clientèle britannique, européenne et internationale — économisez jusqu’à 70% par rapport aux cliniques privées avec composite sans limage, facettes E.max artisanales, séjour de luxe et chauffeur VIP.',
     'hero.ctaQuote': 'Obtenir un Devis Gratuit',
     'hero.ctaExplore': 'Découvrir les Soins',
     'hero.onlinePrompt': 'Vous préférez l’e-mail ou un rappel ?',
@@ -415,7 +415,7 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'hero.eyebrow': 'Tu Sonrisa. Tu Sello.',
     'hero.title': 'Composite Bonding y Carillas E.max en Marrakech',
     'hero.subtitle':
-      'Odontología estética a medida en Marruecos para pacientes internacionales — ahorra hasta un 70% frente a clínicas privadas con composite sin tallado, carillas E.max artesanales, estancia de lujo y traslados VIP.',
+      'Odontología estética a medida en Marrakech para pacientes de Reino Unido, Europa y todo el mundo — ahorra hasta un 70% frente a clínicas privadas con composite sin tallado, carillas E.max artesanales, estancia de lujo y traslados VIP.',
     'hero.ctaQuote': 'Solicitar Presupuesto Gratis',
     'hero.ctaExplore': 'Ver Tratamientos',
     'hero.onlinePrompt': '¿Prefieres correo o llamada?',

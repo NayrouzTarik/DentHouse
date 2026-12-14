@@ -1167,5 +1167,13 @@ export const FAQS = [
   {
     q: 'Do you offer laser gum treatment or laser whitening?',
     a: 'Whether we perform laser gum treatment or laser whitening depends on your individual clinical assessment and personal preference. During your digital consultation, our clinical team evaluates your gum line, tooth anatomy, and enamel shade to recommend the ideal aesthetic approach for you.'
+  },
+  {
+    q: "Why do UK, European & US patients choose Marrakech over 'Turkey Teeth'?",
+    a: 'Unlike high-volume clinics in Turkey that aggressively shave down healthy teeth, Dent House Marrakech specializes in Zero-Drill Composite Bonding and handcrafted E.max Porcelain Veneers that protect natural enamel, just a 3–4 hour flight from London & major European capitals (with easy connections from North America).'
+  },
+  {
+    q: 'How much do I save on Composite Bonding & Veneers compared to UK (£), Europe (€), and US ($) prices?',
+    a: 'Patients typically save up to 70% compared to private clinics in London (£), Western Europe (€), and the United States ($), with a 2–4 night luxury hotel stay and VIP airport transfers included.'
   }
 ];

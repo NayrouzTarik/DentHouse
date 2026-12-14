@@ -56,6 +56,14 @@ const FAQS_LOCALIZED: Record<Exclude<LanguageCode, 'en'>, FaqItem[]> = {
       q: 'Czy wykonujecie laserową korektę dziąseł lub wybielanie laserowe?',
       a: 'Zależy to od indywidualnej oceny klinicznej oraz Twoich oczekiwań. Podczas konsultacji online nasz zespół ocenia linię dziąseł i odcień szkliwa, aby dobrać najlepsze rozwiązanie.'
     },
+    {
+      q: 'Dlaczego pacjenci z Wielkiej Brytanii, Europy i USA wybierają Marrakesz zamiast „tureckich zębów”?',
+      a: 'W przeciwieństwie do masowych klinik w Turcji, które agresywnie szlifują zdrowe zęby, Dent House Marrakech specjalizuje się w nieinwazyjnym bondingu bez wiercenia oraz ręcznie tworzonych licówkach porcelanowych E.max chroniących naturalne szkliwo — zaledwie 3–4 godziny lotu z Londynu i głównych stolic Europy (z wygodnymi połączeniami z Ameryki Północnej).'
+    },
+    {
+      q: 'Ile oszczędzam na bondingu i licówkach w porównaniu z cenami w Wielkiej Brytanii (£), Europie (€) i USA ($)?',
+      a: 'Pacjenci zazwyczaj oszczędzają do 70% w porównaniu z prywatnymi klinikami w Londynie (£), Europie Zachodniej (€) i Stanach Zjednoczonych ($), z 2–4 noclegami w luksusowym hotelu i transferami VIP z lotniska w cenie.'
+    },
   ],
   fr: [
     {
@@ -106,6 +114,14 @@ const FAQS_LOCALIZED: Record<Exclude<LanguageCode, 'en'>, FaqItem[]> = {
       q: 'Proposez-vous le remodelage gingival au laser ou le blanchiment laser ?',
       a: 'Oui, selon votre évaluation clinique et vos objectifs esthétiques. Lors de votre consultation digitale, notre équipe examine la ligne gingivale et la teinte naturelle pour vous conseiller la meilleure approche.'
     },
+    {
+      q: 'Pourquoi les patients du Royaume-Uni, d’Europe et des États-Unis choisissent Marrakech plutôt que les « dents de Turquie » ?',
+      a: 'Contrairement aux cliniques à haut volume en Turquie qui meulent agressivement les dents saines, Dent House Marrakech se spécialise dans le Composite Bonding sans fraisage et les facettes E.max artisanales qui préservent l’émail naturel, à seulement 3–4 heures de vol de Londres et des grandes capitales européennes (avec des connexions faciles depuis l’Amérique du Nord).'
+    },
+    {
+      q: 'Combien puis-je économiser sur le Bonding et les Facettes par rapport au Royaume-Uni (£), à l’Europe (€) et aux États-Unis ($) ?',
+      a: 'Nos patients économisent généralement jusqu’à 70% par rapport aux cliniques privées de Londres (£), d’Europe occidentale (€) et des États-Unis ($), avec un séjour de 2 à 4 nuits en hôtel de luxe et les transferts VIP aéroport inclus.'
+    },
   ],
   es: [
     {
@@ -155,6 +171,14 @@ const FAQS_LOCALIZED: Record<Exclude<LanguageCode, 'en'>, FaqItem[]> = {
     {
       q: '¿Ofrecéis contorno de encías o blanqueamiento con láser?',
       a: 'Sí, según valoración clínica individual y tus preferencias. Durante la consulta digital revisamos la línea gingival y el tono natural para recomendarte el enfoque óptimo.'
+    },
+    {
+      q: '¿Por qué los pacientes de Reino Unido, Europa y EE. UU. eligen Marrakech frente a los “dientes de Turquía”?',
+      a: 'A diferencia de clínicas de alto volumen en Turquía que desgastan agresivamente dientes sanos, Dent House Marrakech se especializa en Composite Bonding sin tallado y carillas de porcelana E.max artesanales que protegen el esmalte natural, a solo 3–4 horas de vuelo desde Londres y las principales capitales europeas (con cómodas conexiones desde Norteamérica).'
+    },
+    {
+      q: '¿Cuánto ahorro en Composite Bonding y Carillas frente a precios en Reino Unido (£), Europa (€) y EE. UU. ($)?',
+      a: 'Los pacientes suelen ahorrar hasta un 70% en comparación con clínicas privadas de Londres (£), Europa Occidental (€) y Estados Unidos ($), incluyendo estancia de 2 a 4 noches en hotel de lujo y traslados VIP al aeropuerto.'
     },
   ],
 };

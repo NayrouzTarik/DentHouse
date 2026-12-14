@@ -20,10 +20,10 @@ export const Footer: React.FC<FooterProps> = () => {
             <DentHouseLogo theme="dark" size="md" />
             <p className="text-slate-400 text-xs leading-relaxed max-w-sm mt-3">
               {tr(
-                'Dent House Marrakech is a premier center of excellence for cosmetic dentistry, premium porcelain veneers, and 2-day smile transformations designed specifically for discerning international patients.',
-                'Dent House Marrakech to renomowane centrum stomatologii estetycznej, licówek porcelanowych oraz metamorfoz uśmiechu w 2 dni dla wymagających pacjentów z całego świata.',
-                'Dent House Marrakech est un centre d’excellence en dentisterie esthétique, facettes en porcelaine et transformations du sourire en 2 jours pour une clientèle internationale exigeante.',
-                'Dent House Marrakech es un centro de excelencia en estética dental, carillas de porcelana y transformaciones de sonrisa en 2 días para pacientes internacionales exigentes.'
+                'Dent House Marrakech is a premier center of excellence for cosmetic dentistry, premium porcelain veneers, and 2-day smile transformations designed specifically for selective UK, Ireland, European & US patients.',
+                'Dent House Marrakech to renomowane centrum stomatologii estetycznej, licówek porcelanowych oraz metamorfoz uśmiechu w 2 dni dla wymagających pacjentów z Wielkiej Brytanii, Irlandii, Europy i USA.',
+                'Dent House Marrakech est un centre d’excellence en dentisterie esthétique, facettes en porcelaine et transformations du sourire en 2 jours conçu spécifiquement pour des patients exigeants du Royaume-Uni, d’Irlande, d’Europe et des États-Unis.',
+                'Dent House Marrakech es un centro de excelencia en estética dental, carillas de porcelana y transformaciones de sonrisa en 2 días diseñado específicamente para pacientes exigentes de Reino Unido, Irlanda, Europa y EE. UU.'
               )}
             </p>
             <div className="pt-2 flex items-center gap-3 text-slate-300">
@@ -58,7 +58,7 @@ export const Footer: React.FC<FooterProps> = () => {
               </li>
               <li>
                 <Link to="/treatments#comparison" className="hover:text-white transition-colors">
-                  {tr('Composite Bonding vs. E.max Comparison', 'Porównanie: Bonding vs. E.max', 'Comparatif Bonding vs. E.max', 'Comparativa Bonding vs. E.max')}
+                  {tr('Zero-Drill Bonding vs. E.max (Safe Turkey Alternative)', 'Bonding bez szlifowania vs E.max (Bezpieczna alternatywa dla Turcji)', 'Bonding sans fraisage vs E.max (Alternative sûre à la Turquie)', 'Bonding sin tallado vs E.max (Alternativa segura a Turquía)')}
                 </Link>
               </li>
               <li>
@@ -82,7 +82,7 @@ export const Footer: React.FC<FooterProps> = () => {
             <ul className="space-y-2">
               <li>
                 <Link to="/packages" className="hover:text-white transition-colors">
-                  {tr('All-Inclusive Hotel & Transfer Packages', 'Pakiety All-Inclusive z hotelem i szoferem', 'Forfaits Tout-Inclus Hôtel & Transferts', 'Paquetes Todo Incluido Hotel y Traslados')}
+                  {tr('All-Inclusive Packages (£ GBP / € EUR / $ USD)', 'Pakiety All-Inclusive (£ GBP / € EUR / $ USD)', 'Forfaits Tout-Inclus (£ GBP / € EUR / $ USD)', 'Paquetes Todo Incluido (£ GBP / € EUR / $ USD)')}
                 </Link>
               </li>
               <li>
@@ -97,7 +97,7 @@ export const Footer: React.FC<FooterProps> = () => {
               </li>
               <li>
                 <Link to="/journey" className="hover:text-white transition-colors">
-                  {tr('2-Day VIP Patient Journey', '2-Dniowa Podróż Pacjenta VIP', 'Parcours Patient VIP en 2 Jours', 'Experiencia Paciente VIP en 2 Días')}
+                  {tr('UK, European & International Travel Hub (Direct Flights)', 'Podróż z UK, Europy i Świata (Bezpośrednie loty)', 'Hub Voyage UK, Europe & International (Vols directs)', 'Conexiones UK, Europa e Internacional (Vuelos directos)')}
                 </Link>
               </li>
               <li>
@@ -151,6 +151,24 @@ export const Footer: React.FC<FooterProps> = () => {
                 <Phone className="w-4 h-4 text-sky-400 shrink-0" />
                 <span>{tr('Direct Line:', 'Linia bezpośrednia:', 'Ligne directe :', 'Línea directa:')} {CLINIC_WHATSAPP_DISPLAY}</span>
               </a>
+              <div className="pt-1 space-y-1 text-[11px] text-slate-400/90 leading-relaxed">
+                <p>
+                  {tr(
+                    'Direct Flight Hubs: London • Manchester • Dublin • Paris • Warsaw • New York',
+                    'Bezpośrednie loty: Londyn • Manchester • Dublin • Paryż • Warszawa • Nowy Jork',
+                    'Vols directs : Londres • Manchester • Dublin • Paris • Varsovie • New York',
+                    'Vuelos directos: Londres • Mánchester • Dublín • París • Varsovia • Nueva York'
+                  )}
+                </p>
+                <p>
+                  {tr(
+                    'Fixed Package Quotes: £ GBP • € EUR • $ USD',
+                    'Stałe ceny pakietów: £ GBP • € EUR • $ USD',
+                    'Tarifs forfaitaires fixes : £ GBP • € EUR • $ USD',
+                    'Presupuestos fijos: £ GBP • € EUR • $ USD'
+                  )}
+                </p>
+              </div>
               <div className="pt-2">
                 <a
                   href={getWhatsAppUrl("Hello, I would like to request a free digital assessment at Dent House Marrakech.")}
