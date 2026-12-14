@@ -306,7 +306,7 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
     path: '/stories',
     title: 'Composite Bonding & Veneers Before & After Marrakech',
     description:
-      'View real composite bonding and E.max porcelain veneers before & after smile makeovers in Marrakech. Verified reviews from international patients.',
+      'View composite bonding and E.max porcelain veneers before & after smile makeovers in Marrakech, plus patient reviews from international guests.',
     canonicalUrl: `${SITE_URL}/stories`,
     robots: DEFAULT_ROBOTS,
     breadcrumbName: 'Before & After Stories',

@@ -379,9 +379,9 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
               className="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-400 transition-all flex items-center justify-between gap-3 group"
             >
               <div>
-                <div className="text-xs font-bold text-slate-500 uppercase">{tr('Verified Results', 'Prawdziwe Efekty', 'Résultats Réels', 'Resultados Reales')}</div>
+                <div className="text-xs font-bold text-slate-500 uppercase">{tr('Clinical Results', 'Efekty Kliniczne', 'Résultats Cliniques', 'Resultados Clínicos')}</div>
                 <div className="text-sm font-bold text-slate-900 mt-0.5">
-                  {tr('See real patient before & afters', 'Zobacz metamorfozy Przed i Po', 'Voir les résultats Avant / Après', 'Ver resultados Antes y Después')}
+                  {tr('See patient before & afters', 'Zobacz metamorfozy Przed i Po', 'Voir les résultats Avant / Après', 'Ver resultados Antes y Después')}
                 </div>
               </div>
               <ArrowRight className="w-4 h-4 text-slate-700 shrink-0 group-hover:translate-x-0.5 transition-transform" />

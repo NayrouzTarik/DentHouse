@@ -23,7 +23,7 @@ export const SocialProofAndTestimonials: React.FC<SocialProofProps> = ({ onOpenC
             Trusted by international patients.
           </h2>
           <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-            Real feedback and case experiences from patients who travelled from across Europe, the UK, and worldwide to Dent House Marrakech.
+            Feedback and case experiences from patients who travelled from across Europe, the UK, and worldwide to Dent House Marrakech.
           </p>
         </div>
 

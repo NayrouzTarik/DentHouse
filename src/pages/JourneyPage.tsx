@@ -426,13 +426,13 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
         <div>
           <div className="text-center max-w-xl mx-auto mb-8">
             <span className="text-xs font-bold text-[#0284C7] uppercase tracking-wider">
-              AUTHENTIC GLIMPSE
+              CLINIC &amp; TRANSFERS
             </span>
             <h2 className="text-2xl font-serif font-bold text-slate-900 mt-1">
-              {tr('Real Clinic & Transfer Photos', 'Zdjęcia Kliniki i Transferów VIP', 'Photos Réelles Clinique & Transferts', 'Fotos Reales de la Clínica y Traslados')}
+              {tr('Clinic & Transfer Photos', 'Zdjęcia Kliniki i Transferów VIP', 'Photos Clinique & Transferts', 'Fotos de la Clínica y Traslados')}
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
-              Authentic behind-the-scenes photography of our Mercedes VIP fleet, digital consult rooms, and treatment operatories.
+              Inside look at our Mercedes VIP fleet, digital consult rooms, and treatment operatories.
             </p>
           </div>
 

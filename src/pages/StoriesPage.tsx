@@ -38,7 +38,7 @@ export const StoriesPage: React.FC<StoriesPageProps> = () => {
                 {tr('INTERACTIVE CLINICAL COMPARISONS', 'INTERAKTYWNE PORÓWNANIA KLINICZNE', 'COMPARATIFS CLINIQUES INTERACTIFS', 'COMPARATIVAS CLÍNICAS INTERACTIVAS')}
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mt-1">
-                {tr('Real Patient Before & After', 'Efekty Przed i Po Pacjentów', 'Avant / Après Réels de Patients', 'Antes y Después Reales')}
+                {tr('Patient Before & After', 'Efekty Przed i Po Pacjentów', 'Avant / Après Patients', 'Antes y Después de Pacientes')}
               </h2>
             </div>
             <div className="inline-flex items-center gap-1.5 text-xs text-slate-600 bg-sky-50 border border-sky-100 px-3 py-1.5 rounded-full font-medium">

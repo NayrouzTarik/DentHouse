@@ -42,13 +42,13 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
 
     'home.peaceOfMind': 'PEACE OF MIND',
     'home.whyChooseTitle': 'Why choose us for your smile?',
-    'home.beforeAfterEyebrow': 'REAL BEFORE / AFTER',
-    'home.beforeAfterTitle': 'Real Patient Transformations',
+    'home.beforeAfterEyebrow': 'BEFORE / AFTER',
+    'home.beforeAfterTitle': 'Patient Smile Transformations',
     'home.beforeAfterDesc':
       'Explore finished smiles crafted in Marrakech and view the full interactive Before & After sliders inside Smile Stories.',
     'home.seeAllStories': 'See all Before & Afters',
-    'home.realPatientsEyebrow': 'REAL PATIENTS',
-    'home.realPatientsTitle': 'Real Patient Results',
+    'home.realPatientsEyebrow': 'CLINICAL RESULTS',
+    'home.realPatientsTitle': 'Patient Results',
     'home.viewStories': 'View Smile Stories & Patient Reviews',
     'home.journeyEyebrow': 'SEAMLESS HOSPITALITY',
     'home.journeyTitle': 'A Glimpse of Your Marrakech Journey',
@@ -60,7 +60,7 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
       'Private chauffeur meet & greet at Marrakech Menara Airport (RAK) and direct transfer to your central residence.',
     'home.j2Title': 'Smile Design & Luxury Stay',
     'home.j2Desc':
-      'Relax over a 2-night (Composite Bonding) or 4-night (E.max Veneers) stay while Dr. Mouad crafts your tailored smile.',
+      'Relax over a 2-night (Composite Bonding) or 4-night (E.max Veneers) stay while our cosmetic dental team led by Dr. Mouad crafts your tailored smile.',
     'home.j3Title': 'Final Reveal & Return',
     'home.j3Desc':
       'High-gloss finishing, written warranty documentation, and private chauffeur drop-off back at the airport.',
@@ -122,7 +122,7 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'stories.eyebrow': 'BEFORE & AFTER RESULTS · MARRAKECH, MOROCCO',
     'stories.title': 'Composite Bonding & E.max Veneers Before & After Results',
     'stories.subtitle':
-      'Real results and genuine experiences from international patients who flew to Marrakech for their natural smile makeovers.',
+      'Results and genuine experiences from international patients who flew to Marrakech for their natural smile makeovers.',
     'stories.reviewsTitle': 'What International Patients Say',
 
     'aftercare.eyebrow': 'AFTERCARE & OFFICIAL CLINICAL WARRANTIES',
@@ -131,9 +131,9 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
 
     'journey.eyebrow': 'INTERNATIONAL TRAVEL HUB · MARRAKECH, MOROCCO',
     'journey.title': 'Dental Tourism in Marrakech for International Patients',
-    'journey.flightsTitle': 'Direct & seamless flights arrive daily in Marrakech (RAK).',
+    'journey.flightsTitle': 'Flights & easy connections arrive daily in Marrakech (RAK).',
     'journey.flightsDesc':
-      'Direct flights and convenient routes from Europe, USA, Poland, Spain, Italy, the Netherlands, France, Germany, the UK, and major international cities.',
+      'Direct European & UK flights and easy connections from Europe, the UK and North America — including Poland, Spain, Italy, the Netherlands, France and Germany.',
 
     'consultation.eyebrow': 'FREE TAILORED QUOTE & CLINICAL ASSESSMENT',
     'consultation.title': 'Get your exact smile quote & book your consultation',
@@ -169,12 +169,12 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
 
     'home.peaceOfMind': 'SPOKÓJ I BEZPIECZEŃSTWO',
     'home.whyChooseTitle': 'Dlaczego warto wybrać naszą klinikę?',
-    'home.beforeAfterEyebrow': 'PRAWDZIWE EFEKTY PRZED / PO',
+    'home.beforeAfterEyebrow': 'EFEKTY PRZED / PO',
     'home.beforeAfterTitle': 'Metamorfozy Naszych Pacjentów',
     'home.beforeAfterDesc':
       'Zobacz gotowe uśmiechy stworzone w Marrakeszu i odkryj interaktywne porównania Przed i Po w zakładce Efekty.',
     'home.seeAllStories': 'Zobacz wszystkie efekty Przed i Po',
-    'home.realPatientsEyebrow': 'PRAWDZIWI PACJENCI',
+    'home.realPatientsEyebrow': 'EFEKTY KLINICZNE',
     'home.realPatientsTitle': 'Rezultaty Pacjentów',
     'home.viewStories': 'Zobacz Historie i Opinie Pacjentów',
     'home.journeyEyebrow': 'KOMPLEKSOWA OPIEKA',
@@ -187,7 +187,7 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
       'Prywatny szofer wita Cię na lotnisku Marrakech Menara (RAK) i zawozi bezpośrednio do apartamentu w centrum.',
     'home.j2Title': 'Projekt Uśmiechu i Luksusowy Pobyt',
     'home.j2Desc':
-      'Odpocznij podczas 2-dniowego (Bonding) lub 4-dniowego (Licówki E.max) pobytu, gdy Dr Mouad tworzy Twój uśmiech.',
+      'Odpocznij podczas 2-dniowego (Bonding) lub 4-dniowego (Licówki E.max) pobytu, gdy nasz zespół stomatologii estetycznej pod kierownictwem Dr Mouada tworzy Twój uśmiech.',
     'home.j3Title': 'Efekt Końcowy i Powrót',
     'home.j3Desc':
       'Polerowanie diamentowe, pisemna gwarancja i prywatny transfer szoferem prosto na lotnisko.',
@@ -201,7 +201,7 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'treatments.eyebrow': 'NASZE ZABIEGI · MARRAKESZ, MAROKO',
     'treatments.title': 'Bonding Kompozytowy i Licówki E.max w Marrakeszu',
     'treatments.subtitle':
-      'Porównaj nasze dwie autorskie metamorfozy uśmiechu dla pacjentów międzynarodowych: bezbolesny bonding bez szlifowania oraz ręcznie tworzone licówki porcelanowe E.max.',
+      'Porównaj nasze dwie autorskie metamorfozy uśmiechu dla pacjentów międzynarodowych: delikatny i komfortowy bonding bez szlifowania oraz ręcznie tworzone licówki porcelanowe E.max.',
     'treatments.checkPackages': 'Zobacz Szczegółowe Pakiety',
     'treatments.askWhatsapp': 'Zapytaj na WhatsApp',
     'treatments.onlineQuote': 'Wolisz formularz online? Poproś o wycenę →',
@@ -249,7 +249,7 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'stories.eyebrow': 'EFEKTY PRZED I PO · MARRAKESZ',
     'stories.title': 'Metamorfozy Bonding i Licówki E.max Przed i Po',
     'stories.subtitle':
-      'Prawdziwe efekty i doświadczenia pacjentów z całego świata, którzy przylecieli do Marrakeszu po nowy uśmiech.',
+      'Rezultaty i doświadczenia pacjentów z całego świata, którzy przylecieli do Marrakeszu po nowy uśmiech.',
     'stories.reviewsTitle': 'Opinie Międzynarodowych Pacjentów',
 
     'aftercare.eyebrow': 'OPIEKA PO ZABIEGU I GWARANCJA',
@@ -258,17 +258,17 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
 
     'journey.eyebrow': 'MIĘDZYNARODOWY PRZEWODNIK PODRÓŻY · MARRAKESZ',
     'journey.title': 'Turystyka Stomatologiczna w Marrakeszu dla Pacjentów z Całego Świata',
-    'journey.flightsTitle': 'Codzienne bezpośrednie i wygodne loty do Marrakeszu (RAK).',
+    'journey.flightsTitle': 'Codzienne loty i wygodne połączenia do Marrakeszu (RAK).',
     'journey.flightsDesc':
-      'Połączenia z Europy, Polski, Hiszpanii, Włoch, Holandii, Francji, Niemiec, Wielkiej Brytanii, USA i największych miast na świecie.',
+      'Bezpośrednie loty z Europy i Wielkiej Brytanii oraz wygodne połączenia z Europy, Wielkiej Brytanii i Ameryki Północnej — m.in. z Polski, Hiszpanii, Włoch, Holandii, Francji i Niemiec.',
 
     'consultation.eyebrow': 'BEZPŁATNA WYCENA I OCENA KLINICZNA',
     'consultation.title': 'Uzyskaj wycenę i zarezerwuj konsultację',
-    'consultation.specialCases': 'Przypadki pilne lub specjalne? Kliknij WhatsApp →',
+    'consultation.specialCases': 'Wyjątki dla szczególnych potrzeb lub wizyty w weekendy? Napisz na WhatsApp →',
 
     'faqs.eyebrow': 'INFORMACJE DLA PACJENTÓW',
     'faqs.title': 'Pytania i Odpowiedzi (FAQ) · Bonding i Licówki w Maroku',
-    'faqs.specialCases': 'Pilne przypadki lub wizyty w niedzielę? Napisz na WhatsApp →',
+    'faqs.specialCases': 'Wyjątki dla szczególnych potrzeb lub wizyty w weekendy? Napisz na WhatsApp →',
   },
 
   fr: {
@@ -296,12 +296,12 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
 
     'home.peaceOfMind': 'SÉRÉNITÉ ABSOLUE',
     'home.whyChooseTitle': 'Pourquoi choisir Dent House ?',
-    'home.beforeAfterEyebrow': 'VRAIS AVANT / APRÈS',
-    'home.beforeAfterTitle': 'Transformations Réelles de Patients',
+    'home.beforeAfterEyebrow': 'AVANT / APRÈS',
+    'home.beforeAfterTitle': 'Transformations de Patients',
     'home.beforeAfterDesc':
       'Découvrez nos sourires réalisés à Marrakech et explorez les comparatifs interactifs Avant / Après dans Histoires & Sourires.',
     'home.seeAllStories': 'Voir tous les Avant / Après',
-    'home.realPatientsEyebrow': 'VRAIS PATIENTS',
+    'home.realPatientsEyebrow': 'RÉSULTATS PATIENTS',
     'home.realPatientsTitle': 'Résultats Cliniques',
     'home.viewStories': 'Voir les Histoires & Avis Patients',
     'home.journeyEyebrow': 'HOSPITALITÉ SUR MESURE',
@@ -314,13 +314,13 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
       'Votre chauffeur privé vous accueille à Marrakech Menara (RAK) et vous conduit directement à votre résidence.',
     'home.j2Title': 'Design du Sourire & Séjour',
     'home.j2Desc':
-      'Profitez d’un séjour de 2 nuits (Bonding) ou 4 nuits (Facettes E.max) pendant que le Dr Mouad conçoit votre sourire.',
+      'Profitez d’un séjour de 2 nuits (Bonding) ou 4 nuits (Facettes E.max) pendant que notre équipe de dentistes esthétiques dirigée par le Dr Mouad conçoit votre sourire.',
     'home.j3Title': 'Révélation & Retour',
     'home.j3Desc':
       'Finitions haute brillance, garantie écrite et transfert privé retour vers l’aéroport.',
     'home.ctaBannerTitle': 'Commencez par une évaluation gratuite sur WhatsApp.',
     'home.ctaBannerDesc':
-      'Envoyez des photos de votre sourire ou remplissez notre formulaire rapide pour recevoir l’avis du dentiste et votre devis personnalisé avant de réserver votre vol.',
+      'Envoyez des photos de votre sourire ou remplissez notre formulaire rapide pour recevoir l’avis de notre équipe clinique et votre devis personnalisé avant de réserver votre vol.',
     'home.ctaWhatsapp': 'Devis Gratuit WhatsApp',
     'home.ctaOnline': 'Demander en Ligne',
     'home.ctaPackages': 'Voir les Forfaits',
@@ -385,17 +385,17 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
 
     'journey.eyebrow': 'SÉJOUR DENTAIRE INTERNATIONAL · MARRAKECH',
     'journey.title': 'Tourisme Dentaire à Marrakech pour Patients Internationaux',
-    'journey.flightsTitle': 'Vols directs et connexions quotidiennes vers Marrakech (RAK).',
+    'journey.flightsTitle': 'Vols et connexions faciles chaque jour vers Marrakech (RAK).',
     'journey.flightsDesc':
-      'Vols pratiques depuis l’Europe, les États-Unis, la Pologne, l’Espagne, l’Italie, les Pays-Bas, la France, l’Allemagne, le Royaume-Uni et les grandes villes du monde.',
+      'Vols directs depuis l’Europe et le Royaume-Uni, et connexions faciles depuis l’Europe, le Royaume-Uni et l’Amérique du Nord (Pologne, Espagne, Italie, Pays-Bas, France, Allemagne).',
 
     'consultation.eyebrow': 'DEVIS PERSONNALISÉ & ÉVALUATION GRATUITE',
     'consultation.title': 'Obtenez votre devis exact et réservez votre consultation',
-    'consultation.specialCases': 'Cas particuliers ou urgences ? Cliquez sur WhatsApp →',
+    'consultation.specialCases': 'Cas particuliers ou exceptions le week-end ? Cliquez sur WhatsApp →',
 
     'faqs.eyebrow': 'INFORMATIONS PATIENTS · INTERNATIONAL',
     'faqs.title': 'Questions Fréquentes · Bonding & Facettes à Marrakech',
-    'faqs.specialCases': 'Cas spéciaux ou demande le dimanche ? Cliquez sur WhatsApp →',
+    'faqs.specialCases': 'Exceptions pour besoins spécifiques ou demandes le week-end ? Cliquez sur WhatsApp →',
   },
 
   es: {
@@ -423,12 +423,12 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
 
     'home.peaceOfMind': 'TRANQUILIDAD TOTAL',
     'home.whyChooseTitle': '¿Por qué elegir nuestra clínica?',
-    'home.beforeAfterEyebrow': 'ANTES / DESPUÉS REALES',
-    'home.beforeAfterTitle': 'Transformaciones Reales de Pacientes',
+    'home.beforeAfterEyebrow': 'ANTES / DESPUÉS',
+    'home.beforeAfterTitle': 'Transformaciones de Pacientes',
     'home.beforeAfterDesc':
       'Explora sonrisas terminadas en Marrakech y descubre los comparativos interactivos Antes y Después en Casos de Sonrisa.',
     'home.seeAllStories': 'Ver todos los Antes y Después',
-    'home.realPatientsEyebrow': 'PACIENTES REALES',
+    'home.realPatientsEyebrow': 'RESULTADOS CLÍNICOS',
     'home.realPatientsTitle': 'Resultados de Pacientes',
     'home.viewStories': 'Ver Historias y Reseñas de Pacientes',
     'home.journeyEyebrow': 'HOSPITALIDAD SIN ESTRÉS',
@@ -441,7 +441,7 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
       'Nuestro chófer privado te recibe en el aeropuerto Marrakech Menara (RAK) y te lleva directo a tu alojamiento.',
     'home.j2Title': 'Diseño de Sonrisa y Estancia de Lujo',
     'home.j2Desc':
-      'Relájate 2 noches (Bonding) o 4 noches (Carillas E.max) mientras el Dr. Mouad diseña tu sonrisa a medida.',
+      'Relájate 2 noches (Bonding) o 4 noches (Carillas E.max) mientras nuestro equipo de odontología estética liderado por el Dr. Mouad diseña tu sonrisa a medida.',
     'home.j3Title': 'Resultado Final y Regreso',
     'home.j3Desc':
       'Pulido de alto brillo, garantía por escrito y traslado privado de vuelta al aeropuerto.',
@@ -501,9 +501,9 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'calc.requestOnline': 'Solicitar Presupuesto Online',
 
     'stories.eyebrow': 'RESULTADOS ANTES Y DESPUÉS · MARRAKECH',
-    'stories.title': 'Resultados Reales de Composite Bonding y Carillas E.max',
+    'stories.title': 'Resultados de Composite Bonding y Carillas E.max',
     'stories.subtitle':
-      'Resultados auténticos y experiencias reales de pacientes internacionales que viajaron a Marrakech para renovar su sonrisa.',
+      'Resultados y experiencias de pacientes internacionales que viajaron a Marrakech para renovar su sonrisa.',
     'stories.reviewsTitle': 'Qué Dicen Nuestros Pacientes Internacionales',
 
     'aftercare.eyebrow': 'CUIDADO POSTERIOR Y GARANTÍAS OFICIALES',
@@ -512,9 +512,9 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
 
     'journey.eyebrow': 'GUÍA DE VIAJE INTERNACIONAL · MARRAKECH',
     'journey.title': 'Turismo Dental en Marrakech para Pacientes Internacionales',
-    'journey.flightsTitle': 'Vuelos diarios y conexiones directas a Marrakech (RAK).',
+    'journey.flightsTitle': 'Vuelos diarios y conexiones cómodas a Marrakech (RAK).',
     'journey.flightsDesc':
-      'Vuelos directos y cómodos desde Europa, EE. UU., Polonia, España, Italia, Países Bajos, Francia, Alemania, Reino Unido y principales ciudades internacionales.',
+      'Vuelos directos en Europa y Reino Unido y conexiones cómodas desde Europa, Reino Unido y Norteamérica (Polonia, España, Italia, Países Bajos, Francia, Alemania).',
 
     'consultation.eyebrow': 'PRESUPUESTO GRATIS Y VALORACIÓN CLÍNICA',
     'consultation.title': 'Obtén tu presupuesto exacto y reserva tu consulta',
@@ -535,7 +535,7 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue>({
   lang: 'en',
-  setLang: () => {},
+  setLang: () => { },
   t: (key: string) => TRANSLATIONS.en[key] ?? key,
   tr: (en: string) => en,
 });
