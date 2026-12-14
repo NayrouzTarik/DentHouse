@@ -200,11 +200,11 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
         </span>
 
         {/* Preset View Switcher Buttons */}
-        <div className="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200/80 text-[11px] font-semibold">
+        <div className="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200/80 text-[11px] font-semibold shrink-0">
           <button
             type="button"
             onClick={() => setSliderPosition(100)}
-            className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
+            className={`px-2.5 py-1 rounded-md transition-all cursor-pointer whitespace-nowrap ${
               sliderPosition === 100
                 ? 'bg-white text-slate-900 shadow-xs'
                 : 'text-slate-500 hover:text-slate-900'
@@ -215,7 +215,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
           <button
             type="button"
             onClick={() => setSliderPosition(50)}
-            className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
+            className={`px-2.5 py-1 rounded-md transition-all cursor-pointer whitespace-nowrap ${
               sliderPosition === 50
                 ? 'bg-white text-slate-900 shadow-xs'
                 : 'text-slate-500 hover:text-slate-900'
@@ -226,7 +226,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
           <button
             type="button"
             onClick={() => setSliderPosition(0)}
-            className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
+            className={`px-2.5 py-1 rounded-md transition-all cursor-pointer whitespace-nowrap ${
               sliderPosition === 0
                 ? 'bg-white text-[#0284C7] shadow-xs'
                 : 'text-slate-500 hover:text-slate-900'

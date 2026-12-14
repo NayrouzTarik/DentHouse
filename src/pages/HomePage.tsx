@@ -54,36 +54,112 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
 
   const afterResultGallery = [
     {
-      title: 'Composite Bonding',
-      subtitle: tr('Natural Sculpt · 1 Visit', 'Naturalne Modelowanie · 1 Wizyta', 'Sculpture Naturelle · 1 Visite', 'Esculpido Natural · 1 Visita'),
-      image: '/images/results/after2.webp',
-      alt: 'Composite bonding smile makeover after result at Dent House Marrakech',
-      width: 580,
-      height: 345,
+      title: tr(
+        'Full-Arch Shade Harmony',
+        'Harmonia Łuku Zębowego',
+        'Harmonie Complète des Arcades',
+        'Armonía Total de Arcadas'
+      ),
+      subtitle: tr(
+        'Upper & lower contour balance',
+        'Symetria i spójny kontur obu łuków',
+        'Équilibre des contours haut & bas',
+        'Equilibrio superior e inferior'
+      ),
+      image: '/images/results/after-new-1.webp',
+      alt: 'Full-arch aesthetic smile makeover result at Dent House Marrakech',
+      width: 932,
+      height: 878,
     },
     {
-      title: 'E.max Veneers',
-      subtitle: tr('Ceramic Harmony · 4 Nights', 'Harmonia Ceramiki · 4 Noce', 'Harmonie Céramique · 4 Nuits', 'Armonía Cerámica · 4 Noches'),
-      image: '/images/results/after4.webp',
-      alt: 'E.max porcelain veneers smile transformation at Dent House Marrakech',
-      width: 536,
-      height: 340,
+      title: tr(
+        'Bright Natural Symmetry',
+        'Naturalna Symetria Uśmiechu',
+        'Symétrie & Éclat Naturel',
+        'Simetría y Luminosidad Natural'
+      ),
+      subtitle: tr(
+        'Refined incisal edges & natural lustre',
+        'Dopracowane brzegi sieczne i połysk',
+        'Bords libres affinés & brillance',
+        'Bordes incisales y brillo natural'
+      ),
+      image: '/images/results/after-new-2.webp',
+      alt: 'Natural smile transformation after cosmetic treatment at Dent House Marrakech',
+      width: 932,
+      height: 878,
     },
     {
-      title: 'Composite Bonding',
-      subtitle: tr('Zero Drilling · Gap Closure', 'Bez Szlifowania · Zamknięcie Przerw', 'Sans Fraisage · Diastème', 'Sin Tallado · Cierre de Espacios'),
-      image: '/images/results/after1.webp',
-      alt: '20-tooth direct composite bonding after smile makeover at Dent House Marrakech',
-      width: 560,
-      height: 315,
+      title: tr(
+        'Luminous Lip-Frame Aesthetics',
+        'Zbalansowana Linia Uśmiechu',
+        'Sourire Lumineux & Proportions',
+        'Línea de Sonrisa Equilibrada'
+      ),
+      subtitle: tr(
+        'Facial harmony & soft translucency',
+        'Harmonia z rysami twarzy i przezierność',
+        'Harmonie faciale & translucidité douce',
+        'Armonía facial y translucidez suave'
+      ),
+      image: '/images/results/after-new-3.webp',
+      alt: 'Luminous cosmetic dental smile transformation in Marrakech',
+      width: 932,
+      height: 878,
     },
     {
-      title: 'E.max Porcelain',
-      subtitle: tr('Natural Shade · BL2 Finish', 'Naturalny Odcień · BL2', 'Teinte Naturelle · Finition BL2', 'Tono Natural · Acabado BL2'),
-      image: '/images/results/after3.webp',
-      alt: 'Handcrafted E.max porcelain veneers smile makeover in Marrakech Morocco',
-      width: 656,
-      height: 391,
+      title: tr(
+        'Refined Tooth Proportions',
+        'Dopracowane Proporcje i Odcień',
+        'Proportions Affinées & Teinte Naturelle',
+        'Proporción y Tono Refinados'
+      ),
+      subtitle: tr(
+        'Natural micro-texture & alignment',
+        'Naturalna mikrotekstura i wyrównanie',
+        'Micro-texture naturelle & alignement',
+        'Microtextura natural y alineación'
+      ),
+      image: '/images/results/after-new-4.webp',
+      alt: 'Balanced tooth proportions smile result crafted at Dent House Marrakech',
+      width: 932,
+      height: 878,
+    },
+    {
+      title: tr(
+        'Complete Bite & Surface Finish',
+        'Pełna Estetyka Łuku i Połysk',
+        'Finition Haute Brillance & Alignement',
+        'Acabado Brillante y Alineación'
+      ),
+      subtitle: tr(
+        'Bilateral arch symmetry & high polish',
+        'Symetria boczna i wykończenie na wysoki połysk',
+        'Symétrie bilatérale & poli brillant',
+        'Simetría bilateral y pulido brillante'
+      ),
+      image: '/images/results/after-new-5.webp',
+      alt: 'Full-arch alignment and polished smile result at Dent House Marrakech',
+      width: 932,
+      height: 878,
+    },
+    {
+      title: tr(
+        'Balanced Smile Contouring',
+        'Spójny Kontur i Odcień',
+        'Contour Uniforme & Éclat',
+        'Contorno Uniforme y Tono Claro'
+      ),
+      subtitle: tr(
+        'Cohesive bright shade & crisp edges',
+        'Jednolity jasny odcień i równe krawędzie',
+        'Teinte lumineuse uniforme & bords nets',
+        'Tono claro uniforme y bordes definidos'
+      ),
+      image: '/images/results/after-new-6.webp',
+      alt: 'Bright smile contour and shade makeover at Dent House Marrakech',
+      width: 932,
+      height: 878,
     },
   ];
 
@@ -164,25 +240,26 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {afterResultGallery.map((item, idx) => (
               <div
                 key={idx}
                 className="group rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="aspect-4/3 w-full overflow-hidden bg-slate-100">
+                  <div className="aspect-[16/15] w-full overflow-hidden bg-slate-100">
                     <ProtectedImage
                       src={item.image}
                       alt={item.alt}
                       width={item.width}
                       height={item.height}
+                      showWatermark={false}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       loading="lazy"
                       decoding="async"
                     />
                   </div>
-                  <div className="p-4 pb-2">
+                  <div className="p-4">
                     <h3 className="text-base font-serif font-bold text-slate-900">
                       {item.title}
                     </h3>
@@ -190,16 +267,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
                       {item.subtitle}
                     </p>
                   </div>
-                </div>
-
-                <div className="px-4 pb-4 pt-2">
-                  <Link
-                    to="/stories"
-                    className="w-full py-2 px-3 rounded-xl bg-sky-50 hover:bg-[#0284C7] text-[#0284C7] hover:text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5"
-                  >
-                    <span>{tr('See Before & After', 'Zobacz Przed i Po', 'Voir Avant & Après', 'Ver Antes y Después')}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
                 </div>
               </div>
             ))}

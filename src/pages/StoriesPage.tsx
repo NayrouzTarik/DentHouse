@@ -2,9 +2,10 @@ import React from 'react';
 import { getWhatsAppUrl, CLINIC_WHATSAPP_DISPLAY } from '../data/dentHouseData';
 import { GoogleReviewsSection } from '../components/GoogleReviewsSection';
 import { BeforeAfterSlider } from '../components/BeforeAfterSlider';
+import { ProtectedImage } from '../components/ProtectedImage';
 import { SEOHead } from '../components/SEOHead';
 import { useLanguage } from '../contexts/LanguageContext';
-import { CheckCircle, MessageCircle, ArrowRight, ShieldCheck, Sparkles, SlidersHorizontal } from 'lucide-react';
+import { MessageCircle, ArrowRight, SlidersHorizontal } from 'lucide-react';
 
 interface StoriesPageProps {
   onOpenConsultation: () => void;
@@ -12,6 +13,82 @@ interface StoriesPageProps {
 
 export const StoriesPage: React.FC<StoriesPageProps> = () => {
   const { t, tr } = useLanguage();
+
+  const beforeAfterCases = [
+    {
+      beforeImage: '/images/results/ba1-before.webp',
+      afterImage: '/images/results/ba1-after.webp',
+      beforeAlt: 'Patient teeth before full-arch smile contouring in Marrakech',
+      afterAlt: 'Balanced Smile Contouring before and after transformation at Dent House Marrakech',
+      width: 1024,
+      height: 576,
+      badge: tr('Before & After', 'Przed i Po', 'Avant & Après', 'Antes y Después'),
+      title: tr(
+        'Balanced Smile Contouring',
+        'Spójny Kontur i Odcień',
+        'Contour Uniforme & Éclat',
+        'Contorno Uniforme y Tono Claro'
+      ),
+      desc: tr(
+        'Full upper and lower aesthetic restoration bringing uniform bright shade, crisp incisal edges, and balanced lateral proportions.',
+        'Pełna odbudowa estetyczna obu łuków zapewniająca jednolity jasny odcień i zrównoważone proporcje.',
+        'Restauration esthétique complète des deux arcades offrant une teinte lumineuse uniforme et des bords harmonieux.',
+        'Restauración estética completa superior e inferior con tono uniforme y proporciones equilibradas.'
+      ),
+      waMessage:
+        'Hello, I saw your Balanced Smile Contouring before/after case on the website and would like a free assessment for my smile.',
+    },
+    {
+      beforeImage: '/images/results/ba2-before.webp',
+      afterImage: '/images/results/ba2-after.webp',
+      beforeAlt: 'Patient smile before cosmetic gap closure and symmetry restoration in Marrakech',
+      afterAlt: 'Bright Natural Symmetry before and after transformation at Dent House Marrakech',
+      width: 1024,
+      height: 576,
+      badge: tr('Before & After', 'Przed i Po', 'Avant & Après', 'Antes y Después'),
+      title: tr(
+        'Bright Natural Symmetry',
+        'Naturalna Symetria Uśmiechu',
+        'Symétrie & Éclat Naturel',
+        'Simetría y Luminosidad Natural'
+      ),
+      desc: tr(
+        'Symmetrical arch reconstruction harmonizing lateral spacing, balanced tooth height, and luminous natural enamel polish.',
+        'Symetryczna odbudowa łuku zamykająca lukę i wyrównująca linię uśmiechu z naturalnym połyskiem szkliwa.',
+        'Reconstruction symétrique harmonisant l’espace latéral, la hauteur des dents et l’éclat naturel de l’émail.',
+        'Reconstrucción simétrica que armoniza el espacio lateral, la altura dental y el brillo natural del esmalte.'
+      ),
+      waMessage:
+        'Hello, I saw your Bright Natural Symmetry before/after case on the website and would like a free assessment for my smile.',
+    },
+  ];
+
+  const clinicalResultsGallery = [
+    {
+      title: tr('Full-Arch Shade Harmony', 'Harmonia Łuku Zębowego', 'Harmonie Complète des Arcades', 'Armonía Total de Arcadas'),
+      subtitle: tr('Upper & lower contour balance', 'Symetria i spójny kontur obu łuków', 'Équilibre des contours haut & bas', 'Equilibrio superior e inferior'),
+      image: '/images/results/after-new-1.webp',
+      alt: 'Full-arch cosmetic smile result at Dent House Marrakech',
+    },
+    {
+      title: tr('Luminous Lip-Frame Aesthetics', 'Zbalansowana Linia Uśmiechu', 'Sourire Lumineux & Proportions', 'Línea de Sonrisa Equilibrada'),
+      subtitle: tr('Facial harmony & soft translucency', 'Harmonia z rysami twarzy i przezierność', 'Harmonie faciale & translucidité douce', 'Armonía facial y translucidez suave'),
+      image: '/images/results/after-new-3.webp',
+      alt: 'Luminous cosmetic smile makeover at Dent House Marrakech',
+    },
+    {
+      title: tr('Refined Tooth Proportions', 'Dopracowane Proporcje i Odcień', 'Proportions Affinées & Teinte Naturelle', 'Proporción y Tono Refinados'),
+      subtitle: tr('Natural micro-texture & alignment', 'Naturalna mikrotekstura i wyrównanie', 'Micro-texture naturelle & alignement', 'Microtextura natural y alineación'),
+      image: '/images/results/after-new-4.webp',
+      alt: 'Refined smile proportions result at Dent House Marrakech',
+    },
+    {
+      title: tr('Complete Bite & Surface Finish', 'Pełna Estetyka Łuku i Połysk', 'Finition Haute Brillance & Alignement', 'Acabado Brillante y Alineación'),
+      subtitle: tr('Bilateral arch symmetry & high polish', 'Symetria boczna i wykończenie na wysoki połysk', 'Symétrie bilatérale & poli brillant', 'Simetría bilateral y pulido brillante'),
+      image: '/images/results/after-new-5.webp',
+      alt: 'Bilateral full-arch polished smile result at Dent House Marrakech',
+    },
+  ];
   return (
     <div className="pt-6">
       <SEOHead routePath="/stories" />
@@ -48,125 +125,94 @@ export const StoriesPage: React.FC<StoriesPageProps> = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Case 1: Composite Bonding Interactive Slider */}
-            <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
-              <div className="p-4 sm:p-5 pb-0">
-                <BeforeAfterSlider
-                  beforeImage="/images/results/before2.webp"
-                  afterImage="/images/results/after2.webp"
-                  beforeAlt="Patient teeth before 20-tooth direct composite bonding in Marrakech showing diastema gap"
-                  afterAlt="20-tooth direct composite bonding before and after smile makeover at Dent House Marrakech"
-                  width={580}
-                  height={345}
-                  badge={tr('20 Composite Bondings', '20 Zębów · Bonding', '20 Facettes Composites', '20 Carillas Composite')}
-                  aspectRatio="aspect-[16/9]"
-                />
+            {beforeAfterCases.map((item, idx) => (
+              <div
+                key={idx}
+                className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+              >
+                <div className="p-4 sm:p-5 pb-0">
+                  <BeforeAfterSlider
+                    beforeImage={item.beforeImage}
+                    afterImage={item.afterImage}
+                    beforeAlt={item.beforeAlt}
+                    afterAlt={item.afterAlt}
+                    width={item.width}
+                    height={item.height}
+                    badge={item.badge}
+                    aspectRatio="aspect-[16/9]"
+                  />
 
-                <div className="pt-5 pb-2">
-                  <div className="flex items-center justify-between">
+                  <div className="pt-5 pb-2">
                     <h3 className="text-xl font-serif font-bold text-slate-900">
-                      {tr('Composite Bonding Natural Sculpt', 'Naturalne Modelowanie Composite Bonding', 'Sculpture Naturelle Composite Bonding', 'Esculpido Natural Composite Bonding')}
+                      {item.title}
                     </h3>
-                    <span className="text-xs font-semibold text-[#0284C7] bg-sky-50 px-2.5 py-1 rounded-md">
-                      {tr('2 Night Luxury Stay', 'Pobyt 2 Noce', 'Séjour 2 Nuits', 'Estancia 2 Noches')}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-xs text-slate-600 leading-relaxed">
-                    {tr(
-                      'Minimally invasive chairside sculpting directly over natural teeth. Closed the central diastema (gap) while preserving 100% of healthy enamel structure with natural micro-hybrid resin translucency.',
-                      'Minimalnie inwazyjne modelowanie bezpośrednio na naturalnych zębach. Zamknięcie diastemy przy zachowaniu 100% zdrowego szkliwa i naturalnej przezierności.',
-                      'Sculpture mini-invasive directement sur les dents naturelles. Fermeture du diastème tout en préservant 100% de l’émail sain.',
-                      'Esculpido mínimamente invasivo directamente sobre dientes naturales. Cierre de diastema preservando el 100% del esmalte sano.'
-                    )}
-                  </p>
-
-                  <div className="mt-4 pt-4 border-t border-slate-100 grid grid-cols-2 gap-3 text-xs text-slate-600">
-                    <div>
-                      <span className="text-[10px] uppercase font-bold text-slate-400 block">{tr('Procedure', 'Zabieg', 'Procédure', 'Tratamiento')}</span>
-                      <span className="font-semibold text-slate-800">{tr('20 Teeth Direct Resin Sculpt', '20 zębów · kompozyt bezpośredni', '20 dents · résine directe', '20 dientes · resina directa')}</span>
-                    </div>
-                    <div>
-                      <span className="text-[10px] uppercase font-bold text-slate-400 block">{tr('Warranty & Checkup', 'Gwarancja i Kontrola', 'Garantie & Contrôle', 'Garantía y Revisión')}</span>
-                      <span className="font-semibold text-emerald-700">{tr('1 Year + 6-Month Review', '1 rok + przegląd po 6 mies.', '1 an + contrôle à 6 mois', '1 año + revisión 6 meses')}</span>
-                    </div>
+                    <p className="mt-2 text-xs text-slate-600 leading-relaxed">
+                      {item.desc}
+                    </p>
                   </div>
                 </div>
-              </div>
 
-              <div className="p-4 sm:p-5 pt-3">
-                <a
-                  href={getWhatsAppUrl("Hello, I saw your Composite Bonding before/after split case on the website and would like a free assessment for my smile.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-[#0284C7] hover:bg-[#0369A1] text-white transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
-                >
-                  <MessageCircle className="w-3.5 h-3.5 fill-white/20" />
-                  <span>{tr('Request Similar Case Assessment', 'Zamów Ocenę Podobnego Przypadku', 'Demander une Évaluation Similaire', 'Solicitar Valoración Similar')}</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Case 2: Porcelain Veneers Interactive Slider */}
-            <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
-              <div className="p-4 sm:p-5 pb-0">
-                <BeforeAfterSlider
-                  beforeImage="/images/results/before4.webp"
-                  afterImage="/images/results/after4.webp"
-                  beforeAlt="Patient teeth before 20 E.max porcelain veneers in Marrakech showing enamel wear and discoloration"
-                  afterAlt="20-tooth handcrafted E.max porcelain veneers before and after smile makeover at Dent House Marrakech"
-                  width={536}
-                  height={340}
-                  badge={tr('20 Porcelain Veneers', '20 Licówek Porcelanowych', '20 Facettes Porcelaine', '20 Carillas Porcelana')}
-                  aspectRatio="aspect-[16/9]"
-                />
-
-                <div className="pt-5 pb-2">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-xl font-serif font-bold text-slate-900">
-                      {tr('Porcelain Veneers Transformation', 'Metamorfoza Licówkami Porcelanowymi', 'Transformation par Facettes E.max', 'Transformación con Carillas E.max')}
-                    </h3>
-                    <span className="text-xs font-semibold text-[#0284C7] bg-sky-50 px-2.5 py-1 rounded-md">
-                      {tr('4 Night Luxury Stay', 'Pobyt 4 Noce', 'Séjour 4 Nuits', 'Estancia 4 Noches')}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-xs text-slate-600 leading-relaxed">
-                    {tr(
-                      'Patient presented with severe discoloration, erosion, and chipped edges. Handcrafted 20 ultra-thin lithium disilicate ceramic veneers with custom incisal translucency and natural light reflection.',
-                      'Pacjent zgłosił się z silnymi przebarwieniami i starciem brzegów. Ręcznie wykonano 20 ultracienkich licówek ceramicznych E.max o naturalnej przezierności.',
-                      'Le patient présentait une forte coloration et érosion. Réalisation artisanale de 20 facettes E.max ultra-fines à translucidité naturelle.',
-                      'Paciente con decoloración severa y desgaste dental. Se elaboraron 20 carillas cerámicas E.max ultrafinas a mano con translucidez natural.'
-                    )}
-                  </p>
-
-                  <div className="mt-4 pt-4 border-t border-slate-100 grid grid-cols-2 gap-3 text-xs text-slate-600">
-                    <div>
-                      <span className="text-[10px] uppercase font-bold text-slate-400 block">{tr('Procedure', 'Zabieg', 'Procédure', 'Tratamiento')}</span>
-                      <span className="font-semibold text-slate-800">{tr('20 Handcrafted E.max Ceramics', '20 ręcznych licówek E.max', '20 facettes céramiques E.max', '20 carillas cerámicas E.max')}</span>
-                    </div>
-                    <div>
-                      <span className="text-[10px] uppercase font-bold text-slate-400 block">{tr('Longevity Guarantee', 'Gwarancja Trwałości', 'Garantie Durabilité', 'Garantía Durabilidad')}</span>
-                      <span className="font-semibold text-emerald-700">{tr('5-Year Comprehensive', '5-letnia kompleksowa', '5 ans complète', '5 años integral')}</span>
-                    </div>
-                  </div>
+                <div className="p-4 sm:p-5 pt-3">
+                  <a
+                    href={getWhatsAppUrl(item.waMessage)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-[#0284C7] hover:bg-[#0369A1] text-white transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5 fill-white/20" />
+                    <span>{tr('Request Similar Case Assessment', 'Zamów Ocenę Podobnego Przypadku', 'Demander une Évaluation Similaire', 'Solicitar Valoración Similar')}</span>
+                  </a>
                 </div>
               </div>
-
-              <div className="p-4 sm:p-5 pt-3">
-                <a
-                  href={getWhatsAppUrl("Hello, I saw your Porcelain Veneers before/after split case on the website and would like a free assessment for my smile.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
-                >
-                  <MessageCircle className="w-3.5 h-3.5 fill-white/20" />
-                  <span>{tr('Request Similar Case Assessment', 'Zamów Ocenę Podobnego Przypadku', 'Demander une Évaluation Similaire', 'Solicitar Valoración Similar')}</span>
-                </a>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
 
-        {/* Section 2: Authentic Patient Reviews & Feed */}
+        {/* Section 2: Completed Smile Results Gallery */}
+        <div>
+          <div className="mb-6">
+            <span className="text-xs font-bold text-[#0284C7] uppercase tracking-wider">
+              {tr('CLINICAL RESULTS GALLERY', 'GALERIA EFEKTÓW KLINICZNYCH', 'GALERIE DE RÉSULTATS CLINIQUES', 'GALERÍA DE RESULTADOS CLÍNICOS')}
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mt-1">
+              {tr('Completed Smile Transformations', 'Ukończone Metamorfozy Uśmiechu', 'Transformations de Sourire Réalisées', 'Transformaciones de Sonrisa Completadas')}
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            {clinicalResultsGallery.map((item, idx) => (
+              <div
+                key={idx}
+                className="group rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div className="aspect-[16/15] w-full overflow-hidden bg-slate-100">
+                    <ProtectedImage
+                      src={item.image}
+                      alt={item.alt}
+                      width={932}
+                      height={878}
+                      showWatermark={false}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <h3 className="text-base font-serif font-bold text-slate-900">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      {item.subtitle}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Section 3: Authentic Patient Reviews & Feed */}
         <div>
           <div className="mb-6">
             <span className="text-xs font-bold text-[#0284C7] uppercase tracking-wider">
