@@ -3,7 +3,6 @@ import {
   FileText,
   Lock,
   ShieldAlert,
-  ShieldCheck,
   X,
   ZoomIn,
   ZoomOut,
@@ -464,18 +463,6 @@ export const ProtectedPdfModal: React.FC<ProtectedPdfModalProps> = ({
             isShielded={isShielded}
           />
         ))}
-
-        <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-500 pt-1 pb-3">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-          <span>
-            {tr(
-              'Dent House Marrakech · Saving, copying, and printing are disabled on this document.',
-              'Dent House Marrakech · Zapisywanie, kopiowanie i drukowanie dokumentu są zablokowane.',
-              'Dent House Marrakech · L’enregistrement, la copie et l’impression sont désactivés.',
-              'Dent House Marrakech · Guardar, copiar e imprimir están deshabilitados en este documento.'
-            )}
-          </span>
-        </div>
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 import { FAQS, PATIENT_REVIEWS } from './dentHouseData';
 
 export const SITE_URL = 'https://denthousemarrakech.com';
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/hero_denthouse_consultation_1791832441772.jpg`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/denthouse-clinic-og.jpg`;
 export const DEFAULT_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
 /**
