@@ -3,8 +3,9 @@ import Clarity from '@microsoft/clarity';
 /**
  * Google Analytics 4 (GA4) & Google Ads Tag (gtag.js) + Microsoft Clarity Utility
  * GA4 Measurement ID: G-084Y9CMNQR
- * Google Ads ID: AW-18548397646
- * Strictly non-PII: No personal info, message content, or visitor details are transmitted.
+ * Google Ads ID: AW-18548397646 (Enhanced Conversions enabled)
+ * Note: Event parameters are strictly non-PII; Enhanced Conversions `user_data` is sent
+ * only via Google's `gtag('set', 'user_data', ...)` (hashed client-side by gtag.js) when ad_user_data consent is granted.
  */
 
 export const GOOGLE_ADS_ID = 'AW-18548397646';
@@ -68,6 +69,94 @@ function sendClarityEvent(eventName: string) {
 // Google Ads Conversion Action: "whatsapp clicl conversion page"
 export const GOOGLE_ADS_WHATSAPP_CONVERSION_LABEL = 'QU1ZCMLJ568dEM6syIxF';
 export const GOOGLE_ADS_WHATSAPP_CONVERSION_SEND_TO = `${GOOGLE_ADS_ID}/${GOOGLE_ADS_WHATSAPP_CONVERSION_LABEL}`;
+const ENHANCED_CONVERSION_STORAGE_KEY = 'denthouse_ec_user_data';
+
+function normalizeEmail(raw?: string): string | undefined {
+  if (!raw) return undefined;
+  const cleaned = raw.trim().toLowerCase();
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned) ? cleaned : undefined;
+}
+
+function normalizePhoneE164(raw?: string): string | undefined {
+  if (!raw) return undefined;
+  let cleaned = raw.replace(/[\s\-().]/g, '');
+  if (cleaned.startsWith('00')) {
+    cleaned = '+' + cleaned.slice(2);
+  }
+  return /^\+[1-9]\d{7,14}$/.test(cleaned) ? cleaned : undefined;
+}
+
+function hasAdUserDataConsent(): boolean {
+  try {
+    return typeof window !== 'undefined' && localStorage.getItem('denthouse_cookie_consent') === 'all';
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Configure in-page Enhanced Conversions `user_data` for Google Ads (AW-18548397646).
+ * gtag.js automatically normalizes and SHA-256 hashes these fields before transmission
+ * when Consent Mode v2 (`ad_user_data`) is granted.
+ */
+export function setEnhancedConversionUserData(input: {
+  email?: string;
+  phone?: string;
+  fullName?: string;
+}) {
+  try {
+    if (typeof window === 'undefined') return;
+
+    const email = normalizeEmail(input.email);
+    const phone_number = normalizePhoneE164(input.phone);
+    const nameParts = (input.fullName || '').trim().split(/\s+/).filter(Boolean);
+    const first_name = nameParts[0];
+    const last_name = nameParts.length > 1 ? nameParts.slice(1).join(' ') : undefined;
+
+    const userData: Record<string, any> = {};
+    if (email) userData.email = email;
+    if (phone_number) userData.phone_number = phone_number;
+    if (first_name || last_name) {
+      userData.address = {
+        ...(first_name ? { first_name } : {}),
+        ...(last_name ? { last_name } : {}),
+      };
+    }
+
+    if (Object.keys(userData).length === 0) return;
+
+    try {
+      sessionStorage.setItem(ENHANCED_CONVERSION_STORAGE_KEY, JSON.stringify(userData));
+    } catch {
+      // sessionStorage unavailable
+    }
+
+    if (hasAdUserDataConsent() && typeof window.gtag === 'function') {
+      window.gtag('set', 'user_data', userData);
+    }
+  } catch {
+    // Fail silently
+  }
+}
+
+/**
+ * Re-apply stored session Enhanced Conversion `user_data` on load or when consent is granted.
+ */
+export function syncEnhancedConversionUserData() {
+  try {
+    if (typeof window === 'undefined' || !hasAdUserDataConsent() || typeof window.gtag !== 'function') {
+      return;
+    }
+    const raw = sessionStorage.getItem(ENHANCED_CONVERSION_STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0) {
+      window.gtag('set', 'user_data', parsed);
+    }
+  } catch {
+    // Ignore storage/parse errors
+  }
+}
 
 declare global {
   interface Window {

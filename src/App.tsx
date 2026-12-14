@@ -14,7 +14,7 @@ import { EnquiryTrackingProvider } from './components/EnquiryTrackingProvider';
 import { ImageProtectionProvider } from './components/ImageProtectionProvider';
 import { CurrencyProvider } from './contexts/CurrencyContext';
 import { LanguageProvider } from './contexts/LanguageContext';
-import { trackBookingClick, initClarity } from './utils/analytics';
+import { trackBookingClick, initClarity, syncEnhancedConversionUserData } from './utils/analytics';
 import { MessageCircle } from 'lucide-react';
 import { getWhatsAppUrl } from './data/dentHouseData';
 
@@ -38,6 +38,7 @@ export function AppContent() {
 
   useEffect(() => {
     initClarity();
+    syncEnhancedConversionUserData();
   }, []);
 
   const handleOpenConsultation = () => {

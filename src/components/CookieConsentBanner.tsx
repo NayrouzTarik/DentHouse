@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Cookie, ShieldCheck, X } from 'lucide-react';
-import { updateClarityConsent } from '../utils/analytics';
+import { updateClarityConsent, syncEnhancedConversionUserData } from '../utils/analytics';
 
 export const CookieConsentBanner: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -40,6 +40,7 @@ export const CookieConsentBanner: React.FC = () => {
           ad_user_data: 'granted',
           ad_personalization: 'granted',
         });
+        syncEnhancedConversionUserData();
       } else {
         window.gtag('consent', 'update', {
           ad_storage: 'denied',

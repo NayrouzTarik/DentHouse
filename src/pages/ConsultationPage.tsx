@@ -20,7 +20,11 @@ import {
   getWhatsAppUrl,
   GOOGLE_SHEET_LEAD_WEBHOOK_URL,
 } from '../data/dentHouseData';
-import { trackGenerateLead, trackGoogleAdsConversion } from '../utils/analytics';
+import {
+  trackGenerateLead,
+  trackGoogleAdsConversion,
+  setEnhancedConversionUserData,
+} from '../utils/analytics';
 import { SEOHead } from '../components/SEOHead';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useCurrency } from '../contexts/CurrencyContext';
@@ -53,8 +57,8 @@ export const ConsultationPage: React.FC<ConsultationPageProps> = () => {
     initialPartyParam === 'duo'
       ? '2 (Duo - 15% discount)'
       : initialPartyParam === 'trio'
-      ? '3 (Trio - 20% discount)'
-      : '1 (Solo)';
+        ? '3 (Trio - 20% discount)'
+        : '1 (Solo)';
 
   const prefilledNote = initialPackageParam
     ? `Package interest: ${initialPackageParam}${initialEstimateParam ? ` (Starting guide: From ${initialEstimateParam}/person)` : ''}. Please confirm my exact tailored quote and available dates.`
@@ -147,8 +151,13 @@ export const ConsultationPage: React.FC<ConsultationPageProps> = () => {
       // LocalStorage access restricted or unavailable
     }
 
-    // 2. Track analytics & Google Ads conversions
+    // 2. Attach Enhanced Conversions first-party data & track analytics / Google Ads conversions
     try {
+      setEnhancedConversionUserData({
+        email: formData.email,
+        phone: formData.phone,
+        fullName: formData.fullName,
+      });
       trackGenerateLead({
         leadMethod: 'form_submission',
         formName: 'consultation_form',
