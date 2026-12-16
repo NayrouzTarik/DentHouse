@@ -308,44 +308,87 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-xl font-serif font-bold text-[#0284C7]/40">01</span>
-                <div className="w-9 h-9 rounded-xl bg-sky-50 text-[#0284C7] flex items-center justify-center">
-                  <Car className="w-4 h-4" />
-                </div>
+          {/* 3 Equal 1:1 Visual Journey Cards (01 -> 02 -> 03) */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+            <div className="rounded-2xl bg-white border border-slate-200/80 shadow-xs overflow-hidden flex flex-col">
+              <div className="aspect-square w-full overflow-hidden bg-slate-100">
+                <ProtectedImage
+                  src="/images/cabinet/vip_airport_welcome.webp"
+                  alt="VIP private Mercedes-Benz V-Class chauffeur welcome at Marrakech Menara Airport"
+                  width={2000}
+                  height={2000}
+                  showWatermark={false}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
-              <h3 className="text-base font-bold text-slate-900">{t('home.j1Title')}</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                {t('home.j1Desc')}
-              </p>
+              <div className="p-5 sm:p-6 flex-1 flex flex-col">
+                <div className="flex items-center justify-between mb-2.5">
+                  <span className="text-xl font-serif font-bold text-[#0284C7]/45">01</span>
+                  <div className="w-9 h-9 rounded-xl bg-sky-50 text-[#0284C7] flex items-center justify-center">
+                    <Car className="w-4 h-4" />
+                  </div>
+                </div>
+                <h3 className="text-base sm:text-lg font-serif font-bold text-slate-900">{t('home.j1Title')}</h3>
+                <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                  {t('home.j1Desc')}
+                </p>
+              </div>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-xl font-serif font-bold text-[#0284C7]/40">02</span>
-                <div className="w-9 h-9 rounded-xl bg-sky-50 text-[#0284C7] flex items-center justify-center">
-                  <Sparkles className="w-4 h-4" />
-                </div>
+            <div className="rounded-2xl bg-white border border-slate-200/80 shadow-xs overflow-hidden flex flex-col">
+              <div className="aspect-square w-full overflow-hidden bg-slate-100">
+                <ProtectedImage
+                  src="/images/cabinet/smile_design_luxury_stay.webp"
+                  alt="Luxury private Marrakech residence and city experiences between Dent House smile design appointments"
+                  width={2000}
+                  height={2000}
+                  showWatermark={false}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
-              <h3 className="text-base font-bold text-slate-900">{t('home.j2Title')}</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                {t('home.j2Desc')}
-              </p>
+              <div className="p-5 sm:p-6 flex-1 flex flex-col">
+                <div className="flex items-center justify-between mb-2.5">
+                  <span className="text-xl font-serif font-bold text-[#0284C7]/45">02</span>
+                  <div className="w-9 h-9 rounded-xl bg-sky-50 text-[#0284C7] flex items-center justify-center">
+                    <Sparkles className="w-4 h-4" />
+                  </div>
+                </div>
+                <h3 className="text-base sm:text-lg font-serif font-bold text-slate-900">{t('home.j2Title')}</h3>
+                <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                  {t('home.j2Desc')}
+                </p>
+              </div>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-xl font-serif font-bold text-[#0284C7]/40">03</span>
-                <div className="w-9 h-9 rounded-xl bg-sky-50 text-[#0284C7] flex items-center justify-center">
-                  <Plane className="w-4 h-4" />
-                </div>
+            <div className="rounded-2xl bg-white border border-slate-200/80 shadow-xs overflow-hidden flex flex-col">
+              <div className="aspect-square w-full overflow-hidden bg-slate-100">
+                <ProtectedImage
+                  src="/images/cabinet/final_reveal_return.webp"
+                  alt="Crafted ceramic materials, white shade matching, aftercare pack, and flight home from Marrakech"
+                  width={2000}
+                  height={2000}
+                  showWatermark={false}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
-              <h3 className="text-base font-bold text-slate-900">{t('home.j3Title')}</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                {t('home.j3Desc')}
-              </p>
+              <div className="p-5 sm:p-6 flex-1 flex flex-col">
+                <div className="flex items-center justify-between mb-2.5">
+                  <span className="text-xl font-serif font-bold text-[#0284C7]/45">03</span>
+                  <div className="w-9 h-9 rounded-xl bg-sky-50 text-[#0284C7] flex items-center justify-center">
+                    <Plane className="w-4 h-4" />
+                  </div>
+                </div>
+                <h3 className="text-base sm:text-lg font-serif font-bold text-slate-900">{t('home.j3Title')}</h3>
+                <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                  {t('home.j3Desc')}
+                </p>
+              </div>
             </div>
           </div>
         </div>

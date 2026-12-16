@@ -56,6 +56,42 @@
     window.gtag_report_whatsapp_conversion = gtag_report_whatsapp_conversion;
   </script>
 
+  <!-- Self-healing reload if an old tab requests hashed /assets/* replaced during a new deploy -->
+  <script>
+    (function () {
+      var RETRY_KEY = 'dh_asset_retry_at';
+      function recoverFromStaleAsset() {
+        try {
+          var now = Date.now();
+          var last = Number(sessionStorage.getItem(RETRY_KEY) || '0');
+          if (now - last < 15000) return;
+          sessionStorage.setItem(RETRY_KEY, String(now));
+        } catch (e) {}
+        window.location.reload();
+      }
+
+      window.addEventListener(
+        'error',
+        function (event) {
+          var target = event && event.target;
+          if (!target || (target.tagName !== 'SCRIPT' && target.tagName !== 'LINK')) return;
+          var resourceUrl = target.src || target.href || '';
+          if (resourceUrl.indexOf('/assets/') !== -1) {
+            recoverFromStaleAsset();
+          }
+        },
+        true
+      );
+
+      window.addEventListener('vite:preloadError', function (event) {
+        if (event && typeof event.preventDefault === 'function') {
+          event.preventDefault();
+        }
+        recoverFromStaleAsset();
+      });
+    })();
+  </script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="business-profile-verification" content="W8BCki7uGzcl8Hzu3VcptSGGqjCJ5FXIawsLp2LRqLs" />

@@ -142,6 +142,16 @@ async function run() {
     );
   }
 
+  // Ensure missing hashed /assets/* files return HTTP 404 (not index.html 200 text/html) on Cloudflare Pages
+  const assetsDir = path.join(distDir, 'assets');
+  if (fs.existsSync(assetsDir)) {
+    fs.writeFileSync(
+      path.join(assetsDir, '404.html'),
+      '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Asset Not Found</title></head><body>404 - Asset Not Found</body></html>\n',
+      'utf-8'
+    );
+  }
+
   // Clean up temporary SSR build output
   fs.rmSync(ssrDir, { recursive: true, force: true });
   console.log('[prerender] Completed cleanly and removed temporary dist-ssr/.');
