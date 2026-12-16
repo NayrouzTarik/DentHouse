@@ -19,10 +19,10 @@ export const Hero: React.FC<HeroProps> = () => {
         <img
           src="/images/cabinet/background_website.webp"
           alt="Dent House Marrakech cosmetic dentistry clinic suite in Morocco"
-          width={2048}
-          height={1374}
+          width={1720}
+          height={968}
           draggable={false}
-          className="w-full h-full object-cover object-center blur-[0.75px] scale-[1.01] pointer-events-none select-none"
+          className="w-full h-full object-cover object-[28%_8%] lg:object-[center_8%] blur-[1.2px] scale-[1.015] pointer-events-none select-none"
           loading="eager"
           decoding="async"
           fetchPriority="high"
