@@ -60,7 +60,7 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
       'Private chauffeur meet & greet at Marrakech Menara Airport (RAK) and direct transfer to your central residence.',
     'home.j2Title': 'Smile Design & Luxury Stay',
     'home.j2Desc':
-      'Relax over a 2-night (Composite Bonding) or 4-night (E.max Veneers) stay while our cosmetic dental team led by Dr. Mouad crafts your tailored smile.',
+      'Relax over a 2-night (Composite Bonding) or 4-night (E.max Veneers) stay while our team of cosmetic dentists crafts your tailored smile.',
     'home.j3Title': 'Final Reveal & Return',
     'home.j3Desc':
       'High-gloss finishing, written warranty documentation, and private chauffeur drop-off back at the airport.',
@@ -187,7 +187,7 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
       'Prywatny szofer wita Cię na lotnisku Marrakech Menara (RAK) i zawozi bezpośrednio do apartamentu w centrum.',
     'home.j2Title': 'Projekt Uśmiechu i Luksusowy Pobyt',
     'home.j2Desc':
-      'Odpocznij podczas 2-dniowego (Bonding) lub 4-dniowego (Licówki E.max) pobytu, gdy nasz zespół stomatologii estetycznej pod kierownictwem Dr Mouada tworzy Twój uśmiech.',
+      'Odpocznij podczas 2-dniowego (Bonding) lub 4-dniowego (Licówki E.max) pobytu, gdy nasz zespół lekarzy stomatologii estetycznej tworzy Twój uśmiech.',
     'home.j3Title': 'Efekt Końcowy i Powrót',
     'home.j3Desc':
       'Polerowanie diamentowe, pisemna gwarancja i prywatny transfer szoferem prosto na lotnisko.',
@@ -314,7 +314,7 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
       'Votre chauffeur privé vous accueille à Marrakech Menara (RAK) et vous conduit directement à votre résidence.',
     'home.j2Title': 'Design du Sourire & Séjour',
     'home.j2Desc':
-      'Profitez d’un séjour de 2 nuits (Bonding) ou 4 nuits (Facettes E.max) pendant que notre équipe de dentistes esthétiques dirigée par le Dr Mouad conçoit votre sourire.',
+      'Profitez d’un séjour de 2 nuits (Bonding) ou 4 nuits (Facettes E.max) pendant que notre équipe de chirurgiens-dentistes esthétiques conçoit votre sourire.',
     'home.j3Title': 'Révélation & Retour',
     'home.j3Desc':
       'Finitions haute brillance, garantie écrite et transfert privé retour vers l’aéroport.',
@@ -441,7 +441,7 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
       'Nuestro chófer privado te recibe en el aeropuerto Marrakech Menara (RAK) y te lleva directo a tu alojamiento.',
     'home.j2Title': 'Diseño de Sonrisa y Estancia de Lujo',
     'home.j2Desc':
-      'Relájate 2 noches (Bonding) o 4 noches (Carillas E.max) mientras nuestro equipo de odontología estética liderado por el Dr. Mouad diseña tu sonrisa a medida.',
+      'Relájate 2 noches (Bonding) o 4 noches (Carillas E.max) mientras nuestro equipo de odontólogos estéticos diseña tu sonrisa a medida.',
     'home.j3Title': 'Resultado Final y Regreso',
     'home.j3Desc':
       'Pulido de alto brillo, garantía por escrito y traslado privado de vuelta al aeropuerto.',

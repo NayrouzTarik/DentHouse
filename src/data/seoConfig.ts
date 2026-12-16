@@ -42,28 +42,6 @@ export interface RouteSEOConfig {
   schemaData: Record<string, any>;
 }
 
-export const DR_MOUAD_ENTITY = {
-  '@type': ['Physician', 'Person'],
-  '@id': `${SITE_URL}/#dr-mouad`,
-  name: 'Dr. Mouad',
-  jobTitle: 'Lead Cosmetic Dentist & Clinical Director',
-  medicalSpecialty: 'CosmeticDentistry',
-  worksFor: {
-    '@id': `${SITE_URL}/#dentist`,
-  },
-  memberOf: {
-    '@type': 'Organization',
-    name: 'Ordre National des Médecins Dentistes du Maroc',
-  },
-  knowsAbout: [
-    'Direct Composite Bonding',
-    'Handcrafted E.max Porcelain Veneers',
-    'High-Grade Aesthetic Composite Resin',
-    'Bespoke Smile Design and Shade Matching',
-    'Minimally Invasive Cosmetic Dentistry',
-  ],
-};
-
 export const CLINIC_DENTIST_ENTITY = {
   '@type': ['Dentist', 'MedicalBusiness'],
   '@id': `${SITE_URL}/#dentist`,
@@ -80,8 +58,17 @@ export const CLINIC_DENTIST_ENTITY = {
   areaServed: ['GB', 'IE', 'MA', 'FR', 'EU'],
   logo: `${SITE_URL}/images/logo.png`,
   image: DEFAULT_OG_IMAGE,
-  founder: { '@id': `${SITE_URL}/#dr-mouad` },
-  employee: { '@id': `${SITE_URL}/#dr-mouad` },
+  memberOf: {
+    '@type': 'Organization',
+    name: 'Ordre National des Médecins Dentistes du Maroc',
+  },
+  knowsAbout: [
+    'Direct Composite Bonding',
+    'Handcrafted E.max Porcelain Veneers',
+    'High-Grade Aesthetic Composite Resin',
+    'Bespoke Smile Design and Shade Matching',
+    'Minimally Invasive Cosmetic Dentistry',
+  ],
   ...(CLINIC_SAME_AS.length > 0 ? { sameAs: CLINIC_SAME_AS } : {}),
   address: {
     '@type': 'PostalAddress',
@@ -191,7 +178,7 @@ export function buildBreadcrumbSchema(pageName: string, pageUrl: string) {
 
 export const GLOBAL_SCHEMA_GRAPH = {
   '@context': 'https://schema.org',
-  '@graph': [CLINIC_DENTIST_ENTITY, DR_MOUAD_ENTITY],
+  '@graph': [CLINIC_DENTIST_ENTITY],
 };
 
 export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
@@ -232,7 +219,7 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
             'Compare direct composite bonding with high-grade aesthetic composite resin (zero enamel drilling) and handcrafted E.max porcelain veneers at Dent House Marrakech.',
           url: `${SITE_URL}/treatments`,
           isPartOf: { '@id': `${SITE_URL}/#website` },
-          reviewedBy: { '@id': `${SITE_URL}/#dr-mouad` },
+          reviewedBy: { '@id': `${SITE_URL}/#dentist` },
           about: [
             {
               '@type': 'MedicalProcedure',
@@ -294,10 +281,10 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
           '@id': `${SITE_URL}/journey#webpage`,
           name: 'Dental Tourism in Marrakech for International Patients',
           description:
-            'International dental travel guide to Marrakech including easy connections from Europe, the UK and North America, our cosmetic dental team led by Dr. Mouad, airport chauffeur transfers, and central stays.',
+            'International dental travel guide to Marrakech including easy connections from Europe, the UK and North America, our experienced team of registered cosmetic dentists, airport chauffeur transfers, and central stays.',
           url: `${SITE_URL}/journey`,
           about: { '@id': `${SITE_URL}/#dentist` },
-          reviewedBy: { '@id': `${SITE_URL}/#dr-mouad` },
+          reviewedBy: { '@id': `${SITE_URL}/#dentist` },
         },
       ],
     },
@@ -345,7 +332,7 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
           description:
             'International Peace of Mind aftercare protocol, digital clinical records, 1-year composite bonding warranty with 6-month polish, and 5-year E.max porcelain veneer warranty.',
           url: `${SITE_URL}/aftercare`,
-          reviewedBy: { '@id': `${SITE_URL}/#dr-mouad` },
+          reviewedBy: { '@id': `${SITE_URL}/#dentist` },
         },
       ],
     },
@@ -457,7 +444,7 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
     path: '/thank-you',
     title: 'Thank You | Dent House Marrakech Consultation Request',
     description:
-      'Thank you for contacting Dent House Marrakech. Dr. Mouad and our smile makeover concierge team will review your enquiry promptly.',
+      'Thank you for contacting Dent House Marrakech. Our team of doctors and smile makeover coordinators will review your enquiry promptly.',
     canonicalUrl: `${SITE_URL}/thank-you`,
     robots: 'noindex, nofollow',
     schemaData: {

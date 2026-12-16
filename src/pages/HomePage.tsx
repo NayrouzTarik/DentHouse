@@ -17,10 +17,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
     {
       title: tr('Qualified Dental Professionals', 'Wykwalifikowani Lekarze Stomatolodzy', 'Chirurgiens-Dentistes Qualifiés', 'Odontólogos Especialistas Cualificados'),
       desc: tr(
-        'Treatment led by Dr. Mouad and a team of registered cosmetic dentists, focused on natural, long-lasting results.',
-        'Leczenie prowadzone przez dr Mouada oraz zespół zarejestrowanych stomatologów estetycznych, nastawione na naturalne i trwałe efekty.',
-        'Des soins dirigés par le Dr Mouad et une équipe de dentistes esthétiques inscrits à l’Ordre, axés sur des résultats naturels et durables.',
-        'Tratamientos dirigidos por el Dr. Mouad y un equipo de dentistas estéticos colegiados, centrados en resultados naturales y duraderos.'
+        'Care delivered by our team of registered cosmetic dentists, focused on natural, long-lasting results.',
+        'Leczenie prowadzone przez nasz zespół zarejestrowanych lekarzy stomatologii estetycznej, nastawione na naturalne i trwałe efekty.',
+        'Des soins réalisés par notre équipe de chirurgiens-dentistes esthétiques inscrits à l’Ordre, axés sur des résultats naturels et durables.',
+        'Tratamientos realizados por nuestro equipo de dentistas estéticos colegiados, centrados en resultados naturales y duraderos.'
       ),
     },
     {

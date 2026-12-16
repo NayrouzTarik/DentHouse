@@ -456,10 +456,10 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
             </h3>
             <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
               {tr(
-                'Every smile is unique. Dr. Mouad and our clinical team will assess your enamel, alignment, and goals, then explain the best approach without any sales pressure.',
-                'Każdy uśmiech jest wyjątkowy. Dr Mouad i nasz zespół ocenią Twoje szkliwo oraz cele estetyczne i doradzą bez żadnej presji.',
-                'Chaque sourire est unique. Le Dr Mouad et son équipe évaluent votre émail et vos objectifs sans aucun engagement.',
-                'Cada sonrisa es única. El Dr. Mouad y nuestro equipo valorarán tu esmalte y objetivos sin ningún compromiso.'
+                'Every smile is unique. Our team of doctors will assess your enamel, alignment, and goals, then explain the best approach without any sales pressure.',
+                'Każdy uśmiech jest wyjątkowy. Nasz zespół lekarzy oceni Twoje szkliwo oraz cele estetyczne i doradzi bez żadnej presji.',
+                'Chaque sourire est unique. Notre équipe de docteurs évalue votre émail et vos objectifs sans aucun engagement.',
+                'Cada sonrisa es única. Nuestro equipo médico valorará tu esmalte y objetivos sin ningún compromiso.'
               )}
             </p>
           </div>

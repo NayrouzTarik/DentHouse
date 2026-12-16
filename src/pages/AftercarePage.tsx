@@ -98,10 +98,10 @@ export const AftercarePage: React.FC<AftercarePageProps> = () => {
               <div className="font-bold text-white text-sm">{tr('WhatsApp Clinician Support', 'Wsparcie Lekarza WhatsApp', 'Support Clinique WhatsApp', 'Soporte Clínico WhatsApp')}</div>
               <p className="text-slate-300 leading-relaxed">
                 {tr(
-                  "Direct 7-day WhatsApp access to Dr. Mouad's team for photo check-ins, bite questions, or priority appointments.",
-                  'Bezpośredni dostęp 7 dni w tygodniu do zespołu dr Mouada na WhatsApp w sprawie kontroli lub wizyt.',
-                  'Accès WhatsApp 7j/7 à l’équipe du Dr Mouad pour contrôles photo et rendez-vous prioritaires.',
-                  'Acceso WhatsApp los 7 días al equipo del Dr. Mouad para seguimiento fotográfico y citas prioritarias.'
+                  'Direct 7-day WhatsApp access to our team of doctors for photo check-ins, bite questions, or priority appointments.',
+                  'Bezpośredni dostęp 7 dni w tygodniu do naszego zespołu lekarzy na WhatsApp w sprawie kontroli lub wizyt.',
+                  'Accès WhatsApp 7j/7 à notre équipe de docteurs pour contrôles photo et rendez-vous prioritaires.',
+                  'Acceso WhatsApp los 7 días a nuestro equipo médico para seguimiento fotográfico y citas prioritarias.'
                 )}
               </p>
             </div>

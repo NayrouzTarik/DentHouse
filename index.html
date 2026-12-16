@@ -156,7 +156,7 @@
   <!-- Preload Critical Hero Background Image -->
   <link rel="preload" as="image" href="/images/cabinet/background_website.webp" type="image/webp" fetchpriority="high" />
 
-  <!-- Schema.org JSON-LD Structured Data: MedicalBusiness / Dentist & Dr. Mouad -->
+  <!-- Schema.org JSON-LD Structured Data: MedicalBusiness / Dentist -->
   <script id="global-schema-ld" type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -176,8 +176,10 @@
           "areaServed": ["GB", "IE", "MA", "FR", "EU"],
           "logo": "https://denthousemarrakech.com/images/logo.png",
           "image": "https://denthousemarrakech.com/images/denthouse-clinic-og.jpg",
-          "founder": { "@id": "https://denthousemarrakech.com/#dr-mouad" },
-          "employee": { "@id": "https://denthousemarrakech.com/#dr-mouad" },
+          "memberOf": {
+            "@type": "Organization",
+            "name": "Ordre National des Médecins Dentistes du Maroc"
+          },
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "Bd. Allal Al Fassi",
@@ -257,18 +259,6 @@
                 "availability": "https://schema.org/InStock"
               }
             ]
-          }
-        },
-        {
-          "@type": ["Physician", "Person"],
-          "@id": "https://denthousemarrakech.com/#dr-mouad",
-          "name": "Dr. Mouad",
-          "jobTitle": "Lead Cosmetic Dentist & Clinical Director",
-          "medicalSpecialty": "CosmeticDentistry",
-          "worksFor": { "@id": "https://denthousemarrakech.com/#dentist" },
-          "memberOf": {
-            "@type": "Organization",
-            "name": "Ordre National des Médecins Dentistes du Maroc"
           }
         }
       ]

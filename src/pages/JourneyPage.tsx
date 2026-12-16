@@ -143,10 +143,10 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
         </h1>
         <p className="mt-2.5 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">
           {tr(
-            'Everything coordinated around your flight arrival: VIP airport meet & greet, central Marrakech stays, and minimally invasive care led by Dr. Mouad.',
-            'Wszystko dopasowane do Twojego lotu: powitanie VIP na lotnisku, pobyt w centrum Marrakeszu oraz leczenie pod opieką dr Mouada.',
-            'Tout est orchestré autour de votre vol : accueil VIP à l’aéroport, résidence centrale et soins doux dirigés par le Dr Mouad.',
-            'Todo coordinado con tu vuelo: recogida VIP en el aeropuerto, estancia céntrica y tratamientos con el Dr. Mouad.'
+            'Everything coordinated around your flight arrival: VIP airport meet & greet, central Marrakech stays, and minimally invasive care by our team of doctors.',
+            'Wszystko dopasowane do Twojego lotu: powitanie VIP na lotnisku, pobyt w centrum Marrakeszu oraz delikatne leczenie pod opieką naszego zespołu lekarzy.',
+            'Tout est orchestré autour de votre vol : accueil VIP à l’aéroport, résidence centrale et soins doux par notre équipe de docteurs.',
+            'Todo coordinado con tu vuelo: recogida VIP en el aeropuerto, estancia céntrica y tratamientos con nuestro equipo médico.'
           )}
         </p>
       </div>
@@ -295,10 +295,10 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   {tr(
-                    'Led by Dr. Mouad, our team of cosmetic dental surgeons specializes in minimally invasive smile transformations tailored to your unique facial features and natural tooth anatomy.',
-                    'Nasz zespół stomatologów estetycznych pod kierunkiem dr Mouada specjalizuje się w minimalnie inwazyjnych metamorfozach uśmiechu dopasowanych do anatomii Twoich zębów i twarzy.',
-                    'Sous la direction du Dr Mouad, notre équipe de dentistes esthétiques est spécialisée dans les transformations douces adaptées à vos traits et à l’anatomie de vos dents.',
-                    'Bajo la dirección del Dr. Mouad, nuestro equipo de dentistas estéticos se especializa en transformaciones mínimamente invasivas adaptadas a tus rasgos faciales.'
+                    'Our team of cosmetic dental surgeons specializes in minimally invasive smile transformations tailored to your unique facial features and natural tooth anatomy.',
+                    'Nasz zespół lekarzy stomatologii estetycznej specjalizuje się w minimalnie inwazyjnych metamorfozach uśmiechu dopasowanych do anatomii Twoich zębów i twarzy.',
+                    'Notre équipe de chirurgiens-dentistes esthétiques est spécialisée dans les transformations douces adaptées à vos traits et à l’anatomie de vos dents.',
+                    'Nuestro equipo de doctores en odontología estética se especializa en transformaciones mínimamente invasivas adaptadas a tus rasgos faciales.'
                   )}
                 </p>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -520,7 +520,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
           </div>
         </div>
 
-        {/* 4B. Meet Dr. Mouad & Clinical Standards (E-E-A-T Authority) */}
+        {/* 4B. Clinical Team & Standards (E-E-A-T Authority) */}
         <section className="p-6 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-xs space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
             <div className="space-y-3 max-w-3xl">
@@ -529,14 +529,14 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
                 <span>Verified Clinical Governance &amp; E-E-A-T Standards</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
-                {tr('Meet Dr. Mouad & Our Clinical Standards in Marrakech', 'Poznaj dr Mouada i Nasze Standardy Kliniczne', 'Le Dr Mouad & Nos Standards Cliniques à Marrakech', 'El Dr. Mouad y Nuestros Estándares Clínicos')}
+                {tr('Our Team of Doctors & Clinical Standards in Marrakech', 'Nasz Zespół Lekarzy i Standardy Kliniczne w Marrakeszu', 'Notre Équipe Médicale & Standards Cliniques à Marrakech', 'Nuestro Equipo Médico y Estándares Clínicos en Marrakech')}
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 {tr(
-                  'Your treatment is led by Dr. Mouad, a licensed cosmetic dental surgeon registered with the Ordre National des Médecins Dentistes du Maroc, working with a team of experienced dentists at Dent House. Every smile makeover follows conservative principles that protect healthy tooth structure and deliver a natural result. Before you travel, we tell you which dentist will treat you.',
-                  'Twoim leczeniem kieruje dr Mouad, licencjonowany stomatolog estetyczny zarejestrowany w Ordre National des Médecins Dentistes du Maroc, współpracujący z zespołem doświadczonych lekarzy w Dent House. Każda metamorfoza uśmiechu opiera się na zasadach ochrony zdrowej struktury zęba. Przed podróżą informujemy Cię, który lekarz będzie prowadził Twój zabieg.',
-                  'Votre traitement est dirigé par le Dr Mouad, chirurgien-dentiste esthétique diplômé inscrit à l’Ordre National des Médecins Dentistes du Maroc, entouré d’une équipe de dentistes expérimentés chez Dent House. Chaque soin respecte la structure saine de vos dents pour un rendu naturel. Avant votre voyage, nous vous confirmons le praticien qui vous prendra en charge.',
-                  'Tu tratamiento está dirigido por el Dr. Mouad, odontólogo estético colegiado en la Ordre National des Médecins Dentistes du Maroc, junto con un equipo de dentistas experimentados en Dent House. Cada diseño de sonrisa protege la estructura dental sana. Antes de viajar, te confirmamos qué dentista realizará tu tratamiento.'
+                  'Your care is delivered by our team of licensed cosmetic dental surgeons registered with the Ordre National des Médecins Dentistes du Maroc at Dent House. Every smile makeover follows conservative principles that protect healthy tooth structure and deliver a natural result. Before you travel, we confirm the dentist assigned to your treatment.',
+                  'Twoim leczeniem zajmuje się nasz zespół licencjonowanych lekarzy stomatologii estetycznej zarejestrowanych w Ordre National des Médecins Dentistes du Maroc w klinice Dent House. Każda metamorfoza uśmiechu opiera się na zasadach ochrony zdrowej struktury zęba. Przed podróżą potwierdzamy lekarza prowadzącego Twój zabieg.',
+                  'Vos soins sont assurés par notre équipe de chirurgiens-dentistes esthétiques diplômés, inscrits à l’Ordre National des Médecins Dentistes du Maroc chez Dent House. Chaque soin respecte la structure saine de vos dents pour un rendu naturel. Avant votre voyage, nous vous confirmons le praticien qui vous prendra en charge.',
+                  'Tu tratamiento está a cargo de nuestro equipo de odontólogos estéticos colegiados en la Ordre National des Médecins Dentistes du Maroc en Dent House. Cada diseño de sonrisa protege la estructura dental sana para lograr un resultado natural. Antes de viajar, te confirmamos qué doctor realizará tu tratamiento.'
                 )}
               </p>
             </div>

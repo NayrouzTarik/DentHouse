@@ -305,7 +305,7 @@ I would like to share photos of my smile for a clinical assessment.`;
                       <span>Optional: Send photos on WhatsApp for quicker assessment</span>
                     </div>
                     <p className="text-slate-600">
-                      If you have close-up photos of your smile or dental records, sending them on WhatsApp allows Dr. Mouad to prepare your preliminary plan faster.
+                      If you have close-up photos of your smile or dental records, sending them on WhatsApp allows our team of doctors to prepare your preliminary plan faster.
                     </p>
                     <a
                       href={getWhatsAppUrl(whatsappFollowUpText)}
@@ -723,7 +723,7 @@ I would like to share photos of my smile for a clinical assessment.`;
                     <div>
                       <div className="font-semibold text-slate-900">Clinical Review</div>
                       <p className="text-slate-600 mt-0.5 leading-relaxed">
-                        Dr. Mouad and our cosmetic dental coordinators assess your enquiry, tooth anatomy, and treatment preferences.
+                        Our team of cosmetic doctors and dental coordinators assess your enquiry, tooth anatomy, and treatment preferences.
                       </p>
                     </div>
                   </div>
