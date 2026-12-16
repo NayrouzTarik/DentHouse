@@ -46,8 +46,10 @@ export const TheClinicSection: React.FC<TheClinicSectionProps> = ({ onOpenConsul
               <ProtectedImage
                 src="/images/cabinet/cabinet.webp"
                 alt="Dent House Marrakech Luxury Cosmetic Dental Suite"
-                width={1529}
-                height={2048}
+                width={1500}
+                height={2000}
+                focalPoint={{ x: 0.5, y: 0.44 }}
+                showWatermark={true}
                 className="group-hover:scale-102 transition-transform duration-500"
                 loading="lazy"
                 decoding="async"

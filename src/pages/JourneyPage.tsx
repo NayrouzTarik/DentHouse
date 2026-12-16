@@ -113,11 +113,12 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
     },
     {
       src: '/images/cabinet/cabinet.webp',
-      width: 1529,
-      height: 2048,
+      width: 1500,
+      height: 2000,
       title: 'High-Tech Treatment Operatory',
       subtitle: 'Surgically sterile environment with ergonomic dental suites and ambient lighting',
       tag: 'Clinical Excellence',
+      focalPoint: { x: 0.5, y: 0.44 },
     },
     {
       src: '/images/cabinet/staying.webp',
@@ -481,8 +482,10 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
               <ProtectedImage
                 src="/images/cabinet/cabinet.webp"
                 alt="Dent House Marrakech Modern Clinic Suite on Bd. Allal Al Fassi"
-                width={1529}
-                height={2048}
+                width={1500}
+                height={2000}
+                focalPoint={{ x: 0.5, y: 0.44 }}
+                showWatermark={true}
                 className="group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
                 decoding="async"
