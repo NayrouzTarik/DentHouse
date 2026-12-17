@@ -1,6 +1,5 @@
 import React, { useState, useRef } from 'react';
 import { Star, Camera, Check, CheckCircle2, Loader2, Trash2, ShieldCheck } from 'lucide-react';
-import { GOOGLE_SHEET_REVIEWS_WEBHOOK_URL } from '../data/dentHouseData';
 import { DentHouseLogo } from '../components/DentHouseLogo';
 import { SEOHead } from '../components/SEOHead';
 import { useLanguage, LANGUAGES, LanguageCode } from '../contexts/LanguageContext';
@@ -205,10 +204,9 @@ export const ShareReviewPage: React.FC = () => {
       tagsText: record.tags.join(', '),
     });
 
-    let delivered = false;
+    let savedRecord: StoredClientReview = record;
     let deliveryError = '';
 
-    // 1. Prefer same-origin Cloudflare Pages Function (/api/reviews) — immune to ad-blockers/CORS & verifies Sheet save
     try {
       const apiRes = await fetch('/api/reviews', {
         method: 'POST',
@@ -217,36 +215,43 @@ export const ShareReviewPage: React.FC = () => {
       });
       const contentType = apiRes.headers.get('content-type') || '';
       if (contentType.includes('application/json')) {
-        const apiData = await apiRes.json();
+        const apiData = (await apiRes.json()) as {
+          ok?: boolean;
+          error?: string;
+          review?: StoredClientReview;
+        };
         if (apiRes.ok && apiData && apiData.ok) {
-          delivered = true;
+          if (apiData.review && apiData.review.id) {
+            savedRecord = apiData.review;
+          }
         } else {
           deliveryError =
             (apiData && apiData.error) ||
-            'Could not save your review to the clinic sheet. Please try again.';
+            tr(
+              'Could not save your review. Please try again in a moment.',
+              'Nie udało się zapisać opinii. Spróbuj ponownie za chwilę.',
+              'Impossible d’enregistrer votre avis. Veuillez réessayer dans un instant.',
+              'No se pudo guardar tu reseña. Inténtalo de nuevo en un momento.'
+            );
         }
+      } else {
+        deliveryError = tr(
+          'Review service is temporarily unavailable. Please try again in a moment.',
+          'Usługa opinii jest chwilowo niedostępna. Spróbuj ponownie za chwilę.',
+          'Le service d’avis est temporairement indisponible. Veuillez réessayer.',
+          'El servicio de reseñas no está disponible temporalmente. Inténtalo de nuevo.'
+        );
       }
     } catch {
-      // Fall back to direct webhook below
+      deliveryError = tr(
+        'Connection error sending your review. Please check your internet and try again.',
+        'Błąd połączenia podczas wysyłania opinii. Sprawdź internet i spróbuj ponownie.',
+        'Erreur de connexion lors de l’envoi de votre avis. Vérifiez votre connexion et réessayez.',
+        'Error de conexión al enviar tu reseña. Revisa tu conexión e inténtalo de nuevo.'
+      );
     }
 
-    // 2. Fallback for local preview / non-Functions host: direct POST to Google Apps Script
-    if (!delivered && !deliveryError && GOOGLE_SHEET_REVIEWS_WEBHOOK_URL && GOOGLE_SHEET_REVIEWS_WEBHOOK_URL.startsWith('http')) {
-      try {
-        await fetch(GOOGLE_SHEET_REVIEWS_WEBHOOK_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: payloadBody,
-        });
-        delivered = true;
-      } catch {
-        deliveryError =
-          'Network error sending review. Please disable any ad-blocker or check your connection and try again.';
-      }
-    }
-
-    if (!delivered && deliveryError) {
+    if (deliveryError) {
       setStatus('idle');
       setError(deliveryError);
       return;
@@ -255,7 +260,7 @@ export const ShareReviewPage: React.FC = () => {
     try {
       const existing = JSON.parse(localStorage.getItem(LOCAL_REVIEWS_STORAGE_KEY) || '[]');
       if (Array.isArray(existing)) {
-        existing.unshift(record);
+        existing.unshift(savedRecord);
         localStorage.setItem(LOCAL_REVIEWS_STORAGE_KEY, JSON.stringify(existing.slice(0, 100)));
       }
     } catch {

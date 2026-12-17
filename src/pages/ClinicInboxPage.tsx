@@ -12,8 +12,9 @@ import {
   X,
   AlertCircle,
   Link2,
+  Download,
+  Trash2,
 } from 'lucide-react';
-import { GOOGLE_SHEET_REVIEWS_WEBHOOK_URL } from '../data/dentHouseData';
 import { DentHouseLogo } from '../components/DentHouseLogo';
 import { SEOHead } from '../components/SEOHead';
 import { LOCAL_REVIEWS_STORAGE_KEY, StoredClientReview } from './ShareReviewPage';
@@ -86,6 +87,8 @@ export const ClinicInboxPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [filterMode, setFilterMode] = useState<'all' | 'bonding' | 'emax' | 'permission'>('all');
   const [previewPhoto, setPreviewPhoto] = useState<{ src: string; name: string } | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -114,41 +117,25 @@ export const ClinicInboxPage: React.FC = () => {
     setSyncWarning('');
     const localList = loadLocalReviews();
 
-    if (!GOOGLE_SHEET_REVIEWS_WEBHOOK_URL || !GOOGLE_SHEET_REVIEWS_WEBHOOK_URL.startsWith('http')) {
-      setReviews(localList);
-      setLoading(false);
-      return;
-    }
-
     try {
-      let data: any = null;
-
-      // 1. Prefer same-origin Cloudflare Pages Function (/api/reviews)
-      try {
-        const apiRes = await fetch(`/api/reviews?pin=${encodeURIComponent(activePin)}`, {
-          method: 'GET',
-          cache: 'no-store',
-        });
-        const contentType = apiRes.headers.get('content-type') || '';
-        if (contentType.includes('application/json')) {
-          data = await apiRes.json();
-        }
-      } catch {
-        // Fallback to direct Apps Script GET below
+      const apiRes = await fetch(`/api/reviews?pin=${encodeURIComponent(activePin)}`, {
+        method: 'GET',
+        cache: 'no-store',
+      });
+      const contentType = apiRes.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        setSyncWarning(
+          'Live Cloudflare inbox API is unavailable in this preview (showing reviews submitted from this browser only).'
+        );
+        setReviews(localList);
+        return;
       }
 
-      // 2. Fallback for local preview / direct browser fetch
-      if (!data) {
-        const sep = GOOGLE_SHEET_REVIEWS_WEBHOOK_URL.includes('?') ? '&' : '?';
-        const url = `${GOOGLE_SHEET_REVIEWS_WEBHOOK_URL}${sep}action=get_reviews&pin=${encodeURIComponent(activePin)}`;
-        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
-        const text = await res.text();
-        try {
-          data = JSON.parse(text);
-        } catch {
-          data = null;
-        }
-      }
+      const data = (await apiRes.json()) as {
+        ok?: boolean;
+        error?: string;
+        reviews?: unknown[];
+      };
 
       if (data && data.ok === true && Array.isArray(data.reviews)) {
         const remoteList = data.reviews.map(normalizeRemoteReview);
@@ -162,19 +149,14 @@ export const ClinicInboxPage: React.FC = () => {
         );
         setReviews(merged);
       } else if (data && data.error === 'Invalid PIN') {
-        setSyncWarning('Google Apps Script rejected the PIN. Make sure your Apps Script PIN matches this inbox.');
-        setReviews(localList);
+        setSyncWarning('Passcode rejected by server. Please lock and re-enter the clinic passcode.');
+        setReviews([]);
       } else {
-        setSyncWarning(
-          (data && data.error) ||
-            'Google Sheet live sync is waiting for the doGet() script update (showing local submissions from this browser only right now).'
-        );
+        setSyncWarning((data && data.error) || 'Could not load reviews from Cloudflare storage.');
         setReviews(localList);
       }
     } catch {
-      setSyncWarning(
-        'Could not reach Google Sheet live feed yet (showing local submissions from this browser only).'
-      );
+      setSyncWarning('Network error reaching Cloudflare inbox storage (showing local submissions from this browser only).');
       setReviews(localList);
     } finally {
       setLoading(false);
@@ -237,6 +219,60 @@ export const ClinicInboxPage: React.FC = () => {
     } catch {
       // ignore
     }
+  };
+
+  const handleDeleteReview = async (id: string) => {
+    if (!unlockedPin) return;
+    setDeletingId(id);
+    try {
+      await fetch(
+        `/api/reviews?id=${encodeURIComponent(id)}&pin=${encodeURIComponent(unlockedPin)}`,
+        { method: 'DELETE' }
+      );
+    } catch {
+      // Also clear from local state/cache below
+    }
+    try {
+      const existing = JSON.parse(localStorage.getItem(LOCAL_REVIEWS_STORAGE_KEY) || '[]');
+      if (Array.isArray(existing)) {
+        const nextLocal = existing.filter((item: any) => item && item.id !== id);
+        localStorage.setItem(LOCAL_REVIEWS_STORAGE_KEY, JSON.stringify(nextLocal));
+      }
+    } catch {
+      // ignore
+    }
+    setReviews((prev) => prev.filter((r) => r.id !== id));
+    setConfirmDeleteId(null);
+    setDeletingId(null);
+  };
+
+  const handleExportCsv = () => {
+    const csvEscape = (value: string | number) => {
+      const raw = String(value ?? '').replace(/\r?\n/g, ' ');
+      return `"${raw.replace(/"/g, '""')}"`;
+    };
+    const headers = ['Date', 'Patient Name', 'Country', 'Treatment', 'Rating', 'Highlights', 'Permission', 'Review'];
+    const rows = reviews.map((r) => [
+      csvEscape(r.displayDate || r.createdAt),
+      csvEscape(r.name),
+      csvEscape(r.country),
+      csvEscape(r.treatment),
+      csvEscape(r.rating),
+      csvEscape(r.tags.join(', ')),
+      csvEscape(r.permission),
+      csvEscape(r.review),
+    ]);
+    const csvContent = '\uFEFF' + [headers.map(csvEscape).join(','), ...rows.map((row) => row.join(','))].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    const today = new Date().toISOString().slice(0, 10);
+    link.href = url;
+    link.download = `denthouse-reviews-${today}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   const filteredReviews = useMemo(() => {
@@ -355,6 +391,16 @@ export const ClinicInboxPage: React.FC = () => {
                 <span>Open Client Form</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
+
+              <button
+                type="button"
+                onClick={handleExportCsv}
+                disabled={reviews.length === 0}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white transition-colors cursor-pointer disabled:opacity-40"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Excel (.csv)</span>
+              </button>
 
               <button
                 type="button"
@@ -595,16 +641,47 @@ export const ClinicInboxPage: React.FC = () => {
                       </button>
                     </div>
 
-                    {rev.photoDataUrl && (
-                      <button
-                        type="button"
-                        onClick={() => setPreviewPhoto({ src: rev.photoDataUrl!, name: rev.name })}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-slate-300 text-xs font-semibold text-slate-700 cursor-pointer"
-                      >
-                        <ImageIcon className="w-3.5 h-3.5 text-[#0284C7]" />
-                        <span>View Photo</span>
-                      </button>
-                    )}
+                    <div className="flex flex-wrap items-center gap-2">
+                      {rev.photoDataUrl && (
+                        <button
+                          type="button"
+                          onClick={() => setPreviewPhoto({ src: rev.photoDataUrl!, name: rev.name })}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-slate-300 text-xs font-semibold text-slate-700 cursor-pointer"
+                        >
+                          <ImageIcon className="w-3.5 h-3.5 text-[#0284C7]" />
+                          <span>View Photo</span>
+                        </button>
+                      )}
+
+                      {confirmDeleteId === rev.id ? (
+                        <div className="inline-flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            disabled={deletingId === rev.id}
+                            onClick={() => handleDeleteReview(rev.id)}
+                            className="px-2.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold cursor-pointer disabled:opacity-60"
+                          >
+                            {deletingId === rev.id ? 'Deleting...' : 'Confirm Delete'}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDeleteId(null)}
+                            className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDeleteId(rev.id)}
+                          title="Delete review"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:text-red-600 text-xs font-semibold text-slate-500 transition-colors cursor-pointer"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </article>
               );
