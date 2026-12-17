@@ -59,7 +59,7 @@ function formatDisplayDate(isoDate: string): string {
 function sanitizeReviewInput(raw: Record<string, unknown>): StoredReviewRecord | null {
   const name = typeof raw.name === 'string' ? raw.name.trim().slice(0, 100) : '';
   const review = typeof raw.review === 'string' ? raw.review.trim().slice(0, 2500) : '';
-  const treatment = typeof raw.treatment === 'string' ? raw.treatment.trim().slice(0, 100) : '';
+  const treatment = typeof raw.treatment === 'string' ? raw.treatment.trim().slice(0, 200) : '';
 
   if (!name || !review || !treatment) {
     return null;

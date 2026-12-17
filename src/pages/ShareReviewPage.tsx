@@ -20,6 +20,17 @@ export interface StoredClientReview {
 
 export const LOCAL_REVIEWS_STORAGE_KEY = 'denthouse_client_reviews_cache';
 
+const TREATMENT_OPTIONS = [
+  { id: 'Composite Bonding', en: 'Composite Bonding', pl: 'Bonding Kompozytowy', fr: 'Composite Bonding', es: 'Carillas de Composite' },
+  { id: 'E.max Porcelain Veneers', en: 'E.max Porcelain Veneers', pl: 'Licówki Porcelanowe E.max', fr: 'Facettes E.max', es: 'Carillas E.max' },
+  { id: 'Dental Implants', en: 'Dental Implants', pl: 'Implanty Zębowe', fr: 'Implants Dentaires', es: 'Implantes Dentales' },
+  { id: 'Teeth Whitening', en: 'Teeth Whitening', pl: 'Wybielanie Zębów', fr: 'Blanchiment Dentaire', es: 'Blanqueamiento Dental' },
+  { id: 'Gum Treatment', en: 'Gum Treatment', pl: 'Leczenie Dziąseł', fr: 'Soins des Gencives', es: 'Tratamiento de Encías' },
+  { id: 'Crowns & Bridges', en: 'Crowns & Bridges', pl: 'Korony i Mosty', fr: 'Couronnes & Bridges', es: 'Coronas y Puentes' },
+  { id: 'General & Restorative Care', en: 'Hygiene & General Care', pl: 'Higienizacja i Leczenie', fr: 'Détartrage & Soins', es: 'Higiene y Cuidado General' },
+  { id: 'Other', en: 'Other', pl: 'Inny zabieg', fr: 'Autre soin', es: 'Otro tratamiento' },
+];
+
 const HIGHLIGHT_TAGS = [
   { id: 'Natural Finish', en: 'Natural Finish', pl: 'Naturalny Efekt', fr: 'Rendu Naturel', es: 'Acabado Natural' },
   { id: 'Gentle Care', en: 'Gentle Care', pl: 'Delikatna Opieka', fr: 'Soins Doux', es: 'Trato Suave' },
@@ -92,7 +103,8 @@ export const ShareReviewPage: React.FC = () => {
   const [name, setName] = useState('');
   const [countryChoice, setCountryChoice] = useState('United Kingdom');
   const [cityOrOther, setCityOrOther] = useState('');
-  const [treatment, setTreatment] = useState('');
+  const [selectedTreatments, setSelectedTreatments] = useState<string[]>([]);
+  const [otherTreatment, setOtherTreatment] = useState('');
   const [reviewText, setReviewText] = useState('');
   const [permission, setPermission] = useState(true);
   const [photoDataUrl, setPhotoDataUrl] = useState('');
@@ -114,6 +126,14 @@ export const ShareReviewPage: React.FC = () => {
   const toggleTag = (tagId: string) => {
     setSelectedTags((prev) =>
       prev.includes(tagId) ? prev.filter((item) => item !== tagId) : [...prev, tagId]
+    );
+  };
+
+  const toggleTreatment = (treatmentId: string) => {
+    setSelectedTreatments((prev) =>
+      prev.includes(treatmentId)
+        ? prev.filter((item) => item !== treatmentId)
+        : [...prev, treatmentId]
     );
   };
 
@@ -151,13 +171,18 @@ export const ShareReviewPage: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!name.trim() || !treatment.trim() || !reviewText.trim()) {
+    const resolvedTreatments = selectedTreatments
+      .map((item) => (item === 'Other' ? otherTreatment.trim() : item))
+      .filter(Boolean);
+    const finalTreatment = resolvedTreatments.join(' + ').slice(0, 200);
+
+    if (!name.trim() || !finalTreatment || !reviewText.trim()) {
       setError(
         tr(
-          'Please fill in your name, treatment received, and review.',
-          'Wpisz swoje imię, wykonany zabieg oraz opinię.',
-          'Veuillez indiquer votre nom, le soin reçu et votre avis.',
-          'Por favor completa tu nombre, tratamiento y reseña.'
+          'Please fill in your name, select at least one treatment received, and write your review.',
+          'Wpisz swoje imię, wybierz co najmniej jeden zabieg oraz napisz opinię.',
+          'Veuillez indiquer votre nom, sélectionner au moins un soin et rédiger votre avis.',
+          'Por favor completa tu nombre, selecciona al menos un tratamiento y escribe tu reseña.'
         )
       );
       return;
@@ -185,7 +210,7 @@ export const ShareReviewPage: React.FC = () => {
       rating,
       name: name.trim().slice(0, 100),
       country: finalCountry.slice(0, 80),
-      treatment: treatment.trim().slice(0, 100),
+      treatment: finalTreatment,
       tags: selectedTags,
       review: reviewText.trim().slice(0, 2500),
       permission: permission ? 'YES' : 'NO',
@@ -421,8 +446,8 @@ export const ShareReviewPage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Name + Country */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {/* Name, Country & City */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
                     <label htmlFor="rev-name" className="block text-xs font-bold text-slate-700 mb-1.5">
                       {tr('Your Name *', 'Imię i nazwisko *', 'Votre nom *', 'Tu nombre *')}
@@ -456,10 +481,7 @@ export const ShareReviewPage: React.FC = () => {
                       ))}
                     </select>
                   </div>
-                </div>
 
-                {/* Optional City / Custom Country + Treatment */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="rev-city" className="block text-xs font-bold text-slate-700 mb-1.5">
                       {countryChoice === 'Other'
@@ -471,33 +493,73 @@ export const ShareReviewPage: React.FC = () => {
                       type="text"
                       required={countryChoice === 'Other'}
                       maxLength={60}
-                      placeholder={countryChoice === 'Other' ? 'e.g. Italy' : 'e.g. London / Paris / Warsaw'}
+                      placeholder={countryChoice === 'Other' ? 'e.g. Italy' : 'e.g. London / Paris'}
                       value={cityOrOther}
                       onChange={(e) => setCityOrOther(e.target.value)}
                       className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 outline-hidden text-sm text-slate-900 placeholder:text-slate-400"
                     />
                   </div>
+                </div>
 
-                  <div>
-                    <label htmlFor="rev-treatment" className="block text-xs font-bold text-slate-700 mb-1.5">
-                      {tr('Treatment Received *', 'Wykonany zabieg *', 'Soin reçu *', 'Tratamiento realizado *')}
-                    </label>
-                    <select
-                      id="rev-treatment"
-                      required
-                      value={treatment}
-                      onChange={(e) => setTreatment(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 outline-hidden text-sm text-slate-900 bg-white cursor-pointer"
-                    >
-                      <option value="" disabled>
-                        {tr('Select your treatment', 'Wybierz zabieg', 'Choisissez votre soin', 'Selecciona tu tratamiento')}
-                      </option>
-                      <option value="Composite Bonding">Composite Bonding</option>
-                      <option value="E.max Porcelain Veneers">E.max Porcelain Veneers</option>
-                      <option value="Composite Bonding & Whitening">Composite Bonding &amp; Whitening</option>
-                      <option value="Implants / Crowns / General Care">Implants / Crowns / Other Dental Care</option>
-                    </select>
+                {/* Multi-Select Treatments Received */}
+                <div>
+                  <div className="flex items-baseline justify-between gap-2 mb-2">
+                    <span className="block text-xs font-bold text-slate-700">
+                      {tr(
+                        'Treatments Received *',
+                        'Wykonane zabiegi *',
+                        'Soins reçus *',
+                        'Tratamientos realizados *'
+                      )}
+                    </span>
+                    <span className="text-[11px] text-slate-400 font-medium">
+                      {tr(
+                        'Select all that apply',
+                        'Wybierz wszystkie pasujące',
+                        'Sélectionnez un ou plusieurs soins',
+                        'Selecciona todos los que apliquen'
+                      )}
+                    </span>
                   </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {TREATMENT_OPTIONS.map((opt) => {
+                      const selected = selectedTreatments.includes(opt.id);
+                      const label =
+                        lang === 'pl' ? opt.pl : lang === 'fr' ? opt.fr : lang === 'es' ? opt.es : opt.en;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => toggleTreatment(opt.id)}
+                          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                            selected
+                              ? 'bg-[#0284C7] border-[#0284C7] text-white shadow-xs'
+                              : 'bg-white border-slate-200 text-slate-700 hover:border-sky-300 hover:bg-sky-50/40'
+                          }`}
+                        >
+                          {selected && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+                          <span>{label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {selectedTreatments.includes('Other') && (
+                    <input
+                      type="text"
+                      maxLength={80}
+                      placeholder={tr(
+                        'Please specify other treatment (e.g. aligners, gum graft, root canal)...',
+                        'Wpisz inny zabieg...',
+                        'Précisez l’autre soin reçu...',
+                        'Especifica el otro tratamiento...'
+                      )}
+                      value={otherTreatment}
+                      onChange={(e) => setOtherTreatment(e.target.value)}
+                      className="mt-2.5 w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 outline-hidden text-sm text-slate-900 placeholder:text-slate-400"
+                    />
+                  )}
                 </div>
 
                 {/* Review Text */}

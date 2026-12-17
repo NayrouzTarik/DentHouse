@@ -85,7 +85,9 @@ export const ClinicInboxPage: React.FC = () => {
   const [copiedShareLink, setCopiedShareLink] = useState(false);
 
   const [searchQuery, setSearchQuery] = useState('');
-  const [filterMode, setFilterMode] = useState<'all' | 'bonding' | 'emax' | 'permission'>('all');
+  const [filterMode, setFilterMode] = useState<
+    'all' | 'bonding' | 'emax' | 'implants' | 'whitening' | 'gum' | 'permission'
+  >('all');
   const [previewPhoto, setPreviewPhoto] = useState<{ src: string; name: string } | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -278,14 +280,18 @@ export const ClinicInboxPage: React.FC = () => {
   const filteredReviews = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return reviews.filter((rev) => {
-      if (filterMode === 'bonding' && !rev.treatment.toLowerCase().includes('bonding')) return false;
-      if (filterMode === 'emax' && !rev.treatment.toLowerCase().includes('e.max')) return false;
+      const trLower = rev.treatment.toLowerCase();
+      if (filterMode === 'bonding' && !trLower.includes('bonding')) return false;
+      if (filterMode === 'emax' && !trLower.includes('e.max') && !trLower.includes('emax')) return false;
+      if (filterMode === 'implants' && !trLower.includes('implant')) return false;
+      if (filterMode === 'whitening' && !trLower.includes('whitening')) return false;
+      if (filterMode === 'gum' && !trLower.includes('gum')) return false;
       if (filterMode === 'permission' && rev.permission !== 'YES') return false;
       if (!q) return true;
       return (
         rev.name.toLowerCase().includes(q) ||
         rev.country.toLowerCase().includes(q) ||
-        rev.treatment.toLowerCase().includes(q) ||
+        trLower.includes(q) ||
         rev.review.toLowerCase().includes(q)
       );
     });
@@ -488,6 +494,9 @@ export const ClinicInboxPage: React.FC = () => {
                 { id: 'all', label: `All (${reviews.length})` },
                 { id: 'bonding', label: 'Composite Bonding' },
                 { id: 'emax', label: 'E.max Veneers' },
+                { id: 'implants', label: 'Implants' },
+                { id: 'whitening', label: 'Whitening' },
+                { id: 'gum', label: 'Gum Care' },
                 { id: 'permission', label: 'Permission: YES' },
               ] as const
             ).map((chip) => (
@@ -558,11 +567,18 @@ export const ClinicInboxPage: React.FC = () => {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2">
-                      {rev.treatment && (
-                        <span className="px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-[#0369A1] text-[11px] font-bold">
-                          {rev.treatment}
-                        </span>
-                      )}
+                      {rev.treatment
+                        .split('+')
+                        .map((item) => item.trim())
+                        .filter(Boolean)
+                        .map((item) => (
+                          <span
+                            key={item}
+                            className="px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-[#0369A1] text-[11px] font-bold"
+                          >
+                            {item}
+                          </span>
+                        ))}
                       <span
                         className={`px-3 py-1 rounded-full border text-[11px] font-bold ${
                           rev.permission === 'YES'
