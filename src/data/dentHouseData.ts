@@ -17,7 +17,7 @@ export const GOOGLE_SHEET_LEAD_WEBHOOK_URL =
 
 export const GOOGLE_SHEET_REVIEWS_WEBHOOK_URL =
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_REVIEWS_WEBHOOK_URL) ||
-  'https://script.google.com/macros/s/AKfycbypJ2Lygkr74CvZYtRd20mTwnJ5EiaYtoyQYJUZaYPV3MWMzrHCEYkP3uSlmXbIP5C0/exec';
+  'https://script.google.com/macros/s/AKfycbwfaS1uqJ35I5eDU5QG6_tryDiUjtu8O1VVdHEKZpbu2L1COKXs7EbKzVDbiGC48uWl/exec';
 
 export const getWhatsAppUrl = (message: string = DEFAULT_CONSULTATION_MESSAGE) =>
   `https://wa.me/${CLINIC_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

@@ -1,5 +1,5 @@
 const DEFAULT_REVIEWS_WEBHOOK =
-  'https://script.google.com/macros/s/AKfycbypJ2Lygkr74CvZYtRd20mTwnJ5EiaYtoyQYJUZaYPV3MWMzrHCEYkP3uSlmXbIP5C0/exec';
+  'https://script.google.com/macros/s/AKfycbwfaS1uqJ35I5eDU5QG6_tryDiUjtu8O1VVdHEKZpbu2L1COKXs7EbKzVDbiGC48uWl/exec';
 
 function jsonResponse(payload, status = 200) {
   return new Response(JSON.stringify(payload), {

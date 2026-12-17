@@ -30,6 +30,23 @@ function getInitials(name: string): string {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
+function formatDisplayDate(rawDate: any, fallbackCreatedAt: any): string {
+  const str = String(rawDate || fallbackCreatedAt || '').trim();
+  if (!str) return '';
+  // Google Sheets converts strings like "17 Dec 2026" into ISO timestamps like "2026-12-17T00:00:00.000Z"
+  if (/^\d{4}-\d{2}-\d{2}T/.test(str)) {
+    const parsed = new Date(str);
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed.toLocaleDateString('en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+      });
+    }
+  }
+  return str;
+}
+
 function normalizeRemoteReview(raw: any, idx: number): StoredClientReview {
   const tagsRaw = Array.isArray(raw.tags)
     ? raw.tags
@@ -40,7 +57,7 @@ function normalizeRemoteReview(raw: any, idx: number): StoredClientReview {
   return {
     id: String(raw.id || `remote-${idx}`),
     createdAt: String(raw.createdAt || raw.timestamp || ''),
-    displayDate: String(raw.displayDate || raw.formattedDate || ''),
+    displayDate: formatDisplayDate(raw.displayDate, raw.createdAt || raw.timestamp),
     rating: Math.min(5, Math.max(1, Number(raw.rating) || 5)),
     name: String(raw.name || 'Patient'),
     country: String(raw.country || ''),
