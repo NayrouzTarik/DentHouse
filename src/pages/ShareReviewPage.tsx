@@ -97,7 +97,6 @@ export const ShareReviewPage: React.FC = () => {
   const [permission, setPermission] = useState(true);
   const [photoDataUrl, setPhotoDataUrl] = useState('');
   const [photoName, setPhotoName] = useState('');
-  const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
   const [error, setError] = useState('');
 
@@ -151,10 +150,6 @@ export const ShareReviewPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (honeypot.trim() !== '') {
-      setStatus('success');
-      return;
-    }
 
     if (!name.trim() || !treatment.trim() || !reviewText.trim()) {
       setError(
@@ -358,20 +353,6 @@ export const ShareReviewPage: React.FC = () => {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6 relative">
-                {/* Honeypot */}
-                <div
-                  aria-hidden="true"
-                  className="absolute -left-[9999px] top-auto w-px h-px overflow-hidden opacity-0 pointer-events-none"
-                >
-                  <input
-                    type="text"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    value={honeypot}
-                    onChange={(e) => setHoneypot(e.target.value)}
-                  />
-                </div>
-
                 {/* Interactive Star Rating Box */}
                 <div className="rounded-2xl bg-gradient-to-b from-[#FAF8F5] to-white border border-slate-200/80 p-5 text-center">
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-3">
