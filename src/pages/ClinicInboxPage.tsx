@@ -104,15 +104,33 @@ export const ClinicInboxPage: React.FC = () => {
     }
 
     try {
-      const sep = GOOGLE_SHEET_REVIEWS_WEBHOOK_URL.includes('?') ? '&' : '?';
-      const url = `${GOOGLE_SHEET_REVIEWS_WEBHOOK_URL}${sep}action=get_reviews&pin=${encodeURIComponent(activePin)}`;
-      const res = await fetch(url, { method: 'GET', cache: 'no-store' });
-      const text = await res.text();
       let data: any = null;
+
+      // 1. Prefer same-origin Cloudflare Pages Function (/api/reviews)
       try {
-        data = JSON.parse(text);
+        const apiRes = await fetch(`/api/reviews?pin=${encodeURIComponent(activePin)}`, {
+          method: 'GET',
+          cache: 'no-store',
+        });
+        const contentType = apiRes.headers.get('content-type') || '';
+        if (contentType.includes('application/json')) {
+          data = await apiRes.json();
+        }
       } catch {
-        data = null;
+        // Fallback to direct Apps Script GET below
+      }
+
+      // 2. Fallback for local preview / direct browser fetch
+      if (!data) {
+        const sep = GOOGLE_SHEET_REVIEWS_WEBHOOK_URL.includes('?') ? '&' : '?';
+        const url = `${GOOGLE_SHEET_REVIEWS_WEBHOOK_URL}${sep}action=get_reviews&pin=${encodeURIComponent(activePin)}`;
+        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+        const text = await res.text();
+        try {
+          data = JSON.parse(text);
+        } catch {
+          data = null;
+        }
       }
 
       if (data && data.ok === true && Array.isArray(data.reviews)) {
@@ -131,7 +149,8 @@ export const ClinicInboxPage: React.FC = () => {
         setReviews(localList);
       } else {
         setSyncWarning(
-          'Google Sheet live sync is waiting for the doGet() script update (showing local submissions from this browser only right now).'
+          (data && data.error) ||
+            'Google Sheet live sync is waiting for the doGet() script update (showing local submissions from this browser only right now).'
         );
         setReviews(localList);
       }

@@ -198,6 +198,60 @@ export const ShareReviewPage: React.FC = () => {
       ...(photoDataUrl ? { photoDataUrl } : {}),
     };
 
+    const payloadBody = JSON.stringify({
+      action: 'submit_review',
+      recordType: 'patient_review',
+      ...record,
+      tagsText: record.tags.join(', '),
+    });
+
+    let delivered = false;
+    let deliveryError = '';
+
+    // 1. Prefer same-origin Cloudflare Pages Function (/api/reviews) — immune to ad-blockers/CORS & verifies Sheet save
+    try {
+      const apiRes = await fetch('/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payloadBody,
+      });
+      const contentType = apiRes.headers.get('content-type') || '';
+      if (contentType.includes('application/json')) {
+        const apiData = await apiRes.json();
+        if (apiRes.ok && apiData && apiData.ok) {
+          delivered = true;
+        } else {
+          deliveryError =
+            (apiData && apiData.error) ||
+            'Could not save your review to the clinic sheet. Please try again.';
+        }
+      }
+    } catch {
+      // Fall back to direct webhook below
+    }
+
+    // 2. Fallback for local preview / non-Functions host: direct POST to Google Apps Script
+    if (!delivered && !deliveryError && GOOGLE_SHEET_REVIEWS_WEBHOOK_URL && GOOGLE_SHEET_REVIEWS_WEBHOOK_URL.startsWith('http')) {
+      try {
+        await fetch(GOOGLE_SHEET_REVIEWS_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: payloadBody,
+        });
+        delivered = true;
+      } catch {
+        deliveryError =
+          'Network error sending review. Please disable any ad-blocker or check your connection and try again.';
+      }
+    }
+
+    if (!delivered && deliveryError) {
+      setStatus('idle');
+      setError(deliveryError);
+      return;
+    }
+
     try {
       const existing = JSON.parse(localStorage.getItem(LOCAL_REVIEWS_STORAGE_KEY) || '[]');
       if (Array.isArray(existing)) {
@@ -206,24 +260,6 @@ export const ShareReviewPage: React.FC = () => {
       }
     } catch {
       // localStorage unavailable
-    }
-
-    if (GOOGLE_SHEET_REVIEWS_WEBHOOK_URL && GOOGLE_SHEET_REVIEWS_WEBHOOK_URL.startsWith('http')) {
-      try {
-        await fetch(GOOGLE_SHEET_REVIEWS_WEBHOOK_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            action: 'submit_review',
-            recordType: 'patient_review',
-            ...record,
-            tagsText: record.tags.join(', '),
-          }),
-        });
-      } catch {
-        // Network issue fallback already saved locally
-      }
     }
 
     setStatus('success');

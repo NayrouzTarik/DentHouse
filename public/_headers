@@ -19,6 +19,10 @@
 /images/*
   Cache-Control: public, max-age=86400, must-revalidate
 
+# Never cache dynamic API responses
+/api/*
+  Cache-Control: no-store
+
 # Keep private internal review share & clinic inbox unlisted from search engines
 /share-review
   X-Robots-Tag: noindex, nofollow
