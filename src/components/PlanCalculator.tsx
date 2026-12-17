@@ -79,9 +79,7 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
 
   const grandTotal = basePackageTotal + extraNightsTotal + totalExtrasCost;
   const perPersonPrice =
-    partyCount === 1
-      ? grandTotal
-      : Number((grandTotal / partyCount).toFixed(grandTotal % partyCount === 0 ? 0 : 2));
+    partyCount === 1 ? grandTotal : Math.ceil(grandTotal / partyCount);
 
   // Solo baseline comparison for group savings
   const soloEquivalentTotal = findPackage('solo', tierType).totalPrices[currency] * partyCount;
@@ -152,9 +150,9 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
     }
   };
 
-  const soloStdPkg = findPackage('solo', 'treatment_only');
-  const duoStdPkg = findPackage('duo', 'treatment_only');
-  const trioStdPkg = findPackage('trio', 'treatment_only');
+  const soloTierPkg = findPackage('solo', tierType);
+  const duoTierPkg = findPackage('duo', tierType);
+  const trioTierPkg = findPackage('trio', tierType);
 
   const activeStdLoc = getTranslatedPackageSummary(lang, activeStdPkg);
   const activeFullLoc = getTranslatedPackageSummary(lang, activeFullPkg);
@@ -271,11 +269,19 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                       {tr('Natural resin sculpting · Approx. 2–3 hrs', 'Naturalne modelowanie żywicy · ok. 2–3 godz.', 'Sculpture résine naturelle · env. 2–3 h', 'Esculpido natural de resina · aprox. 2–3 h')}
                     </p>
                   </div>
-                  <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-baseline justify-between text-xs">
-                    <span className="text-slate-500">{tr('From:', 'Od:', 'Dès :', 'Desde:')}</span>
-                    <span className="font-extrabold text-slate-900 text-sm">
-                      {formatPrice(BONDING_PACKAGES[0].totalPrices[currency])}
-                    </span>
+                  <div className="mt-3 pt-2.5 border-t border-slate-100 space-y-1 text-xs">
+                    <div className="flex items-baseline justify-between">
+                      <span className="text-slate-500">{tr('Treatment only:', 'Sam zabieg:', 'Soins seuls :', 'Solo tratamiento:')}</span>
+                      <span className="font-extrabold text-slate-900 text-sm">
+                        {formatPrice(BONDING_PACKAGES[0].totalPrices[currency])}
+                      </span>
+                    </div>
+                    <div className="flex items-baseline justify-between text-[11px]">
+                      <span className="text-slate-500">{tr('Full package (2 nights + transfers):', 'Pełny pakiet (2 noce + transfery):', 'Forfait complet (2 nuits + transferts) :', 'Paquete completo (2 noches + traslados):')}</span>
+                      <span className="font-bold text-[#0284C7]">
+                        {formatPrice(BONDING_PACKAGES[1].totalPrices[currency])}
+                      </span>
+                    </div>
                   </div>
                 </button>
 
@@ -314,11 +320,19 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                       {tr('Handcrafted ceramic shields · 10–15 yr lifespan', 'Ręczna ceramika E.max · trwałość 10–15 lat', 'Céramique artisanale · durée 10 à 15 ans', 'Cerámica artesanal · duración 10–15 años')}
                     </p>
                   </div>
-                  <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-baseline justify-between text-xs">
-                    <span className="text-slate-500">{tr('From:', 'Od:', 'Dès :', 'Desde:')}</span>
-                    <span className="font-extrabold text-slate-900 text-sm">
-                      {formatPrice(EMAX_PACKAGES[0].totalPrices[currency])}
-                    </span>
+                  <div className="mt-3 pt-2.5 border-t border-slate-100 space-y-1 text-xs">
+                    <div className="flex items-baseline justify-between">
+                      <span className="text-slate-500">{tr('Treatment only:', 'Sam zabieg:', 'Soins seuls :', 'Solo tratamiento:')}</span>
+                      <span className="font-extrabold text-slate-900 text-sm">
+                        {formatPrice(EMAX_PACKAGES[0].totalPrices[currency])}
+                      </span>
+                    </div>
+                    <div className="flex items-baseline justify-between text-[11px]">
+                      <span className="text-slate-500">{tr('Full package (4 nights + transfers):', 'Pełny pakiet (4 noce + transfery):', 'Forfait complet (4 nuits + transferts) :', 'Paquete completo (4 noches + traslados):')}</span>
+                      <span className="font-bold text-[#0284C7]">
+                        {formatPrice(EMAX_PACKAGES[1].totalPrices[currency])}
+                      </span>
+                    </div>
                   </div>
                 </button>
               </div>
@@ -368,7 +382,10 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                   </div>
                   <p className="mt-0.5 text-xs text-slate-500">{tr('1 patient', '1 pacjent', '1 patient', '1 paciente')}</p>
                   <div className="mt-2 text-xs font-bold text-slate-800">
-                    {tr('From', 'Od', 'Dès', 'Desde')} {formatPrice(soloStdPkg.perPersonPrices[currency])}
+                    {tr('From', 'Od', 'Dès', 'Desde')} {formatPrice(soloTierPkg.perPersonPrices[currency])}{' '}
+                    <span className="text-[10px] font-medium text-slate-500">
+                      ({isFullPackage ? tr('Full Package', 'Pełny Pakiet', 'Forfait Complet', 'Paquete Completo') : tr('Treatment Only', 'Sam Zabieg', 'Soins Seuls', 'Solo Tratamiento')})
+                    </span>
                   </div>
                 </button>
 
@@ -402,7 +419,10 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                   </div>
                   <p className="mt-0.5 text-xs text-slate-500">{tr('2 patients', '2 pacjentów', '2 patients', '2 pacientes')}</p>
                   <div className="mt-2 text-xs text-emerald-700 font-bold">
-                    {tr('From', 'Od', 'Dès', 'Desde')} {formatPrice(duoStdPkg.perPersonPrices[currency])}/{tr('pers', 'os.', 'pers.', 'pers.')}
+                    {tr('From', 'Od', 'Dès', 'Desde')} {formatPrice(duoTierPkg.perPersonPrices[currency])}/{tr('pers', 'os.', 'pers.', 'pers.')}{' '}
+                    <span className="text-[10px] font-medium text-slate-500">
+                      ({isFullPackage ? tr('Full', 'Pełny', 'Complet', 'Completo') : tr('Std', 'Std', 'Std', 'Est.')})
+                    </span>
                   </div>
                 </button>
 
@@ -436,7 +456,10 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                   </div>
                   <p className="mt-0.5 text-xs text-slate-500">{tr('3 patients', '3 pacjentów', '3 patients', '3 pacientes')}</p>
                   <div className="mt-2 text-xs text-emerald-700 font-bold">
-                    {tr('From', 'Od', 'Dès', 'Desde')} {formatPrice(trioStdPkg.perPersonPrices[currency])}/{tr('pers', 'os.', 'pers.', 'pers.')}
+                    {tr('From', 'Od', 'Dès', 'Desde')} {formatPrice(trioTierPkg.perPersonPrices[currency])}/{tr('pers', 'os.', 'pers.', 'pers.')}{' '}
+                    <span className="text-[10px] font-medium text-slate-500">
+                      ({isFullPackage ? tr('Full', 'Pełny', 'Complet', 'Completo') : tr('Std', 'Std', 'Std', 'Est.')})
+                    </span>
                   </div>
                 </button>
               </div>
@@ -477,7 +500,7 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md">
-                        {tr('STANDARD PACKAGE', 'PAKIET STANDARD', 'FORFAIT STANDARD', 'PAQUETE ESTÁNDAR')}
+                        {tr('TREATMENT ONLY · STANDARD', 'TYLKO ZABIEG · STANDARD', 'SOINS SEULS · STANDARD', 'SOLO TRATAMIENTO · ESTÁNDAR')}
                       </span>
                       <span
                         className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${
@@ -794,33 +817,31 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
               {/* Summary Items breakdown */}
               <div className="mt-5 space-y-2.5 text-xs text-slate-300 relative z-10">
                 <div className="flex items-center justify-between">
-                  <span>{activePkgLoc.name}:</span>
+                  <span>
+                    {tr('Dental Treatment', 'Leczenie Stomatologiczne', 'Soins Dentaires', 'Tratamiento Dental')} ({partyCount}{' '}
+                    {partyCount === 1 ? tr('person', 'os.', 'pers.', 'pers.') : tr('people', 'os.', 'pers.', 'pers.')}):
+                  </span>
                   <span className="font-semibold text-white">
-                    {formatPrice(basePackageTotal)} ({partyCount} {partyCount === 1 ? tr('person', 'os.', 'pers.', 'pers.') : tr('people', 'os.', 'pers.', 'pers.')})
+                    {formatPrice(stdTotal)}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between">
-                  <span>{tr('Accommodation:', 'Zakwaterowanie:', 'Hébergement :', 'Alojamiento:')}</span>
-                  <span className="font-semibold text-white">
+                  <span>
                     {isFullPackage
-                      ? `${totalNights} ${tr('Nights Luxury Stay', 'Nocy Pobytu', 'Nuits Séjour Luxe', 'Noches Estancia')}`
-                      : tr('Not included', 'Brak w pakiecie', 'Non inclus', 'No incluido')}
+                      ? `${baseNights} ${tr('Nights Stay & VIP Transfers', 'Noce Pobytu i Transfery VIP', 'Nuits Séjour & Transferts VIP', 'Noches Estancia y Traslados VIP')}:`
+                      : tr('Stay & Airport Transfers:', 'Pobyt i Transfery Lotniskowe:', 'Séjour & Transferts Aéroport :', 'Estancia y Traslados Aeropuerto:')}
                   </span>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <span>{tr('Chauffeur Transfers:', 'Transfery z szoferem:', 'Transferts chauffeur :', 'Traslados chófer:')}</span>
-                  <span className="font-semibold text-white">
+                  <span className={`font-semibold ${isFullPackage ? 'text-sky-300' : 'text-slate-400'}`}>
                     {isFullPackage
-                      ? tr('Private transfers included', 'Prywatne transfery w cenie', 'Transferts privés inclus', 'Traslados privados incluidos')
+                      ? `+${formatPrice(upgradeDelta)}`
                       : tr('Not included', 'Brak w pakiecie', 'Non inclus', 'No incluido')}
                   </span>
                 </div>
 
                 {isFullPackage && extraNights > 0 && (
                   <div className="flex items-center justify-between text-sky-300 font-semibold">
-                    <span>{tr('Extra Stay', 'Dodatkowe noce', 'Nuits suppl.', 'Noches extra')} ({extraNights}):</span>
+                    <span>{tr('Extra Stay', 'Dodatkowe noce', 'Nuits suppl.', 'Noches extra')} ({extraNights} {extraNights === 1 ? tr('night', 'noc', 'nuit', 'noche') : tr('nights', 'noce', 'nuits', 'noches')}):</span>
                     <span>+{formatPrice(extraNightsTotal)}</span>
                   </div>
                 )}
@@ -833,6 +854,11 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                     </span>
                   </div>
                 )}
+
+                <div className="pt-2.5 border-t border-white/10 flex items-center justify-between text-white font-bold">
+                  <span>{tr('Estimated Total:', 'Szacowany Koszt Całkowity:', 'Total Estimé :', 'Total Estimado:')}</span>
+                  <span>{formatPrice(grandTotal)}</span>
+                </div>
               </div>
 
               {/* Guarantee Strip */}

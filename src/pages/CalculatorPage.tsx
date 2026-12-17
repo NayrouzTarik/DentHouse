@@ -96,8 +96,8 @@ export const CalculatorPage: React.FC<CalculatorPageProps> = ({
             <Link to="/treatments#emax-veneers" className="text-[#0284C7] font-semibold hover:underline">
               E.max Veneers
             </Link>{' '}
-            (starting from {formatFromMap(EMAX_PACKAGES[0].totalPrices)} treatment-only or from{' '}
-            {formatFromMap(EMAX_PACKAGES[1].totalPrices)} with a 4-night luxury stay), your clinical fee covers bespoke smile design, shade matching, and high-grade aesthetic materials.
+            (starting from {formatFromMap(EMAX_PACKAGES[0].totalPrices)} for treatment only, or from{' '}
+            {formatFromMap(EMAX_PACKAGES[1].totalPrices)} for the full all-inclusive package with a 4-night luxury stay &amp; VIP transfers), your clinical fee covers bespoke smile design, shade matching, and high-grade aesthetic materials.
           </p>
           <p>
             Patients travelling with a partner or friends unlock automatic group savings: our <strong>Solo packages</strong> include a private central Marrakech suite and round-trip Mercedes airport and clinic chauffeur transfers, while <strong>Duo packages (2 patients)</strong> apply an instant <strong>15% discount</strong> on treatment fees and <strong>Trio packages (3 patients)</strong> apply a <strong>20% group discount</strong> alongside shared multi-room accommodation. Flights from Europe, the UK, the USA, and international hubs are booked independently to let you pick the best fares.

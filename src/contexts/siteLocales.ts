@@ -14,7 +14,7 @@ const FAQS_LOCALIZED: Record<Exclude<LanguageCode, 'en'>, FaqItem[]> = {
     },
     {
       q: 'Czy szlifujecie zdrowe zęby przed bondingiem lub licówkami?',
-      a: 'Nigdy. Chronimy zdrowe szkliwo: nasz Direct Composite Bonding nie wymaga żadnego wiercenia ani szlifowania zdrowego szkliwa, a w przypadku ręcznie wykonanych licówek E.max stosujemy minimalną, konserwatywną preparację (zwykle 0,2–0,3 mm w obrębie szkliwa), aby chronić żywotność zęba.'
+      a: 'Zakres przygotowania zęba zależy od wybranego zabiegu. Direct Composite Bonding wymaga zero wiercenia i zero szlifowania zdrowego szkliwa — kompozyt estetyczny nakładany jest addytywnie na ząb. Ręcznie wykonywane licówki porcelanowe E.max to inna procedura: wymagają minimalnej, konserwatywnej preparacji powierzchniowej (zwykle 0,2–0,3 mm wyłącznie w zewnętrznej warstwie szkliwa, nigdy agresywnego szlifowania), aby licówka przylegała idealnie i chroniła żywotność zęba.'
     },
     {
       q: 'Ile kosztuje pełny zestaw bondingu lub licówek E.max w Marrakeszu?',
@@ -58,7 +58,7 @@ const FAQS_LOCALIZED: Record<Exclude<LanguageCode, 'en'>, FaqItem[]> = {
     },
     {
       q: 'Dlaczego pacjenci z Wielkiej Brytanii, Europy i USA wybierają Marrakesz zamiast „tureckich zębów”?',
-      a: 'W przeciwieństwie do masowych klinik w Turcji, które agresywnie szlifują zdrowe zęby, Dent House Marrakech specjalizuje się w nieinwazyjnym bondingu bez wiercenia oraz ręcznie tworzonych licówkach porcelanowych E.max chroniących naturalne szkliwo — zaledwie 3–4 godziny lotu z Londynu i głównych stolic Europy (z wygodnymi połączeniami z Ameryki Północnej).'
+      a: 'W przeciwieństwie do masowych klinik w Turcji, które agresywnie szlifują zdrowe zęby pod korony, Dent House Marrakech wyraźnie rozróżnia bezpieczne opcje: Direct Composite Bonding odbywa się bez żadnego wiercenia szkliwa, a ręcznie wykonywane licówki porcelanowe E.max wymagają jedynie minimalnej preparacji powierzchniowej (zwykle 0,2–0,3 mm w obrębie szkliwa) — zaledwie 3–4 godziny lotu z Londynu i stolic Europy (z wygodnymi połączeniami z Ameryki Północnej).'
     },
     {
       q: 'Ile oszczędzam na bondingu i licówkach w porównaniu z cenami w Wielkiej Brytanii (£), Europie (€) i USA ($)?',
@@ -72,7 +72,7 @@ const FAQS_LOCALIZED: Record<Exclude<LanguageCode, 'en'>, FaqItem[]> = {
     },
     {
       q: 'Taillez-vous les dents saines pour les facettes ou le bonding ?',
-      a: 'Jamais. Nous protégeons l’émail sain : le Composite Bonding Direct ne nécessite aucun fraisage de l’émail, et nos facettes E.max artisanales utilisent une préparation minimale et conservatrice (0,2 à 0,3 mm dans l’émail uniquement) pour préserver la vitalité naturelle de vos dents.'
+      a: 'La préparation dépend du traitement choisi. Le Composite Bonding Direct ne nécessite aucun fraisage ni taillage de l’émail sain : la résine esthétique est sculptée de manière additive sur la dent. Les facettes en porcelaine E.max artisanales sont différentes : elles requièrent une préparation pelliculaire minimale et conservatrice (généralement 0,2 à 0,3 mm dans l’émail externe uniquement, jamais de meulage agressif), afin que la céramique s’ajuste parfaitement tout en préservant la vitalité dentaire.'
     },
     {
       q: 'Quel est le tarif d’un traitement complet Composite Bonding ou facettes E.max à Marrakech ?',
@@ -116,7 +116,7 @@ const FAQS_LOCALIZED: Record<Exclude<LanguageCode, 'en'>, FaqItem[]> = {
     },
     {
       q: 'Pourquoi les patients du Royaume-Uni, d’Europe et des États-Unis choisissent Marrakech plutôt que les « dents de Turquie » ?',
-      a: 'Contrairement aux cliniques à haut volume en Turquie qui meulent agressivement les dents saines, Dent House Marrakech se spécialise dans le Composite Bonding sans fraisage et les facettes E.max artisanales qui préservent l’émail naturel, à seulement 3–4 heures de vol de Londres et des grandes capitales européennes (avec des connexions faciles depuis l’Amérique du Nord).'
+      a: 'Contrairement aux cliniques à haut volume en Turquie qui meulent agressivement les dents saines pour poser des couronnes, Dent House Marrakech distingue deux protocoles conservateurs : le Composite Bonding Direct se fait sans aucun fraisage de l’émail, tandis que nos facettes en porcelaine E.max artisanales nécessitent uniquement une préparation minimale en surface (0,2 à 0,3 mm dans l’émail) — à 3–4 heures de vol de Londres et des capitales européennes (connexions faciles depuis l’Amérique du Nord).'
     },
     {
       q: 'Combien puis-je économiser sur le Bonding et les Facettes par rapport au Royaume-Uni (£), à l’Europe (€) et aux États-Unis ($) ?',
@@ -130,7 +130,7 @@ const FAQS_LOCALIZED: Record<Exclude<LanguageCode, 'en'>, FaqItem[]> = {
     },
     {
       q: '¿Talláis o desgastáis dientes sanos para carillas o bonding?',
-      a: 'Nunca. Protegemos el esmalte sano: nuestro Composite Bonding Directo no requiere ningún taladrado del esmalte, y las carillas de porcelana E.max utilizan una preparación mínima y conservadora (0,2–0,3 mm solo en esmalte) para proteger la vitalidad dental.'
+      a: 'La preparación dental depende del tratamiento elegido. El Composite Bonding Directo no requiere ningún taladrado ni desgaste del esmalte sano: la resina se esculpe de forma aditiva sobre el diente. Las carillas de porcelana E.max artesanales son un procedimiento distinto: requieren una preparación superficial mínima y conservadora (normalmente 0,2–0,3 mm solo en el esmalte externo, nunca tallados agresivos), para que cada lámina encaje con precisión protegiendo el nervio dental.'
     },
     {
       q: '¿Cuánto cuesta un juego completo de bonding o carillas E.max en Marrakech?',
@@ -174,7 +174,7 @@ const FAQS_LOCALIZED: Record<Exclude<LanguageCode, 'en'>, FaqItem[]> = {
     },
     {
       q: '¿Por qué los pacientes de Reino Unido, Europa y EE. UU. eligen Marrakech frente a los “dientes de Turquía”?',
-      a: 'A diferencia de clínicas de alto volumen en Turquía que desgastan agresivamente dientes sanos, Dent House Marrakech se especializa en Composite Bonding sin tallado y carillas de porcelana E.max artesanales que protegen el esmalte natural, a solo 3–4 horas de vuelo desde Londres y las principales capitales europeas (con cómodas conexiones desde Norteamérica).'
+      a: 'A diferencia de clínicas de alto volumen en Turquía que desgastan agresivamente los dientes para colocar coronas, Dent House Marrakech diferencia dos opciones conservadoras: el Composite Bonding Directo no requiere ningún taladrado del esmalte, mientras que nuestras carillas de porcelana E.max artesanales solo necesitan una preparación mínima en superficie (0,2–0,3 mm en esmalte), a solo 3–4 horas de vuelo desde Londres y las principales capitales europeas (con cómodas conexiones desde Norteamérica).'
     },
     {
       q: '¿Cuánto ahorro en Composite Bonding y Carillas frente a precios en Reino Unido (£), Europa (€) y EE. UU. ($)?',

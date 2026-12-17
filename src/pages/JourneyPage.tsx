@@ -189,11 +189,6 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
                     <div className="text-xs font-semibold text-[#0284C7] mt-0.5">{item.subtitle}</div>
                     <p className="text-xs text-slate-600 mt-2 leading-relaxed">{item.desc}</p>
                   </div>
-
-                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-[11px] text-emerald-700 font-semibold">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>{tr('Included in every package', 'Zawarte w każdym pełnym pakiecie', 'Inclus dans chaque forfait séjour', 'Incluido en cada paquete')}</span>
-                  </div>
                 </div>
               );
             })}
