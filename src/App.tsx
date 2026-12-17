@@ -4,7 +4,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { ScrollToTop } from './components/ScrollToTop';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -30,8 +30,16 @@ import { FaqPage } from './pages/FaqPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { ThankYouPage } from './pages/ThankYouPage';
 import { ConsultationPage } from './pages/ConsultationPage';
+import { ShareReviewPage } from './pages/ShareReviewPage';
+import { ClinicInboxPage } from './pages/ClinicInboxPage';
 
 export function AppContent() {
+  const location = useLocation();
+  const isInternalStandalone =
+    location.pathname === '/share-review' ||
+    location.pathname === '/share-review/' ||
+    location.pathname === '/clinic-inbox' ||
+    location.pathname === '/clinic-inbox/';
   const [consultationModalOpen, setConsultationModalOpen] = useState(false);
   const [selectedPlanDetails, setSelectedPlanDetails] = useState<any>(null);
   const [activeTreatmentForCalculator, setActiveTreatmentForCalculator] = useState<string>('veneers');
@@ -71,8 +79,8 @@ export function AppContent() {
           <ScrollToTop />
           <EnquiryTrackingProvider>
         <div className="min-h-screen overflow-x-clip bg-white text-slate-800 flex flex-col font-sans selection:bg-sky-100 selection:text-sky-900">
-          {/* Navigation Bar */}
-          <Navbar onOpenConsultation={handleOpenConsultation} />
+          {/* Navigation Bar (hidden on private standalone internal pages) */}
+          {!isInternalStandalone && <Navbar onOpenConsultation={handleOpenConsultation} />}
 
         {/* Dynamic Route Pages */}
         <main className="flex-1">
@@ -149,13 +157,16 @@ export function AppContent() {
               path="/confirmation"
               element={<ThankYouPage onOpenConsultation={handleOpenConsultation} />}
             />
+            {/* Private Internal Review Share & Copy Inbox (Unlisted, noindex) */}
+            <Route path="/share-review" element={<ShareReviewPage />} />
+            <Route path="/clinic-inbox" element={<ClinicInboxPage />} />
             {/* Fallback to Home */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
 
         {/* Global Footer */}
-        <Footer onOpenConsultation={handleOpenConsultation} />
+        {!isInternalStandalone && <Footer onOpenConsultation={handleOpenConsultation} />}
 
         {/* Consultation & Smile Review Modal */}
         <ConsultationModal
@@ -165,23 +176,25 @@ export function AppContent() {
         />
 
         {/* Cookie Consent Banner (Google Consent Mode v2) */}
-        <CookieConsentBanner />
+        {!isInternalStandalone && <CookieConsentBanner />}
 
         {/* Floating Quick WhatsApp Action */}
-        <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40">
-          <a
-            href={getWhatsAppUrl("Hello, I would like to request a free consultation at Dent House Marrakech.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 p-3.5 sm:px-4 sm:py-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold rounded-full shadow-xl hover:shadow-2xl transition-all cursor-pointer active:scale-95 group"
-            aria-label="Chat with Concierge on WhatsApp"
-          >
-            <MessageCircle className="w-5 h-5 fill-white/20 shrink-0" />
-            <span className="hidden sm:inline text-xs sm:text-sm font-bold pr-1">
-              {`Chat on WhatsApp`}
-            </span>
-          </a>
-        </div>
+        {!isInternalStandalone && (
+          <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40">
+            <a
+              href={getWhatsAppUrl("Hello, I would like to request a free consultation at Dent House Marrakech.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 p-3.5 sm:px-4 sm:py-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold rounded-full shadow-xl hover:shadow-2xl transition-all cursor-pointer active:scale-95 group"
+              aria-label="Chat with Concierge on WhatsApp"
+            >
+              <MessageCircle className="w-5 h-5 fill-white/20 shrink-0" />
+              <span className="hidden sm:inline text-xs sm:text-sm font-bold pr-1">
+                {`Chat on WhatsApp`}
+              </span>
+            </a>
+          </div>
+        )}
       </div>
       </EnquiryTrackingProvider>
         </ImageProtectionProvider>

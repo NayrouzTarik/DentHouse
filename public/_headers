@@ -18,3 +18,11 @@
 # Allow clinic/result images to refresh promptly when updated
 /images/*
   Cache-Control: public, max-age=86400, must-revalidate
+
+# Keep private internal review share & clinic inbox unlisted from search engines
+/share-review
+  X-Robots-Tag: noindex, nofollow
+
+/clinic-inbox
+  X-Robots-Tag: noindex, nofollow
+

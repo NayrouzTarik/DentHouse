@@ -15,6 +15,10 @@ export const GOOGLE_SHEET_LEAD_WEBHOOK_URL =
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_LEAD_FORM_WEBHOOK_URL) ||
   'https://script.google.com/macros/s/AKfycbyRVZ7ZqpVOd47xQG01jTio6Yo-sSZT2InfbfRW5KNxds81Ai-gMvOR0bCMaNYhOv0l/exec';
 
+export const GOOGLE_SHEET_REVIEWS_WEBHOOK_URL =
+  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_REVIEWS_WEBHOOK_URL) ||
+  'https://script.google.com/macros/s/AKfycbypJ2Lygkr74CvZYtRd20mTwnJ5EiaYtoyQYJUZaYPV3MWMzrHCEYkP3uSlmXbIP5C0/exec';
+
 export const getWhatsAppUrl = (message: string = DEFAULT_CONSULTATION_MESSAGE) =>
   `https://wa.me/${CLINIC_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 

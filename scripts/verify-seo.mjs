@@ -21,6 +21,8 @@ const noindex = [
   'dist/conversion.html',
   'dist/whatsapp-conversion.html',
   'dist/confirmation.html',
+  'dist/share-review.html',
+  'dist/clinic-inbox.html',
 ];
 
 const seenTitles = new Set();

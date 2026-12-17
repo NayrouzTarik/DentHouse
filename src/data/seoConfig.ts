@@ -28,6 +28,8 @@ export const NOINDEX_ROUTES = [
   '/conversion',
   '/whatsapp-conversion',
   '/confirmation',
+  '/share-review',
+  '/clinic-inbox',
 ] as const;
 
 export interface RouteSEOConfig {
@@ -452,6 +454,32 @@ export const SEO_ROUTES: Record<string, RouteSEOConfig> = {
       '@type': 'WebPage',
       name: 'Thank You | Dent House Marrakech',
       url: `${SITE_URL}/thank-you`,
+    },
+  },
+  '/share-review': {
+    path: '/share-review',
+    title: 'Share Your Smile Experience | Dent House Marrakech',
+    description: 'Private patient experience and review submission form for Dent House Marrakech.',
+    canonicalUrl: `${SITE_URL}/share-review`,
+    robots: 'noindex, nofollow',
+    schemaData: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Share Your Smile Experience | Dent House Marrakech',
+      url: `${SITE_URL}/share-review`,
+    },
+  },
+  '/clinic-inbox': {
+    path: '/clinic-inbox',
+    title: 'Private Clinic Reviews Inbox | Dent House Marrakech',
+    description: 'Internal clinic review inbox.',
+    canonicalUrl: `${SITE_URL}/clinic-inbox`,
+    robots: 'noindex, nofollow',
+    schemaData: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Private Clinic Reviews Inbox | Dent House Marrakech',
+      url: `${SITE_URL}/clinic-inbox`,
     },
   },
 };
