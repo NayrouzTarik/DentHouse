@@ -14,7 +14,6 @@ interface PackagesPageProps {
 export const PackagesPage: React.FC<PackagesPageProps> = () => {
   const [selectedTreatment, setSelectedTreatment] = useState<'bonding' | 'veneers'>('bonding');
   const [tierFilter, setTierFilter] = useState<'all' | 'with_stay' | 'treatment_only'>('all');
-  const { currency, setCurrency } = useCurrency();
   const { t, tr } = useLanguage();
 
   const isBonding = selectedTreatment === 'bonding';
@@ -41,29 +40,6 @@ export const PackagesPage: React.FC<PackagesPageProps> = () => {
         <p className="mt-3 text-base text-slate-600 max-w-2xl mx-auto">
           {t('packages.subtitle')}
         </p>
-
-        {/* Prominent Currency Switcher Bar */}
-        <div className="mt-6 flex justify-center">
-          <div className="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 p-2 rounded-2xl bg-sky-50/80 border border-sky-200/80 shadow-xs">
-            <span className="text-xs sm:text-[13px] font-bold text-slate-700 px-2">
-              {tr('Select Currency:', 'Wybierz walutę:', 'Choisir la devise :', 'Elegir moneda:')}
-            </span>
-            {CURRENCIES.map((c) => (
-              <button
-                key={c.code}
-                type="button"
-                onClick={() => setCurrency(c.code)}
-                className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                  currency === c.code
-                    ? 'bg-[#0284C7] text-white shadow-sm'
-                    : 'bg-white text-slate-700 border border-slate-200 hover:border-[#0284C7] hover:text-[#0284C7]'
-                }`}
-              >
-                {c.shortLabel}
-              </button>
-            ))}
-          </div>
-        </div>
 
         {/* Treatment Tab Switcher */}
         <div className="mt-6 inline-flex p-1.5 rounded-2xl bg-slate-100 border border-slate-200/80 max-w-lg w-full">

@@ -264,53 +264,6 @@ export const Navbar: React.FC<NavbarProps> = () => {
       {/* Mobile / Tablet Drawer */}
       {mobileMenuOpen && (
         <div className="xl:hidden border-t border-slate-100 bg-white px-4 sm:px-5 pt-4 pb-6 shadow-xl max-h-[calc(100vh-4.5rem)] overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-200">
-          {/* Quick Language & Currency Pills */}
-          <div className="pb-4 mb-3 border-b border-slate-100 space-y-3">
-            <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">
-                Currency
-              </span>
-              <div className="grid grid-cols-4 gap-1.5">
-                {CURRENCIES.map((c) => (
-                  <button
-                    key={c.code}
-                    type="button"
-                    onClick={() => setCurrency(c.code)}
-                    className={`py-1.5 px-2 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
-                      currency === c.code
-                        ? 'bg-[#0284C7] text-white border-[#0284C7]'
-                        : 'bg-slate-50 text-slate-700 border-slate-200'
-                    }`}
-                  >
-                    {c.shortLabel}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">
-                Language
-              </span>
-              <div className="grid grid-cols-4 gap-1.5">
-                {LANGUAGES.map((l) => (
-                  <button
-                    key={l.code}
-                    type="button"
-                    onClick={() => setLang(l.code)}
-                    className={`py-1.5 px-2 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
-                      lang === l.code
-                        ? 'bg-slate-900 text-white border-slate-900'
-                        : 'bg-slate-50 text-slate-700 border-slate-200'
-                    }`}
-                  >
-                    {l.shortLabel}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
           <nav className="flex flex-col space-y-1.5">
             {navLinks.map((link) => (
               <NavLink
