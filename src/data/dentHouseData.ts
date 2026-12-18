@@ -974,22 +974,22 @@ export type GoogleReview = PatientReview;
 export const PATIENT_REVIEWS: PatientReview[] = [
   {
     id: 'rev-1',
-    authorName: 'Charlotte D.',
-    authorInitials: 'CD',
+    authorName: 'Kenedi',
+    authorInitials: 'K',
     avatarBg: '#0284C7',
     rating: 5,
-    timeAgo: 'Recent patient',
-    location: 'London, UK',
-    treatment: 'Composite Bonding (20 Teeth)',
+    timeAgo: '17 Dec 2026',
+    location: 'Wales, UK',
+    treatment: 'Composite Bonding',
     treatmentType: 'bonding',
-    reviewText: "I spent months going back and forth about whether to travel for dental work. Private quotes in London were coming in around £6,500 to £7,000, which just wasn't feasible for me. What settled my nerves was being able to message the Dent House team directly on WhatsApp and send through videos of my teeth before committing to anything.\n\nThe clinic is very calm and clean. Aymane picked me up at the airport on the Friday, and the bonding itself was done across two sessions on Friday and Saturday. I was mainly worried about ending up with that blinding, blocky white look, but the dentist took time shaping each tooth so they still look like real teeth, just neat and even. Flew back Sunday with the aftercare kit and care instructions. Really pleased with how straightforward the whole trip was.",
+    reviewText: "Absolutely amazing experience from start to finish! The team were incredibly helpful, welcoming and professional throughout. They went above and beyond to make sure everything was exactly how I wanted it, changing anything I asked without hesitation and even doing extra things I hadn’t expected. They also stayed late at night to make sure I was completely happy with the final result, which really shows their dedication and commitment to their customers.\n\nI honestly couldn’t fault the service. The attention to detail, patience and willingness to go the extra mile made the whole experience so much better. I’m extremely happy with my teeth and would highly recommend them to anyone considering getting their teeth done. Thank you so much for everything",
     clinicResponse: {
       date: 'Clinical Follow-up',
-      text: "Thank you for sharing your experience, Charlotte. We're glad the video consultations helped put your mind at ease before travelling, and that you're happy with the natural finish. Please feel free to message our clinical team on WhatsApp if you have any questions during your aftercare."
+      text: "Thank you so much for your kind words, Kenedi. It was a real pleasure welcoming you from Wales and taking the extra time needed to fine-tune every detail of your composite bonding until everything felt completely right. We're thrilled you love your smile—please message our team on WhatsApp anytime if you need anything during your aftercare."
     },
     ownerResponse: {
       date: 'Clinical Follow-up',
-      text: "Thank you for sharing your experience, Charlotte. We're glad the video consultations helped put your mind at ease before travelling, and that you're happy with the natural finish. Please feel free to message our clinical team on WhatsApp if you have any questions during your aftercare."
+      text: "Thank you so much for your kind words, Kenedi. It was a real pleasure welcoming you from Wales and taking the extra time needed to fine-tune every detail of your composite bonding until everything felt completely right. We're thrilled you love your smile—please message our team on WhatsApp anytime if you need anything during your aftercare."
     }
   },
   {
