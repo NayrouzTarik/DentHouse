@@ -86,24 +86,24 @@ export const SeasonalTopBanner: React.FC = () => {
 
       {/* Draped Evergreen Garland Cable + Glowing Fairy Lights */}
       <svg
-        viewBox="0 0 1200 26"
+        viewBox="0 0 1200 22"
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 w-full h-5 opacity-95"
+        className="pointer-events-none absolute inset-x-0 top-0 w-full h-4 opacity-90"
       >
         <path
-          d="M0,4 Q90,21 190,6 T390,7 T590,6 T790,7 T990,6 T1200,4"
+          d="M0,3 Q90,17 190,4 T390,5 T590,4 T790,5 T990,4 T1200,3"
           fill="none"
-          stroke="rgba(253, 230, 138, 0.38)"
-          strokeWidth="1.2"
+          stroke="rgba(253, 230, 138, 0.36)"
+          strokeWidth="1.1"
         />
       </svg>
 
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-5">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-4">
         {FAIRY_LIGHTS.map((bulb, idx) => (
           <span
             key={idx}
-            style={{ left: `${bulb.x}%`, top: `${bulb.y}px` }}
+            style={{ left: `${bulb.x}%`, top: `${Math.max(3, bulb.y - 3)}px` }}
             className={`absolute w-1.5 h-1.5 rounded-full ${bulb.color} ${bulb.glow} ${
               bulb.delay === 'a' ? 'dh-twinkle-a' : 'dh-twinkle-b'
             }`}
@@ -136,14 +136,14 @@ export const SeasonalTopBanner: React.FC = () => {
       />
 
       {/* Tight Centered Content Container (zero empty void between Elf, Offer, and Santa Sleigh) */}
-      <div className="relative z-10 max-w-5xl mx-auto px-2.5 sm:px-5 h-[50px] sm:h-[58px] flex items-center justify-between gap-2 sm:gap-4">
+      <div className="relative z-10 max-w-5xl mx-auto px-2.5 sm:px-5 h-[40px] sm:h-[44px] flex items-center justify-between gap-2 sm:gap-4">
         {/* LEFT CHARACTER: Elf on subtle snow mound */}
         <div className="flex items-end shrink-0 h-full pb-0.5 relative">
           {topBanner.elfImageSrc && (
             <div className="relative flex items-end">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-1 -left-2 -right-2 h-3 rounded-full bg-white/30 blur-[5px]"
+                className="pointer-events-none absolute -bottom-1 -left-2 -right-2 h-2.5 rounded-full bg-white/30 blur-[4px]"
               />
               <img
                 src={topBanner.elfImageSrc}
@@ -151,7 +151,7 @@ export const SeasonalTopBanner: React.FC = () => {
                 width={468}
                 height={655}
                 draggable={false}
-                className="relative h-10 sm:h-[50px] w-auto object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] group-hover:scale-105 transition-transform duration-300"
+                className="relative h-8 sm:h-10 w-auto object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] group-hover:scale-105 transition-transform duration-300"
               />
             </div>
           )}
@@ -159,23 +159,23 @@ export const SeasonalTopBanner: React.FC = () => {
 
         {/* CENTER: Lively 2026 Typography + Frosted Date Pill + Animated Shimmer CTA */}
         <div className="flex-1 min-w-0 flex items-center justify-center gap-2 sm:gap-3 overflow-hidden font-sans">
-          <span className="hidden lg:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-300/15 border border-amber-300/35 text-amber-200 text-[10px] font-bold tracking-[0.16em] uppercase whitespace-nowrap shrink-0">
-            <Sparkles className="w-3 h-3 text-amber-300" />
+          <span className="hidden lg:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-300/15 border border-amber-300/35 text-amber-200 text-[9.5px] font-bold tracking-[0.15em] uppercase whitespace-nowrap shrink-0">
+            <Sparkles className="w-2.5 h-2.5 text-amber-300" />
             <span>{topBanner.highlight}</span>
           </span>
 
-          <span className="truncate text-[12px] sm:text-sm font-semibold text-white tracking-[-0.01em] drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)]">
+          <span className="truncate text-[11.5px] sm:text-[13px] font-semibold text-white tracking-[-0.01em] drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)]">
             {topBanner.message}
           </span>
 
           {topBanner.dateRange && (
-            <span className="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 text-sky-100 text-[11px] font-medium whitespace-nowrap backdrop-blur-xs">
+            <span className="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 text-sky-100 text-[10.5px] font-medium whitespace-nowrap backdrop-blur-xs">
               {topBanner.dateRange}
             </span>
           )}
 
           {/* 2026 Electric Sky-Blue Shimmer CTA Pill (matches Dent House brand + lively sheen) */}
-          <span className="relative overflow-hidden inline-flex items-center gap-1 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-gradient-to-r from-[#0284C7] via-[#0ea5e9] to-[#0284C7] border border-sky-300/60 text-white text-[10.5px] sm:text-xs font-bold tracking-tight whitespace-nowrap shrink-0 shadow-[0_0_16px_rgba(14,165,233,0.45)] group-hover:brightness-110 transition-all">
+          <span className="relative overflow-hidden inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-gradient-to-r from-[#0284C7] via-[#0ea5e9] to-[#0284C7] border border-sky-300/60 text-white text-[10px] sm:text-[11px] font-bold tracking-tight whitespace-nowrap shrink-0 shadow-[0_0_14px_rgba(14,165,233,0.45)] group-hover:brightness-110 transition-all">
             <span
               aria-hidden="true"
               className="dh-shimmer-sweep pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent"
@@ -219,7 +219,7 @@ export const SeasonalTopBanner: React.FC = () => {
                 width={920}
                 height={953}
                 draggable={false}
-                className="dh-sleigh-float relative h-11 sm:h-[52px] w-auto object-contain drop-shadow-[0_2px_10px_rgba(253,224,71,0.35)]"
+                className="dh-sleigh-float relative h-9 sm:h-[42px] w-auto object-contain drop-shadow-[0_2px_10px_rgba(253,224,71,0.35)]"
               />
             </div>
           )}
