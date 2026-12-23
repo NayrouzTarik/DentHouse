@@ -4,6 +4,7 @@ import { EMAX_PACKAGES, BONDING_PACKAGES, SmilePackage, getWhatsAppUrl } from '.
 import { SEOHead } from '../components/SEOHead';
 import { useCurrency, CURRENCIES } from '../contexts/CurrencyContext';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useSeasonalTheme } from '../config/seasonalTheme';
 import { getTranslatedPackageSummary } from '../contexts/siteLocales';
 import { Check, Sliders, MessageCircle, ArrowRight, Sparkles, Clock, Hotel, Car, Users, User } from 'lucide-react';
 
@@ -302,6 +303,7 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
   const isBonding = pkg.treatmentId === 'bonding';
   const { currency, setCurrency, formatFromMap, formatPrice } = useCurrency();
   const { lang, t, tr } = useLanguage();
+  const seasonal = useSeasonalTheme();
   const loc = getTranslatedPackageSummary(lang, pkg);
 
   const treatmentParam = isBonding
@@ -316,19 +318,28 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
     <div
       className={`rounded-2xl border transition-all flex flex-col justify-between p-6 ${
         isStay
-          ? 'border-sky-200 bg-white shadow-xs hover:shadow-md ring-1 ring-sky-100'
+          ? seasonal.packages.showHolidayHighlight
+            ? 'border-sky-300 bg-white shadow-sm hover:shadow-md ring-1 ring-amber-300/60'
+            : 'border-sky-200 bg-white shadow-xs hover:shadow-md ring-1 ring-sky-100'
           : 'border-slate-200 bg-white shadow-xs hover:shadow-md'
       }`}
     >
       <div>
         <div className="flex items-center justify-between gap-2">
-          <span
-            className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md ${
-              isStay ? 'text-[#0284C7] bg-sky-50' : 'text-slate-600 bg-slate-100'
-            }`}
-          >
-            {loc.badge}
-          </span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span
+              className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md ${
+                isStay ? 'text-[#0284C7] bg-sky-50' : 'text-slate-600 bg-slate-100'
+              }`}
+            >
+              {loc.badge}
+            </span>
+            {isStay && seasonal.packages.showHolidayHighlight && seasonal.packages.holidayTag && (
+              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md bg-amber-50 text-amber-800 border border-amber-200/80">
+                ★ {seasonal.packages.holidayTag}
+              </span>
+            )}
+          </div>
           <span className="text-[11px] font-medium text-slate-500">
             {pkg.partyType === 'solo'
               ? tr('1 Person', '1 Osoba', '1 Personne', '1 Persona')
@@ -423,6 +434,11 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
               <span className="font-semibold text-slate-800">
                 {loc.upgradeNote}
               </span>
+              {seasonal.packages.showHolidayHighlight && seasonal.packages.holidayBonusText && (
+                <span className="block mt-1 text-[11px] font-medium text-amber-800">
+                  {seasonal.packages.holidayBonusText}
+                </span>
+              )}
             </div>
           </div>
         ) : (

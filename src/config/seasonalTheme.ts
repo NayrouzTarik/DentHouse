@@ -1,0 +1,132 @@
+import { useEffect, useState } from 'react';
+
+export type SeasonalThemeId = 'default' | 'christmas';
+
+/**
+ * SINGLE MASTER SWITCH:
+ * - 'default'   -> Normal year-round Dent House Marrakech website (100% original assets & layout)
+ * - 'christmas' -> Activates the seasonal Christmas layer on top without touching original files
+ */
+export const ACTIVE_SEASONAL_THEME: SeasonalThemeId = 'default';
+
+export interface SeasonalThemeConfig {
+  id: SeasonalThemeId;
+  topBanner: {
+    enabled: boolean;
+    badge?: string;
+    message: string;
+    highlight: string;
+    ctaLabel: string;
+    whatsappMessage: string;
+  };
+  hero: {
+    imageSrc: string;
+    imageAlt: string;
+    imageClassName: string;
+    eyebrowTag?: string;
+    overlayClassName?: string;
+  };
+  journey: {
+    step1Image: string;
+    step2Image: string;
+    step3Image: string;
+  };
+  packages: {
+    showHolidayHighlight: boolean;
+    holidayTag?: string;
+    holidayBonusText?: string;
+  };
+}
+
+const DEFAULT_THEME_CONFIG: SeasonalThemeConfig = {
+  id: 'default',
+  topBanner: {
+    enabled: false,
+    message: '',
+    highlight: '',
+    ctaLabel: '',
+    whatsappMessage: '',
+  },
+  hero: {
+    imageSrc: '/images/cabinet/background_website.webp',
+    imageAlt: 'Dent House Marrakech cosmetic dentistry clinic suite in Morocco',
+    imageClassName:
+      'w-full h-full object-cover object-[28%_8%] lg:object-[center_8%] blur-[1.2px] scale-[1.015] pointer-events-none select-none',
+  },
+  journey: {
+    step1Image: '/images/cabinet/vip_airport_welcome.webp',
+    step2Image: '/images/cabinet/smile_design_luxury_stay.webp',
+    step3Image: '/images/cabinet/final_reveal_return.webp',
+  },
+  packages: {
+    showHolidayHighlight: false,
+  },
+};
+
+/**
+ * Seasonal Christmas configuration layered on top of defaults.
+ * Replace imageSrc paths inside /images/christmas/ once your custom Christmas artwork is ready.
+ */
+const CHRISTMAS_THEME_CONFIG: SeasonalThemeConfig = {
+  id: 'christmas',
+  topBanner: {
+    enabled: true,
+    badge: 'CHRISTMAS 2026',
+    message: 'Christmas in Marrakech:',
+    highlight: 'Complimentary Luxury Night Upgrade + Priority Digital Smile Design',
+    ctaLabel: 'Claim Holiday Offer',
+    whatsappMessage:
+      'Hello, I would like to enquire about the Christmas in Marrakech Smile Offer and tailored quote.',
+  },
+  hero: {
+    // Swap to '/images/christmas/hero-christmas.webp' once your custom hero image is added
+    imageSrc: '/images/cabinet/background_website.webp',
+    imageAlt: 'Dent House Marrakech festive cosmetic dentistry clinic suite for Christmas',
+    imageClassName:
+      'w-full h-full object-cover object-[28%_8%] lg:object-[center_8%] pointer-events-none select-none',
+    eyebrowTag: 'CHRISTMAS EDITION · MARRAKECH',
+    overlayClassName:
+      'bg-gradient-to-t from-slate-950/80 via-slate-950/35 to-slate-950/55',
+  },
+  journey: {
+    // Optional: replace any step with '/images/christmas/...' or keep original assets automatically
+    step1Image: DEFAULT_THEME_CONFIG.journey.step1Image,
+    step2Image: DEFAULT_THEME_CONFIG.journey.step2Image,
+    step3Image: DEFAULT_THEME_CONFIG.journey.step3Image,
+  },
+  packages: {
+    showHolidayHighlight: true,
+    holidayTag: 'Holiday Privilege',
+    holidayBonusText: 'Complimentary festive hospitality upgrade on bookings confirmed for this season.',
+  },
+};
+
+export const SEASONAL_THEME_MAP: Record<SeasonalThemeId, SeasonalThemeConfig> = {
+  default: DEFAULT_THEME_CONFIG,
+  christmas: CHRISTMAS_THEME_CONFIG,
+};
+
+/**
+ * SSR-safe hook returning the active seasonal theme config.
+ * Supports optional client-side URL preview (?preview_theme=christmas or ?preview_theme=default)
+ * after mount without causing SSR hydration mismatches.
+ */
+export function useSeasonalTheme(): SeasonalThemeConfig {
+  const [themeId, setThemeId] = useState<SeasonalThemeId>(ACTIVE_SEASONAL_THEME);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      const param = new URLSearchParams(window.location.search).get('preview_theme');
+      if (param === 'christmas' || param === 'default') {
+        setThemeId(param);
+      } else {
+        setThemeId(ACTIVE_SEASONAL_THEME);
+      }
+    } catch {
+      setThemeId(ACTIVE_SEASONAL_THEME);
+    }
+  }, []);
+
+  return SEASONAL_THEME_MAP[themeId] || DEFAULT_THEME_CONFIG;
+}

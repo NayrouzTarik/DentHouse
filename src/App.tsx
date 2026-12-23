@@ -7,6 +7,7 @@ import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { ScrollToTop } from './components/ScrollToTop';
 import { Navbar } from './components/Navbar';
+import { SeasonalTopBanner } from './components/seasonal/SeasonalTopBanner';
 import { Footer } from './components/Footer';
 import { ConsultationModal } from './components/ConsultationModal';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
@@ -79,7 +80,8 @@ export function AppContent() {
           <ScrollToTop />
           <EnquiryTrackingProvider>
         <div className="min-h-screen overflow-x-clip bg-white text-slate-800 flex flex-col font-sans selection:bg-sky-100 selection:text-sky-900">
-          {/* Navigation Bar (hidden on private standalone internal pages) */}
+          {/* Seasonal Top Banner + Navigation Bar (hidden on private standalone internal pages) */}
+          {!isInternalStandalone && <SeasonalTopBanner />}
           {!isInternalStandalone && <Navbar onOpenConsultation={handleOpenConsultation} />}
 
         {/* Dynamic Route Pages */}

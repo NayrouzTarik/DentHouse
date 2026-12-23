@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { MessageCircle, ArrowRight } from 'lucide-react';
 import { getWhatsAppUrl } from '../data/dentHouseData';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useSeasonalTheme } from '../config/seasonalTheme';
 
 interface HeroProps {
   onOpenConsultation?: () => void;
@@ -11,31 +12,42 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = () => {
   const { t } = useLanguage();
+  const seasonal = useSeasonalTheme();
 
   return (
     <section className="relative overflow-hidden min-h-[480px] sm:min-h-[540px] lg:min-h-[580px] flex items-center justify-center py-16 sm:py-20 lg:py-24">
-      {/* Background Clinic Image - Using the New Cabinet Picture */}
+      {/* Background Clinic Image - Falls back to original cabinet image when seasonal mode is 'default' */}
       <div className="protected-media absolute inset-0 z-0 select-none" onContextMenu={(e) => e.preventDefault()}>
         <img
-          src="/images/cabinet/background_website.webp"
-          alt="Dent House Marrakech cosmetic dentistry clinic suite in Morocco"
+          src={seasonal.hero.imageSrc}
+          alt={seasonal.hero.imageAlt}
           width={1720}
           height={968}
           draggable={false}
-          className="w-full h-full object-cover object-[28%_8%] lg:object-[center_8%] blur-[1.2px] scale-[1.015] pointer-events-none select-none"
+          className={seasonal.hero.imageClassName}
           loading="eager"
           decoding="async"
           fetchPriority="high"
         />
         {/* Balanced contrast overlay so the text stays crisp and readable */}
         <div className="absolute inset-0 bg-slate-950/50" />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-slate-950/60" />
+        <div
+          className={`absolute inset-0 ${
+            seasonal.hero.overlayClassName ||
+            'bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-slate-950/60'
+          }`}
+        />
       </div>
 
       {/* Centered Hero Content with Original Typography */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         <p className="text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase text-sky-300 font-sans mb-2.5">
           {t('hero.eyebrow')}
+          {seasonal.hero.eyebrowTag && (
+            <span className="ml-2 inline-block px-2.5 py-0.5 rounded-full bg-amber-300/15 border border-amber-300/35 text-amber-200 text-[10px] sm:text-[11px] tracking-[0.16em] align-middle">
+              {seasonal.hero.eyebrowTag}
+            </span>
+          )}
         </p>
 
         {/* Primary Keyword-Rich H1 Headline */}

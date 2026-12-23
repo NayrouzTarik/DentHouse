@@ -6,6 +6,7 @@ import { ProtectedImage } from '../components/ProtectedImage';
 import { Check, ArrowRight, MessageCircle, Sparkles, Car, Plane } from 'lucide-react';
 import { getWhatsAppUrl } from '../data/dentHouseData';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useSeasonalTheme } from '../config/seasonalTheme';
 
 interface HomePageProps {
   onOpenConsultation: () => void;
@@ -13,6 +14,7 @@ interface HomePageProps {
 
 export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
   const { t, tr } = useLanguage();
+  const seasonal = useSeasonalTheme();
   const whyChooseUs = [
     {
       title: tr('Qualified Dental Professionals', 'Wykwalifikowani Lekarze Stomatolodzy', 'Chirurgiens-Dentistes Qualifiés', 'Odontólogos Especialistas Cualificados'),
@@ -313,7 +315,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
             <div className="rounded-2xl bg-white border border-slate-200/80 shadow-xs overflow-hidden flex flex-col">
               <div className="aspect-square w-full overflow-hidden bg-slate-100">
                 <ProtectedImage
-                  src="/images/cabinet/vip_airport_welcome.webp"
+                  src={seasonal.journey.step1Image}
                   alt="VIP private Mercedes-Benz V-Class chauffeur welcome at Marrakech Menara Airport"
                   width={2000}
                   height={2000}
@@ -340,7 +342,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
             <div className="rounded-2xl bg-white border border-slate-200/80 shadow-xs overflow-hidden flex flex-col">
               <div className="aspect-square w-full overflow-hidden bg-slate-100">
                 <ProtectedImage
-                  src="/images/cabinet/smile_design_luxury_stay.webp"
+                  src={seasonal.journey.step2Image}
                   alt="Luxury private Marrakech residence and city experiences between Dent House smile design appointments"
                   width={2000}
                   height={2000}
@@ -367,7 +369,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
             <div className="rounded-2xl bg-white border border-slate-200/80 shadow-xs overflow-hidden flex flex-col">
               <div className="aspect-square w-full overflow-hidden bg-slate-100">
                 <ProtectedImage
-                  src="/images/cabinet/final_reveal_return.webp"
+                  src={seasonal.journey.step3Image}
                   alt="Crafted ceramic materials, white shade matching, aftercare pack, and flight home from Marrakech"
                   width={2000}
                   height={2000}
