@@ -5,6 +5,7 @@ import { MessageCircle, Menu, X, ArrowUpRight, Globe, Coins, ChevronDown, Check 
 import { getWhatsAppUrl } from '../data/dentHouseData';
 import { useCurrency, CURRENCIES, CurrencyCode } from '../contexts/CurrencyContext';
 import { useLanguage, LANGUAGES, LanguageCode } from '../contexts/LanguageContext';
+import { useSeasonalTheme } from '../config/seasonalTheme';
 
 interface NavbarProps {
   onOpenConsultation?: () => void;
@@ -115,6 +116,8 @@ export const Navbar: React.FC<NavbarProps> = () => {
   const dropdownGroupRef = useRef<HTMLDivElement | null>(null);
   const { currency, setCurrency } = useCurrency();
   const { lang, setLang, t } = useLanguage();
+  const seasonal = useSeasonalTheme();
+  const isChristmas = seasonal.id === 'christmas';
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -240,13 +243,25 @@ export const Navbar: React.FC<NavbarProps> = () => {
               href={getWhatsAppUrl("Hello, I would like to request a free consultation at Dent House Marrakech.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 p-2 sm:px-3 min-[1480px]:px-4 sm:py-2 text-xs min-[1480px]:text-[13px] font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1] active:scale-[0.98] rounded-xl shadow-sm hover:shadow transition-all whitespace-nowrap cursor-pointer"
+              className="relative overflow-hidden inline-flex items-center gap-1.5 p-2 sm:px-3 min-[1480px]:px-4 sm:py-2 text-xs min-[1480px]:text-[13px] font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1] active:scale-[0.98] rounded-xl shadow-sm hover:shadow transition-all whitespace-nowrap cursor-pointer"
               aria-label={t('nav.freeConsultation')}
             >
-              <MessageCircle className="w-4 h-4 text-white shrink-0 fill-white/20" />
-              <span className="hidden min-[1480px]:inline">{t('nav.freeConsultation')}</span>
-              <span className="hidden sm:inline min-[1480px]:hidden">WhatsApp</span>
-              <ArrowUpRight className="w-3.5 h-3.5 opacity-80 shrink-0 hidden 2xl:inline" />
+              {isChristmas && (
+                <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+                  {/* Left side margin falling snow */}
+                  <span style={{ left: '2%', width: '3.5px', height: '3.5px', animationDuration: '2.5s', animationDelay: '0s' }} className="dh-btn-snow absolute top-0 rounded-full bg-white shadow-[0_0_5px_rgba(255,255,255,0.95)]" />
+                  <span style={{ left: '4.5%', width: '3px', height: '3px', animationDuration: '3.1s', animationDelay: '0.8s' }} className="dh-btn-snow absolute top-0 rounded-full bg-sky-100/95" />
+                  <span style={{ left: '6.5%', width: '3.5px', height: '3.5px', animationDuration: '2.8s', animationDelay: '1.6s' }} className="dh-btn-snow absolute top-0 rounded-full bg-white/90" />
+                  {/* Right side margin falling snow */}
+                  <span style={{ right: '6.5%', width: '3px', height: '3px', animationDuration: '2.7s', animationDelay: '0.4s' }} className="dh-btn-snow absolute top-0 rounded-full bg-white/95" />
+                  <span style={{ right: '4%', width: '3.5px', height: '3.5px', animationDuration: '3.2s', animationDelay: '1.2s' }} className="dh-btn-snow absolute top-0 rounded-full bg-sky-100/95" />
+                  <span style={{ right: '2%', width: '4px', height: '4px', animationDuration: '2.4s', animationDelay: '1.9s' }} className="dh-btn-snow absolute top-0 rounded-full bg-white shadow-[0_0_6px_rgba(255,255,255,0.95)]" />
+                </span>
+              )}
+              <MessageCircle className="relative z-10 w-4 h-4 text-white shrink-0 fill-white/20" />
+              <span className="relative z-10 hidden min-[1480px]:inline">{t('nav.freeConsultation')}</span>
+              <span className="relative z-10 hidden sm:inline min-[1480px]:hidden">WhatsApp</span>
+              <ArrowUpRight className="relative z-10 w-3.5 h-3.5 opacity-80 shrink-0 hidden 2xl:inline" />
             </a>
 
             {/* Mobile & Tablet menu trigger */}

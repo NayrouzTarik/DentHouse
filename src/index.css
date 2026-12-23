@@ -93,6 +93,23 @@
   }
 }
 
+@keyframes dh-btn-snow {
+  0% {
+    transform: translate3d(0, -6px, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(3px, 42px, 0);
+    opacity: 0;
+  }
+}
+
 .dh-twinkle-a {
   animation: dh-twinkle 2.4s ease-in-out infinite;
 }
@@ -103,6 +120,10 @@
 
 .dh-snowflake {
   animation: dh-snowfall linear infinite;
+}
+
+.dh-btn-snow {
+  animation: dh-btn-snow linear infinite;
 }
 
 .dh-sleigh-float {
@@ -117,6 +138,7 @@
   .dh-twinkle-a,
   .dh-twinkle-b,
   .dh-snowflake,
+  .dh-btn-snow,
   .dh-sleigh-float,
   .dh-shimmer-sweep {
     animation: none !important;
