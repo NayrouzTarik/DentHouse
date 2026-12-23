@@ -21,8 +21,8 @@ export const Hero: React.FC<HeroProps> = () => {
         <img
           src={seasonal.hero.imageSrc}
           alt={seasonal.hero.imageAlt}
-          width={1720}
-          height={968}
+          width={seasonal.hero.imageWidth}
+          height={seasonal.hero.imageHeight}
           draggable={false}
           className={seasonal.hero.imageClassName}
           loading="eager"
@@ -30,7 +30,7 @@ export const Hero: React.FC<HeroProps> = () => {
           fetchPriority="high"
         />
         {/* Balanced contrast overlay so the text stays crisp and readable */}
-        <div className="absolute inset-0 bg-slate-950/50" />
+        <div className={`absolute inset-0 ${seasonal.hero.baseOverlayClassName || 'bg-slate-950/50'}`} />
         <div
           className={`absolute inset-0 ${
             seasonal.hero.overlayClassName ||

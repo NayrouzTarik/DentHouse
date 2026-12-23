@@ -34,8 +34,11 @@ export interface SeasonalThemeConfig {
   hero: {
     imageSrc: string;
     imageAlt: string;
+    imageWidth: number;
+    imageHeight: number;
     imageClassName: string;
     eyebrowTag?: string;
+    baseOverlayClassName?: string;
     overlayClassName?: string;
   };
   journey: {
@@ -69,8 +72,12 @@ const DEFAULT_THEME_CONFIG: SeasonalThemeConfig = {
   hero: {
     imageSrc: '/images/cabinet/background_website.webp',
     imageAlt: 'Dent House Marrakech cosmetic dentistry clinic suite in Morocco',
+    imageWidth: 1720,
+    imageHeight: 968,
     imageClassName:
       'w-full h-full object-cover object-[28%_8%] lg:object-[center_8%] blur-[1.2px] scale-[1.015] pointer-events-none select-none',
+    baseOverlayClassName: 'bg-slate-950/50',
+    overlayClassName: 'bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-slate-950/60',
   },
   journey: {
     step1Image: '/images/cabinet/vip_airport_welcome.webp',
@@ -110,14 +117,16 @@ const CHRISTMAS_THEME_CONFIG: SeasonalThemeConfig = {
       'Hello, I saw the Christmas Gifts & Reductions offer (23 Dec 2026 – 31 Jan 2027) and would like a tailored smile quote.',
   },
   hero: {
-    // Swap to '/images/christmas/hero-christmas.webp' once your custom hero image is added
-    imageSrc: '/images/cabinet/background_website.webp',
-    imageAlt: 'Dent House Marrakech festive cosmetic dentistry clinic suite for Christmas',
+    imageSrc: '/images/christmas/hero-christmas.jpg',
+    imageAlt: 'Dent House Marrakech festive reception dressed for Christmas with decorated tree and holiday character',
+    imageWidth: 1920,
+    imageHeight: 1080,
     imageClassName:
-      'w-full h-full object-cover object-[28%_8%] lg:object-[center_8%] pointer-events-none select-none',
+      'w-full h-full object-cover object-[72%_22%] sm:object-[58%_25%] lg:object-center blur-[1.6px] scale-[1.02] pointer-events-none select-none',
     eyebrowTag: 'CHRISTMAS EDITION · MARRAKECH',
+    baseOverlayClassName: 'bg-slate-950/32',
     overlayClassName:
-      'bg-gradient-to-t from-slate-950/80 via-slate-950/35 to-slate-950/55',
+      'bg-[radial-gradient(ellipse_68%_78%_at_50%_46%,rgba(2,6,23,0.68)_0%,rgba(2,6,23,0.34)_72%,rgba(2,6,23,0.48)_100%)]',
   },
   journey: {
     // Optional: replace any step with '/images/christmas/...' or keep original assets automatically
