@@ -510,14 +510,14 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
                   </div>
 
                   {/* Gold CHRISTMAS EXCLUSIVE ribbon */}
-                  <div className="relative inline-flex items-center justify-center px-5 sm:px-6 py-1 min-h-[26px]">
+                  <div className="relative inline-flex items-center justify-center px-10 sm:px-12 pt-1 pb-2 min-h-[33px] sm:min-h-[35px]">
                     <img
                       src="/images/christmas/ribbon.png"
                       alt=""
                       aria-hidden="true"
                       className="pointer-events-none select-none absolute inset-0 w-full h-full object-fill drop-shadow-[0_2px_4px_rgba(120,85,20,0.22)]"
                     />
-                    <span className="relative z-10 text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.08em] text-[#4a3208] leading-none whitespace-nowrap">
+                    <span className="relative z-10 text-[8.5px] sm:text-[9.5px] font-bold uppercase tracking-[0.06em] text-[#2d1b00] leading-none whitespace-nowrap [text-shadow:0_1px_0_rgba(255,248,220,0.45)]">
                       CHRISTMAS EXCLUSIVE
                     </span>
                   </div>
