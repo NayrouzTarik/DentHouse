@@ -1,7 +1,7 @@
 import { FAQS, PATIENT_REVIEWS } from './dentHouseData';
 
 export const SITE_URL = 'https://denthousemarrakech.com';
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/denthouse-clinic-og.jpg`;
+export const DEFAULT_OG_IMAGE: string | undefined = undefined;
 export const DEFAULT_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
 /**
@@ -59,7 +59,7 @@ export const CLINIC_DENTIST_ENTITY = {
   medicalSpecialty: 'CosmeticDentistry',
   areaServed: ['GB', 'IE', 'MA', 'FR', 'EU'],
   logo: `${SITE_URL}/images/logo.png`,
-  image: DEFAULT_OG_IMAGE,
+  image: `${SITE_URL}/images/logo.png`,
   memberOf: {
     '@type': 'Organization',
     name: 'Ordre National des Médecins Dentistes du Maroc',

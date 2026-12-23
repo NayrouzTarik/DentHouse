@@ -48,17 +48,33 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     setMetaTag('name', 'description', resolvedDescription);
     setMetaTag('name', 'robots', resolvedRobots);
 
+    // Helper to remove optional meta tags cleanly
+    const removeMetaTag = (attrName: string, attrVal: string) => {
+      const element = document.querySelector(`meta[${attrName}="${attrVal}"]`);
+      if (element) {
+        element.remove();
+      }
+    };
+
     // 3. OpenGraph tags
     setMetaTag('property', 'og:title', resolvedTitle);
     setMetaTag('property', 'og:description', resolvedDescription);
     setMetaTag('property', 'og:url', resolvedCanonical);
     setMetaTag('property', 'og:type', ogType);
-    setMetaTag('property', 'og:image', ogImage);
+    if (ogImage) {
+      setMetaTag('property', 'og:image', ogImage);
+    } else {
+      removeMetaTag('property', 'og:image');
+    }
 
     // 4. Twitter tags
     setMetaTag('name', 'twitter:title', resolvedTitle);
     setMetaTag('name', 'twitter:description', resolvedDescription);
-    setMetaTag('name', 'twitter:image', ogImage);
+    if (ogImage) {
+      setMetaTag('name', 'twitter:image', ogImage);
+    } else {
+      removeMetaTag('name', 'twitter:image');
+    }
 
     // 5. Canonical link tag
     let canonicalLink = document.querySelector('link[rel="canonical"]');
