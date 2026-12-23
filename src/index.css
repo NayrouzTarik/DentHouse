@@ -110,6 +110,35 @@
   }
 }
 
+@keyframes dh-card-snow {
+  0% {
+    transform: translate3d(0, -8px, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(6px, 95px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes dh-star-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
 .dh-twinkle-a {
   animation: dh-twinkle 2.4s ease-in-out infinite;
 }
@@ -126,6 +155,14 @@
   animation: dh-btn-snow linear infinite;
 }
 
+.dh-card-snow {
+  animation: dh-card-snow linear infinite;
+}
+
+.dh-star-pulse {
+  animation: dh-star-pulse 3.2s ease-in-out infinite;
+}
+
 .dh-sleigh-float {
   animation: dh-sleigh-float 3.6s ease-in-out infinite;
 }
@@ -139,6 +176,8 @@
   .dh-twinkle-b,
   .dh-snowflake,
   .dh-btn-snow,
+  .dh-card-snow,
+  .dh-star-pulse,
   .dh-sleigh-float,
   .dh-shimmer-sweep {
     animation: none !important;
