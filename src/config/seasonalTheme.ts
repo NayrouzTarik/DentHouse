@@ -11,6 +11,12 @@ export const ACTIVE_SEASONAL_THEME: SeasonalThemeId = 'christmas';
 
 export interface SeasonalThemeConfig {
   id: SeasonalThemeId;
+  logo: {
+    lightSrc: string;
+    darkSrc: string;
+    width: number;
+    height: number;
+  };
   topBanner: {
     enabled: boolean;
     imageSrc?: string;
@@ -46,6 +52,12 @@ export interface SeasonalThemeConfig {
 
 const DEFAULT_THEME_CONFIG: SeasonalThemeConfig = {
   id: 'default',
+  logo: {
+    lightSrc: '/images/logo-transparent.webp',
+    darkSrc: '/images/logo-dark-mode.webp',
+    width: 1184,
+    height: 386,
+  },
   topBanner: {
     enabled: false,
     message: '',
@@ -76,6 +88,12 @@ const DEFAULT_THEME_CONFIG: SeasonalThemeConfig = {
  */
 const CHRISTMAS_THEME_CONFIG: SeasonalThemeConfig = {
   id: 'christmas',
+  logo: {
+    lightSrc: '/images/christmas/logo-christmas.webp',
+    darkSrc: '/images/logo-dark-mode.webp',
+    width: 1768,
+    height: 576,
+  },
   topBanner: {
     enabled: true,
     imageSrc: '/images/christmas/christmas-top-banner.webp',
