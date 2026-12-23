@@ -220,39 +220,131 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
           </div>
         </div>
 
-        {/* Plan C Seasonal Clarity Strip (Only shown in Christmas Mode) */}
+        {/* Plan C Seasonal Clarity Invite (Only shown in Christmas Mode) */}
         {isChristmas && (
-          <div className="mt-5 rounded-2xl border border-[#e3d2ab] bg-gradient-to-r from-[#fbf7ec] via-white to-[#fbf7ec] px-4 sm:px-5 py-3.5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="space-y-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-[#5b3d0c] bg-amber-100/90 border border-amber-300/80 px-2.5 py-0.5 rounded-full">
-                  CHRISTMAS OFFER · 23 Dec 2026 – 31 Jan 2027
-                </span>
-                <span className="text-xs font-bold text-slate-900">
-                  {tr(
-                    'Calculator shows standard year-round prices',
-                    'Kalkulator pokazuje standardowe ceny całoroczne',
-                    'Le calculateur affiche les tarifs standards à l’année',
-                    'La calculadora muestra tarifas estándar todo el año'
-                  )}
-                </span>
-              </div>
-              <p className="text-xs text-slate-600 leading-snug">
-                {tr(
-                  'Visiting Marrakech between 23 Dec 2026 and 31 Jan 2027? Seasonal Christmas savings apply when both booking and clinic treatment take place within this window — original prices apply after 31 January 2027.',
-                  'Odwiedzasz Marrakesz między 23 gru 2026 a 31 sty 2027? Świąteczne zniżki obowiązują wyłącznie dla rezerwacji i leczenia w tym terminie — po 31 stycznia 2027 obowiązują ceny standardowe.',
-                  'Vous venez à Marrakech entre le 23 déc. 2026 et le 31 janv. 2027 ? Les tarifs de Noël s’appliquent si la réservation et les soins ont lieu durant cette période — les tarifs habituels s’appliquent ensuite.',
-                  '¿Visitas Marrakech entre el 23 dic 2026 y el 31 ene 2027? Los descuentos navideños aplican solo si reserva y tratamiento se realizan en esas fechas — después rige el precio habitual.'
-                )}
-              </p>
+          <div className="mt-5 relative rounded-2xl border border-[#d6c294] bg-gradient-to-r from-[#ede3cf]/85 via-[#f8f3e7] to-[#ede3cf]/85 px-4 sm:px-6 py-4 sm:py-5 shadow-sm overflow-hidden">
+            {/* Subtle snowfall + twinkling stars */}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+              {[
+                { left: '12%', size: 2.5, duration: '11s', delay: '0s' },
+                { left: '28%', size: 3, duration: '13s', delay: '2s' },
+                { left: '54%', size: 2.5, duration: '10.5s', delay: '1.2s' },
+                { left: '76%', size: 3, duration: '12.5s', delay: '3s' },
+                { left: '91%', size: 2, duration: '11.5s', delay: '0.6s' },
+              ].map((flake, idx) => (
+                <span
+                  key={idx}
+                  className="dh-card-snow absolute -top-2 rounded-full bg-white/90 shadow-[0_0_4px_rgba(255,255,255,0.9)]"
+                  style={{
+                    left: flake.left,
+                    width: `${flake.size}px`,
+                    height: `${flake.size}px`,
+                    animationDuration: flake.duration,
+                    animationDelay: flake.delay,
+                  }}
+                />
+              ))}
+              {[
+                { top: '20%', left: '66%', size: 8, delay: '0s' },
+                { top: '65%', left: '72%', size: 7, delay: '1.1s' },
+                { top: '24%', left: '94%', size: 8, delay: '0.6s' },
+              ].map((star, idx) => (
+                <svg
+                  key={idx}
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="dh-star-pulse absolute text-amber-400/80 drop-shadow-[0_0_4px_rgba(245,158,11,0.45)]"
+                  style={{
+                    top: star.top,
+                    left: star.left,
+                    width: `${star.size}px`,
+                    height: `${star.size}px`,
+                    animationDelay: star.delay,
+                  }}
+                >
+                  <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z" />
+                </svg>
+              ))}
             </div>
-            <Link
-              to="/packages"
-              className="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#0a1c36] hover:bg-[#132f54] text-white text-xs font-bold shadow-xs transition-colors whitespace-nowrap"
+
+            {/* Subtle flying Santa & sleigh in the right upper sky */}
+            <img
+              src="/images/christmas/santa-sleigh.png"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none select-none hidden md:block absolute top-1.5 right-52 lg:right-60 w-14 h-auto object-contain z-10 opacity-90 dh-sleigh-float drop-shadow-[0_2px_5px_rgba(120,85,20,0.18)]"
+            />
+
+            {/* Whisper-soft snow line along bottom */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 1200 32"
+              preserveAspectRatio="none"
+              className="pointer-events-none select-none absolute bottom-0 inset-x-0 w-full h-3 z-10 opacity-90"
             >
-              <span>{tr('View Christmas Offers', 'Zobacz Oferty Świąteczne', 'Voir les Offres de Noël', 'Ver Ofertas de Navidad')}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+              <path
+                d="M0,18 C160,6 320,26 480,14 C660,2 840,24 1020,12 C1110,6 1160,10 1200,14 L1200,32 L0,32 Z"
+                fill="#ffffff"
+              />
+            </svg>
+
+            <div className="relative z-20 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="flex items-start sm:items-center gap-3.5 max-w-2xl">
+                <img
+                  src="/images/christmas/gift_watercolored.png"
+                  alt="Christmas gift"
+                  className="pointer-events-none select-none w-11 sm:w-14 h-auto object-contain shrink-0 drop-shadow-[0_4px_8px_rgba(120,85,20,0.22)]"
+                />
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div className="inline-flex drop-shadow-[0_2px_4px_rgba(146,108,36,0.2)]">
+                      <div
+                        className="relative inline-flex items-center gap-1.5 pl-2.5 pr-4 py-[4px] text-[#4a3208]"
+                        style={{
+                          background:
+                            'linear-gradient(105deg, #f8ecc4 0%, #edd48f 42%, #f4e4b3 68%, #dfc070 100%)',
+                          clipPath:
+                            'polygon(0% 0%, 100% 0%, calc(100% - 7px) 50%, 100% 100%, 0% 100%)',
+                          borderRadius: '4px 0 0 4px',
+                        }}
+                      >
+                        <svg viewBox="0 0 16 16" aria-hidden="true" className="w-3 h-3 shrink-0 text-[#2b5b3b]" fill="currentColor">
+                          <path d="M8 1.2L4.2 6h2.1L3.2 10.2h2.4L2.8 13.5h4.4V15h1.6v-1.5h4.4l-2.8-3.3h2.4L9.7 6h2.1L8 1.2z" />
+                        </svg>
+                        <span className="text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-[0.08em] leading-none whitespace-nowrap">
+                          CHRISTMAS OFFER · 23 DEC – 31 JAN
+                        </span>
+                      </div>
+                    </div>
+                    <span className="text-xs sm:text-sm font-serif font-bold text-slate-900">
+                      {tr(
+                        'Calculator estimates reflect standard year-round pricing',
+                        'Kalkulator pokazuje standardowe ceny całoroczne',
+                        'Le calculateur affiche les tarifs standards à l’année',
+                        'La calculadora muestra tarifas estándar todo el año'
+                      )}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    {tr(
+                      'Visiting Marrakech between 23 Dec 2026 and 31 Jan 2027? Seasonal Christmas savings apply when both booking and clinic treatment take place within this period — original prices apply after 31 January 2027.',
+                      'Odwiedzasz Marrakesz między 23 gru 2026 a 31 sty 2027? Świąteczne zniżki obowiązują wyłącznie dla rezerwacji i leczenia w tym terminie — po 31 stycznia 2027 obowiązują ceny standardowe.',
+                      'Vous venez à Marrakech entre le 23 déc. 2026 et le 31 janv. 2027 ? Les tarifs de Noël s’appliquent si la réservation et les soins ont lieu durant cette période — les tarifs habituels s’appliquent ensuite.',
+                      '¿Visitas Marrakech entre el 23 dic 2026 y el 31 ene 2027? Los descuentos navideños aplican solo si reserva y tratamiento se realizan en esas fechas — después rige el precio habitual.'
+                    )}
+                  </p>
+                </div>
+              </div>
+
+              <Link
+                to="/packages"
+                className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#071830] via-[#102b4f] to-[#081a34] hover:from-[#0b2345] hover:via-[#153766] hover:to-[#0b2345] text-white text-xs font-bold shadow-md transition-all whitespace-nowrap border border-amber-300/25"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                <span>{tr('View Christmas Offers', 'Zobacz Oferty Świąteczne', 'Voir les Offres de Noël', 'Ver Ofertas de Navidad')}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
         )}
 
@@ -782,8 +874,27 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
 
           {/* Right Summary Column (5 Cols — Dark Luxury Concierge Card) */}
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
-            <div className="rounded-2xl bg-slate-900 text-white p-5 sm:p-6 shadow-2xl border border-slate-800 relative overflow-hidden">
+            <div
+              className={`rounded-2xl text-white p-5 sm:p-6 shadow-2xl border relative overflow-hidden ${
+                isChristmas
+                  ? 'bg-gradient-to-b from-[#091b35] via-[#0d2240] to-slate-900 border-[#d6c294]/45'
+                  : 'bg-slate-900 border-slate-800'
+              }`}
+            >
               <div className="absolute -top-12 -right-12 w-44 h-44 bg-[#0284C7]/25 rounded-full blur-3xl pointer-events-none" />
+              {isChristmas && (
+                <>
+                  <div className="absolute -bottom-10 -left-10 w-36 h-36 bg-amber-400/15 rounded-full blur-3xl pointer-events-none" />
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    className="dh-star-pulse pointer-events-none absolute top-4 right-28 w-2.5 h-2.5 text-amber-300/70"
+                  >
+                    <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z" />
+                  </svg>
+                </>
+              )}
 
               {/* Header + Inline Currency Switch */}
               <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-4 relative z-10">
@@ -857,34 +968,41 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                 </div>
               )}
 
-              {/* Plan C Seasonal Note Inside Summary Card (Only in Christmas Mode) */}
+              {/* Plan C Seasonal Christmas Invite Inside Summary Card (Only in Christmas Mode) */}
               {isChristmas && activeChristmasOffer && (
-                <div className="mt-3.5 p-3 rounded-xl bg-amber-400/10 border border-amber-300/30 text-[11px] leading-snug relative z-10 space-y-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-extrabold uppercase tracking-wider text-amber-300 text-[10px]">
-                      Christmas Offer (23 Dec – 31 Jan)
-                    </span>
-                    <span className="font-bold text-emerald-300 shrink-0">
-                      Save {formatPrice(activeChristmasOffer.savingsAmount)}
-                    </span>
+                <div className="mt-3.5 p-3.5 rounded-xl bg-gradient-to-r from-[#162a4b] via-[#122441] to-[#1a2b46] border border-[#d6c294]/45 text-[11px] leading-snug relative z-10 flex items-start gap-3 shadow-xs">
+                  <img
+                    src="/images/christmas/gift_watercolored.png"
+                    alt="Christmas gift"
+                    className="pointer-events-none select-none w-9 h-9 object-contain shrink-0 drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]"
+                  />
+                  <div className="space-y-1 min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <span className="font-extrabold uppercase tracking-wider text-amber-300 text-[10px]">
+                        ★ Christmas Visit (23 Dec – 31 Jan)
+                      </span>
+                      <span className="font-extrabold text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-2 py-0.5 rounded-full text-[10px] shrink-0">
+                        Save {formatPrice(activeChristmasOffer.savingsAmount)}
+                      </span>
+                    </div>
+                    <p className="text-slate-200/95">
+                      {tr(
+                        `For clinic visits completed between 23 Dec 2026 – 31 Jan 2027, this base package is ${formatPrice(activeChristmasOffer.christmasTotal)} on `,
+                        `Dla wizyt zrealizowanych między 23 gru 2026 a 31 sty 2027 ten pakiet bazowy kosztuje ${formatPrice(activeChristmasOffer.christmasTotal)} w zakładce `,
+                        `Pour une visite effectuée entre le 23 déc. 2026 et le 31 janv. 2027, ce forfait de base passe à ${formatPrice(activeChristmasOffer.christmasTotal)} sur `,
+                        `Para visitas realizadas entre el 23 dic 2026 y el 31 ene 2027, este paquete base es de ${formatPrice(activeChristmasOffer.christmasTotal)} en `
+                      )}
+                      <Link to="/packages" className="font-bold text-amber-300 hover:text-amber-200 underline">
+                        Packages →
+                      </Link>
+                      {tr(
+                        ' (regular rates above apply after 31 Jan).',
+                        ' (po 31 sty obowiązują powyższe ceny standardowe).',
+                        ' (après le 31 janv., les tarifs standards ci-dessus s’appliquent).',
+                        ' (después del 31 ene aplican las tarifas estándar).'
+                      )}
+                    </p>
                   </div>
-                  <p className="text-slate-300">
-                    {tr(
-                      `For clinic visits completed between 23 Dec 2026 – 31 Jan 2027, this base package is ${formatPrice(activeChristmasOffer.christmasTotal)} on `,
-                      `Dla wizyt zrealizowanych między 23 gru 2026 a 31 sty 2027 ten pakiet bazowy kosztuje ${formatPrice(activeChristmasOffer.christmasTotal)} w zakładce `,
-                      `Pour une visite effectuée entre le 23 déc. 2026 et le 31 janv. 2027, ce forfait de base passe à ${formatPrice(activeChristmasOffer.christmasTotal)} sur `,
-                      `Para visitas realizadas entre el 23 dic 2026 y el 31 ene 2027, este paquete base es de ${formatPrice(activeChristmasOffer.christmasTotal)} en `
-                    )}
-                    <Link to="/packages" className="font-bold text-amber-300 hover:text-amber-200 underline">
-                      Packages
-                    </Link>
-                    {tr(
-                      ' (visits after 31 Jan remain at standard rates above).',
-                      ' (po 31 sty obowiązują powyższe ceny standardowe).',
-                      ' (après le 31 janv., les tarifs standards ci-dessus s’appliquent).',
-                      ' (después del 31 ene aplican las tarifas estándar).'
-                    )}
-                  </p>
                 </div>
               )}
 
