@@ -8,6 +8,7 @@ import { useSeasonalTheme } from '../config/seasonalTheme';
 import {
   CHRISTMAS_BOOKING_DEADLINE,
   CHRISTMAS_CLINICAL_DISCLAIMER,
+  CHRISTMAS_OFFER_PERIOD_RULE,
   getChristmasPackagePricing,
 } from '../config/christmasOffers';
 import { getTranslatedPackageSummary } from '../contexts/siteLocales';
@@ -156,7 +157,10 @@ export const PackagesPage: React.FC<PackagesPageProps> = () => {
                 {CHRISTMAS_BOOKING_DEADLINE}
               </span>
             </div>
-            <p className="mt-1.5 text-[11px] text-slate-600 leading-snug">
+            <p className="mt-1.5 text-[11px] font-medium text-slate-700 leading-snug">
+              {CHRISTMAS_OFFER_PERIOD_RULE}
+            </p>
+            <p className="mt-1 text-[11px] text-slate-500 leading-snug">
               {CHRISTMAS_CLINICAL_DISCLAIMER}
             </p>
           </div>
@@ -252,11 +256,12 @@ export const PackagesPage: React.FC<PackagesPageProps> = () => {
               </p>
 
               {isChristmas && (
-                <div className="rounded-lg border border-amber-200/80 bg-[#fcfaf2] px-3 py-2 text-[11px] text-slate-600 space-y-0.5">
+                <div className="rounded-lg border border-amber-200/80 bg-[#fcfaf2] px-3 py-2 text-[11px] text-slate-600 space-y-1">
                   <div className="font-bold text-slate-800">
                     CHRISTMAS OFFER · {CHRISTMAS_BOOKING_DEADLINE}
                   </div>
-                  <p>{CHRISTMAS_CLINICAL_DISCLAIMER}</p>
+                  <p className="font-medium text-slate-700">{CHRISTMAS_OFFER_PERIOD_RULE}</p>
+                  <p className="text-slate-500">{CHRISTMAS_CLINICAL_DISCLAIMER}</p>
                 </div>
               )}
 
@@ -636,6 +641,9 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
                     {CHRISTMAS_BOOKING_DEADLINE}
                   </span>
                 </div>
+                <p className="mt-1 font-medium text-slate-700">
+                  {CHRISTMAS_OFFER_PERIOD_RULE}
+                </p>
                 <p className="mt-1 text-slate-500">
                   {CHRISTMAS_CLINICAL_DISCLAIMER}
                 </p>
@@ -729,7 +737,7 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
             />
             <a
               href={getWhatsAppUrl(
-                `Hello, I would like the Christmas Offer for the ${pkg.name} (${formatPrice(christmasOffer.christmasTotal)}, ${pkg.duration}) at Dent House Marrakech.`
+                `Hello, I would like the Christmas Offer for the ${pkg.name} (${formatPrice(christmasOffer.christmasTotal)}, visit between 23 Dec 2026 – 31 Jan 2027, ${pkg.duration}) at Dent House Marrakech.`
               )}
               target="_blank"
               rel="noopener noreferrer"

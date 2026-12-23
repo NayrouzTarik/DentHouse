@@ -8,7 +8,10 @@ export interface ChristmasPackageOffer {
   description: string;
 }
 
-export const CHRISTMAS_BOOKING_DEADLINE = 'Book by 31 January 2027.';
+export const CHRISTMAS_BOOKING_DEADLINE =
+  'Book & visit Marrakech between 23 Dec 2026 and 31 Jan 2027.';
+export const CHRISTMAS_OFFER_PERIOD_RULE =
+  'Christmas pricing applies only when both booking and clinic treatment take place within this period — original package prices apply to visits after 31 January 2027.';
 export const CHRISTMAS_CLINICAL_DISCLAIMER =
   'All treatments are subject to individual clinical assessment. Final pricing is confirmed following photo review.';
 

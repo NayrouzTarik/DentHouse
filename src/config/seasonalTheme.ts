@@ -114,7 +114,7 @@ const CHRISTMAS_THEME_CONFIG: SeasonalThemeConfig = {
     ctaLabel: 'Explore Offers',
     ctaTo: '/packages',
     whatsappMessage:
-      'Hello, I saw the Christmas Gifts & Reductions offer (23 Dec 2026 – 31 Jan 2027) and would like a tailored smile quote.',
+      'Hello, I saw the Christmas Gifts & Reductions offer (valid for visits between 23 Dec 2026 – 31 Jan 2027) and would like a tailored smile quote.',
   },
   hero: {
     imageSrc: '/images/christmas/hero-christmas.jpg',
@@ -137,7 +137,8 @@ const CHRISTMAS_THEME_CONFIG: SeasonalThemeConfig = {
   packages: {
     showHolidayHighlight: true,
     holidayTag: 'Holiday Privilege',
-    holidayBonusText: 'Complimentary festive hospitality upgrade on bookings confirmed for this season.',
+    holidayBonusText:
+      'Complimentary festive hospitality privilege for clinic visits completed by 31 January 2027.',
   },
 };
 
