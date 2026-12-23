@@ -28,6 +28,11 @@ import {
 import { SEOHead } from '../components/SEOHead';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useCurrency } from '../contexts/CurrencyContext';
+import { useSeasonalTheme } from '../config/seasonalTheme';
+import {
+  SeasonalEditionPill,
+  SeasonalEditorialCallout,
+} from '../components/seasonal/SeasonalSubtleAccent';
 
 interface ConsultationPageProps {
   onOpenConsultation?: () => void;
@@ -36,6 +41,8 @@ interface ConsultationPageProps {
 export const ConsultationPage: React.FC<ConsultationPageProps> = () => {
   const { t, tr } = useLanguage();
   const { formatPrice } = useCurrency();
+  const seasonal = useSeasonalTheme();
+  const isChristmas = seasonal.id === 'christmas';
   const [searchParams] = useSearchParams();
   const initialTreatmentParam = searchParams.get('treatment') || '';
   const initialPartyParam = searchParams.get('party') || '';
@@ -251,9 +258,12 @@ I would like to share photos of my smile for a clinical assessment.`;
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Page Header */}
           <div className="max-w-3xl mb-10">
-            <span className="text-xs font-bold tracking-widest text-[#0284C7] uppercase font-sans block mb-2">
-              {t('consultation.eyebrow')}
-            </span>
+            <div className="flex flex-wrap items-center gap-2 mb-2">
+              <span className="text-xs font-bold tracking-widest text-[#0284C7] uppercase font-sans">
+                {t('consultation.eyebrow')}
+              </span>
+              {isChristmas && <SeasonalEditionPill />}
+            </div>
             <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight">
               {t('consultation.title')}
             </h1>
@@ -281,10 +291,36 @@ I would like to share photos of my smile for a clinical assessment.`;
             </div>
           </div>
 
+          {isChristmas && (
+            <div className="mb-8">
+              <SeasonalEditorialCallout
+                compact={true}
+                showGift={true}
+                title={tr(
+                  'Planning a Marrakech clinic visit between 23 Dec – 31 Jan?',
+                  'Planujesz wizytę w klinice między 23 gru a 31 sty?',
+                  'Visite prévue entre le 23 déc. et le 31 janv. ?',
+                  '¿Planeas tu visita entre el 23 dic y el 31 ene?'
+                )}
+                description={tr(
+                  'Mention your travel dates below — seasonal Christmas pricing applies automatically to visits completed between 23 Dec 2026 and 31 Jan 2027 (regular rates apply afterwards).',
+                  'Podaj datę podróży poniżej — ceny świąteczne naliczamy automatycznie dla wizyt między 23 gru 2026 a 31 sty 2027 (po tym terminie obowiązują ceny regularne).',
+                  'Indiquez vos dates ci-dessous : nos tarifs de Noël s’appliquent automatiquement aux visites effectuées du 23 déc. 2026 au 31 janv. 2027.',
+                  'Indica tus fechas abajo: los precios navideños se aplican automáticamente a visitas realizadas del 23 dic 2026 al 31 ene 2027.'
+                )}
+                ctaLabel={tr('View Christmas Offers', 'Zobacz Oferty', 'Voir les Offres', 'Ver Ofertas')}
+              />
+            </div>
+          )}
+
           {/* Main Grid: Form Left (7 cols on lg), Clinic Details Right (5 cols on lg) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Left Column: Form Card */}
-            <div className="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 shadow-sm border border-slate-200/80">
+            <div
+              className={`lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 shadow-sm border ${
+                isChristmas ? 'border-[#e3d2ab]' : 'border-slate-200/80'
+              }`}
+            >
               {status === 'success' ? (
                 <div className="py-8 text-center space-y-5">
                   <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-xs">
@@ -555,7 +591,9 @@ I would like to share photos of my smile for a clinical assessment.`;
                     <button
                       type="submit"
                       disabled={status === 'submitting'}
-                      className="inline-flex items-center justify-center gap-2 px-7 py-3 bg-slate-900 hover:bg-slate-800 disabled:bg-slate-400 text-white font-medium text-sm rounded-full shadow-xs transition-all cursor-pointer active:scale-95"
+                      className={`inline-flex items-center justify-center gap-2 px-7 py-3 disabled:bg-slate-400 text-white font-medium text-sm rounded-full shadow-xs transition-all cursor-pointer active:scale-95 ${
+                        isChristmas ? 'bg-[#0a1c36] hover:bg-[#132f54]' : 'bg-slate-900 hover:bg-slate-800'
+                      }`}
                     >
                       {status === 'submitting' ? (
                         <>

@@ -4,6 +4,11 @@ import { MapPin, Phone, MessageCircle, Clock, ShieldCheck, Mail } from 'lucide-r
 import { CLINIC_WHATSAPP_DISPLAY, getWhatsAppUrl, FAQS } from '../data/dentHouseData';
 import { SEOHead } from '../components/SEOHead';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useSeasonalTheme } from '../config/seasonalTheme';
+import {
+  SeasonalEditionPill,
+  SeasonalEditorialCallout,
+} from '../components/seasonal/SeasonalSubtleAccent';
 
 interface FaqPageProps {
   onOpenConsultation: () => void;
@@ -11,16 +16,25 @@ interface FaqPageProps {
 
 export const FaqPage: React.FC<FaqPageProps> = ({ onOpenConsultation }) => {
   const { t, tr } = useLanguage();
+  const seasonal = useSeasonalTheme();
+  const isChristmas = seasonal.id === 'christmas';
   return (
     <div className="pt-6">
       <SEOHead routePath="/faqs" />
 
       {/* Page Header */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div
+        className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 ${
+          isChristmas ? 'rounded-b-3xl bg-gradient-to-b from-[#fbf7ec]/85 to-white' : ''
+        }`}
+      >
         <div className="max-w-3xl">
-          <span className="text-xs font-bold tracking-widest text-[#0284C7] uppercase font-sans">
-            {t('faqs.eyebrow')}
-          </span>
+          <div className="flex flex-wrap items-center gap-2 mb-1">
+            <span className="text-xs font-bold tracking-widest text-[#0284C7] uppercase font-sans">
+              {t('faqs.eyebrow')}
+            </span>
+            {isChristmas && <SeasonalEditionPill />}
+          </div>
           <h1 className="text-3xl sm:text-5xl font-serif font-bold text-slate-900 mt-2 tracking-tight">
             {t('faqs.title')}
           </h1>
@@ -33,6 +47,27 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onOpenConsultation }) => {
             )}
           </p>
         </div>
+
+        {isChristmas && (
+          <div className="mt-6">
+            <SeasonalEditorialCallout
+              compact={true}
+              title={tr(
+                'How does the Christmas Offer (23 Dec – 31 Jan) work?',
+                'Jak działa Oferta Świąteczna (23 gru – 31 sty)?',
+                'Comment fonctionne l’Offre de Noël (23 déc. – 31 janv.) ?',
+                '¿Cómo funciona la Oferta de Navidad (23 dic – 31 ene)?'
+              )}
+              description={tr(
+                'Christmas package reductions apply exclusively when both your booking confirmation and clinic treatment visit take place between 23 Dec 2026 and 31 Jan 2027. Original package rates apply for visits after 31 January 2027.',
+                'Zniżki świąteczne obowiązują wyłącznie wtedy, gdy zarówno rezerwacja, jak i wizyta w klinice odbędą się między 23 gru 2026 a 31 sty 2027. Po 31 stycznia 2027 obowiązują ceny standardowe.',
+                'Les réductions de Noël s’appliquent uniquement lorsque la réservation et les soins en clinique ont lieu entre le 23 déc. 2026 et le 31 janv. 2027. Les tarifs habituels s’appliquent après le 31 janvier 2027.',
+                'Los descuentos navideños aplican únicamente cuando tanto la reserva como el tratamiento en clínica se realizan entre el 23 dic 2026 y el 31 ene 2027. Después rigen los precios estándar.'
+              )}
+              ctaLabel={tr('View Christmas Offers', 'Zobacz Oferty', 'Voir les Offres', 'Ver Ofertas')}
+            />
+          </div>
+        )}
       </div>
 
       {/* Main FAQ Component */}
