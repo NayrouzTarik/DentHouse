@@ -438,16 +438,26 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
               src="/images/christmas/santa-sleigh.png"
               alt=""
               aria-hidden="true"
-              className="pointer-events-none select-none hidden min-[420px]:block absolute top-8 right-12 sm:top-5 sm:right-20 w-20 sm:w-32 md:w-36 h-auto object-contain z-10 opacity-95 dh-sleigh-float drop-shadow-[0_2px_6px_rgba(120,85,20,0.16)]"
+              className="pointer-events-none select-none hidden min-[420px]:block absolute top-12 right-12 sm:top-10 sm:right-16 w-20 sm:w-28 md:w-32 h-auto object-contain z-10 opacity-95 dh-sleigh-float drop-shadow-[0_2px_6px_rgba(120,85,20,0.16)]"
             />
 
-            {/* Layer 2b: Warm fairy lights behind/along the garland */}
-            <img
-              src="/images/christmas/chrismats_lights.webp"
-              alt=""
+            {/* Layer 2b: Warm fairy lights tucked directly behind/along the pine garland */}
+            <div
               aria-hidden="true"
-              className="pointer-events-none select-none absolute right-2 sm:right-4 bottom-0 w-44 sm:w-56 md:w-64 h-auto object-contain z-10 -rotate-2 opacity-80 drop-shadow-[0_0_8px_rgba(245,158,11,0.45)]"
-            />
+              className="pointer-events-none select-none absolute -bottom-2 right-1 sm:right-3 w-52 sm:w-64 md:w-72 h-[72px] sm:h-[84px] overflow-hidden -rotate-2 z-10"
+              style={{
+                maskImage:
+                  'linear-gradient(to right, transparent 0%, black 18%, black 88%, transparent 100%)',
+                WebkitMaskImage:
+                  'linear-gradient(to right, transparent 0%, black 18%, black 88%, transparent 100%)',
+              }}
+            >
+              <img
+                src="/images/christmas/chrismats_lights.webp"
+                alt=""
+                className="w-full h-auto block opacity-75 drop-shadow-[0_0_8px_rgba(245,158,11,0.45)]"
+              />
+            </div>
 
             {/* Layer 3a: Pine garland resting along the snow-covered divider */}
             <img
@@ -490,12 +500,12 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
                   <div className="relative inline-flex items-center">
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none select-none absolute -top-3.5 -left-2.5 w-9 h-7 overflow-hidden -rotate-12 z-20"
+                      className="pointer-events-none select-none absolute -top-3 -left-2 w-[33px] h-[19px] overflow-hidden -rotate-12 z-20"
                     >
                       <img
                         src="/images/christmas/logo-christmas.webp"
                         alt=""
-                        className="max-w-none w-[248px] h-auto select-none drop-shadow-[0_2px_3px_rgba(0,0,0,0.2)]"
+                        className="max-w-none w-[235px] h-auto select-none drop-shadow-[0_2px_3px_rgba(0,0,0,0.2)]"
                       />
                     </div>
                     <span
