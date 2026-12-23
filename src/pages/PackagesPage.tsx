@@ -396,7 +396,7 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
       >
         <div>
           {/* Christmas Watercolor Header Region */}
-          <div className="relative pt-5 sm:pt-6 px-4 sm:px-6 pb-11 sm:pb-12 bg-gradient-to-b from-[#ede3cf]/90 via-[#f6f1e4]/95 to-[#fcfbf8] overflow-hidden">
+          <div className="relative pt-5 sm:pt-6 px-4 sm:px-6 pb-[68px] sm:pb-[76px] bg-gradient-to-b from-[#ede3cf]/90 via-[#f6f1e4]/95 to-[#fcfbf8] overflow-hidden">
             {/* Layer 1: Subtle warm glow, slow CSS snowflakes & tiny gold stars */}
             <div
               aria-hidden="true"
@@ -443,13 +443,13 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
               src="/images/christmas/santa-sleigh.png"
               alt=""
               aria-hidden="true"
-              className="pointer-events-none select-none hidden min-[420px]:block absolute top-12 right-12 sm:top-10 sm:right-16 w-20 sm:w-28 md:w-32 h-auto object-contain z-10 opacity-95 dh-sleigh-float drop-shadow-[0_2px_6px_rgba(120,85,20,0.16)]"
+              className="pointer-events-none select-none hidden min-[420px]:block absolute top-11 right-10 sm:top-10 sm:right-14 w-20 sm:w-28 md:w-32 h-auto object-contain z-10 opacity-95 dh-sleigh-float drop-shadow-[0_2px_6px_rgba(120,85,20,0.16)]"
             />
 
             {/* Layer 2b: Warm fairy lights tucked directly behind/along the pine garland */}
             <div
               aria-hidden="true"
-              className="pointer-events-none select-none absolute -bottom-2 right-1 sm:right-3 w-52 sm:w-64 md:w-72 h-[72px] sm:h-[84px] overflow-hidden -rotate-2 z-10"
+              className="pointer-events-none select-none absolute -bottom-1.5 right-0 sm:right-2 w-44 sm:w-52 md:w-60 h-14 sm:h-16 overflow-hidden -rotate-2 z-10"
               style={{
                 maskImage:
                   'linear-gradient(to right, transparent 0%, black 18%, black 88%, transparent 100%)',
@@ -469,7 +469,7 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
               src="/images/christmas/christmas-pine-garland.png"
               alt=""
               aria-hidden="true"
-              className="pointer-events-none select-none absolute right-6 sm:right-10 -bottom-2.5 w-44 sm:w-52 md:w-60 h-auto object-contain z-[15] -rotate-2 drop-shadow-[0_3px_5px_rgba(15,23,42,0.14)]"
+              className="pointer-events-none select-none absolute right-4 sm:right-7 -bottom-5 sm:-bottom-6 w-36 sm:w-44 md:w-48 h-auto object-contain z-[15] -rotate-2 drop-shadow-[0_3px_5px_rgba(15,23,42,0.14)]"
             />
 
             {/* Layer 3b: Soft irregular snow-covered divider */}
@@ -494,11 +494,11 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
             <img
               src="/images/christmas/elf_sitting.png"
               alt="Festive Christmas elf"
-              className="pointer-events-none select-none absolute right-1 sm:right-2.5 -bottom-1 w-14 sm:w-[74px] md:w-20 h-auto object-contain z-20 drop-shadow-[0_4px_8px_rgba(15,23,42,0.18)]"
+              className="pointer-events-none select-none absolute right-1 sm:right-2 -bottom-1 w-14 sm:w-[68px] md:w-[74px] h-auto object-contain z-20 drop-shadow-[0_4px_8px_rgba(15,23,42,0.18)]"
             />
 
             {/* Content Layer: Badges, Ribbon, Party label & Title */}
-            <div className="relative z-20">
+            <div className="relative z-30">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2 pr-1">
                   {/* Top-left badge with Santa hat from chrismats logo.webp */}
@@ -564,7 +564,7 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
                 </span>
               </div>
 
-              <div className="mt-3 pr-16 sm:pr-28">
+              <div className="mt-3 pr-20 sm:pr-32">
                 <h3 className="text-xl font-serif font-bold text-slate-900 leading-snug">
                   {loc.name}
                 </h3>
