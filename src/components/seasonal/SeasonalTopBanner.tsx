@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, Gift, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useSeasonalTheme } from '../../config/seasonalTheme';
 
 const HIDDEN_BANNER_PATHS = new Set([
@@ -18,43 +18,41 @@ const HIDDEN_BANNER_PATHS = new Set([
 ]);
 
 const LIGHT_BULBS = [
-  { x: 3, y: 12, delay: 'a' },
-  { x: 8, y: 18, delay: 'b' },
-  { x: 13, y: 14, delay: 'a' },
-  { x: 19, y: 9, delay: 'b' },
-  { x: 25, y: 16, delay: 'a' },
-  { x: 32, y: 11, delay: 'b' },
-  { x: 39, y: 8, delay: 'a' },
-  { x: 46, y: 15, delay: 'b' },
-  { x: 54, y: 10, delay: 'a' },
-  { x: 61, y: 16, delay: 'b' },
-  { x: 68, y: 9, delay: 'a' },
-  { x: 75, y: 15, delay: 'b' },
-  { x: 81, y: 10, delay: 'a' },
-  { x: 87, y: 17, delay: 'b' },
-  { x: 93, y: 12, delay: 'a' },
-  { x: 97, y: 16, delay: 'b' },
+  { x: 4, y: 10, delay: 'a' },
+  { x: 10, y: 16, delay: 'b' },
+  { x: 17, y: 11, delay: 'a' },
+  { x: 24, y: 7, delay: 'b' },
+  { x: 31, y: 14, delay: 'a' },
+  { x: 39, y: 9, delay: 'b' },
+  { x: 47, y: 7, delay: 'a' },
+  { x: 55, y: 13, delay: 'b' },
+  { x: 63, y: 8, delay: 'a' },
+  { x: 71, y: 14, delay: 'b' },
+  { x: 79, y: 8, delay: 'a' },
+  { x: 86, y: 15, delay: 'b' },
+  { x: 92, y: 10, delay: 'a' },
+  { x: 97, y: 14, delay: 'b' },
 ] as const;
 
 const SNOWFLAKES = [
-  { left: '4%', size: 4, duration: '4.6s', delay: '0s' },
-  { left: '12%', size: 3, duration: '5.4s', delay: '1.1s' },
-  { left: '21%', size: 5, duration: '4.8s', delay: '0.4s' },
-  { left: '31%', size: 3, duration: '6.1s', delay: '1.8s' },
-  { left: '42%', size: 4, duration: '5.0s', delay: '0.7s' },
-  { left: '55%', size: 3, duration: '5.8s', delay: '2.1s' },
-  { left: '66%', size: 5, duration: '4.5s', delay: '0.3s' },
-  { left: '77%', size: 3, duration: '5.5s', delay: '1.5s' },
-  { left: '86%', size: 4, duration: '4.9s', delay: '0.9s' },
-  { left: '94%', size: 4, duration: '5.7s', delay: '2.4s' },
+  { left: '5%', size: 3, duration: '4.8s', delay: '0s' },
+  { left: '14%', size: 2.5, duration: '5.6s', delay: '1.1s' },
+  { left: '23%', size: 4, duration: '4.9s', delay: '0.4s' },
+  { left: '34%', size: 2.5, duration: '6.2s', delay: '1.7s' },
+  { left: '44%', size: 3.5, duration: '5.1s', delay: '0.6s' },
+  { left: '56%', size: 2.5, duration: '5.9s', delay: '2.0s' },
+  { left: '67%', size: 4, duration: '4.7s', delay: '0.3s' },
+  { left: '78%', size: 3, duration: '5.4s', delay: '1.4s' },
+  { left: '88%', size: 3.5, duration: '5.0s', delay: '0.9s' },
+  { left: '95%', size: 3, duration: '5.7s', delay: '2.3s' },
 ] as const;
 
 /**
- * Custom responsive CSS + SVG Christmas Top Announcement Bar:
- * - Full-width deep midnight-navy sky with SVG string lights, twinkling gold bulbs, and falling snowflakes
- * - Crisp live typography (no blurry image text) that scales cleanly across phones, laptops, ultrawide, and zoom
- * - Ready slots on the far left (Elf) and far right (Santa Sleigh) for custom transparent character PNGs
- * - No close button; clicking anywhere opens /packages
+ * 2026 Minimalist Luxury Christmas Announcement Bar:
+ * - Clean geometric typography (Plus Jakarta Sans, zero retro cursive) + crisp matte-white CTA pill
+ * - Isolated transparent Elf (left) & Santa Sleigh (right) PNGs framed smoothly in midnight sky
+ * - Subtle draped gold string lights + soft falling CSS snowflakes across all screen widths & zoom levels
+ * - Zero close button; clicking anywhere opens /packages
  */
 export const SeasonalTopBanner: React.FC = () => {
   const seasonal = useSeasonalTheme();
@@ -71,37 +69,37 @@ export const SeasonalTopBanner: React.FC = () => {
     <Link
       to={topBanner.ctaTo || '/packages'}
       aria-label={`${topBanner.highlight} — ${topBanner.message} (${topBanner.dateRange || ''})`}
-      className="group relative z-50 block w-full overflow-hidden bg-[linear-gradient(90deg,#051224_0%,#0a2242_25%,#0f305c_50%,#0a2242_75%,#051224_100%)] border-b border-amber-300/35 select-none cursor-pointer"
+      className="group relative z-50 block w-full overflow-hidden bg-[linear-gradient(90deg,#05101f_0%,#091c36_22%,#0e294d_50%,#091c36_78%,#05101f_100%)] border-b border-white/15 select-none cursor-pointer"
     >
-      {/* Draped Christmas String Lights (Full Width SVG) */}
+      {/* Draped Minimal Gold String Light Wire */}
       <svg
-        viewBox="0 0 1000 28"
+        viewBox="0 0 1000 24"
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 w-full h-5 sm:h-6 opacity-90"
+        className="pointer-events-none absolute inset-x-0 top-0 w-full h-5 opacity-75"
       >
         <path
-          d="M0,4 Q90,22 190,6 T390,7 T590,7 T790,7 T1000,5"
+          d="M0,3 Q95,19 200,5 T400,6 T600,6 T800,6 T1000,4"
           fill="none"
-          stroke="rgba(253, 230, 138, 0.32)"
-          strokeWidth="1.2"
+          stroke="rgba(253, 230, 138, 0.24)"
+          strokeWidth="1"
         />
       </svg>
 
-      {/* Twinkling Gold String-Light Bulbs */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-6">
+      {/* Soft Warm Champagne Micro-Bulbs */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-5">
         {LIGHT_BULBS.map((bulb, idx) => (
           <span
             key={idx}
             style={{ left: `${bulb.x}%`, top: `${bulb.y}px` }}
-            className={`absolute w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-200 shadow-[0_0_8px_2px_rgba(251,191,36,0.75)] ${
+            className={`absolute w-1.5 h-1.5 rounded-full bg-amber-200/90 shadow-[0_0_7px_1.5px_rgba(253,224,71,0.55)] ${
               bulb.delay === 'a' ? 'dh-twinkle-a' : 'dh-twinkle-b'
             }`}
           />
         ))}
       </div>
 
-      {/* Subtle Drifting Snowflakes */}
+      {/* Delicate Falling Snow Particles */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         {SNOWFLAKES.map((flake, idx) => (
           <span
@@ -113,76 +111,84 @@ export const SeasonalTopBanner: React.FC = () => {
               animationDuration: flake.duration,
               animationDelay: flake.delay,
             }}
-            className="dh-snowflake absolute -top-2 rounded-full bg-white/85 shadow-[0_0_6px_rgba(255,255,255,0.7)]"
+            className="dh-snowflake absolute -top-2 rounded-full bg-white/75 shadow-[0_0_4px_rgba(255,255,255,0.6)]"
           />
         ))}
       </div>
 
-      {/* Subtle Bottom Horizon Snow Glow */}
+      {/* Subtle Edge Horizon Accent */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-amber-200/45 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-amber-200/35 to-transparent"
       />
 
-      {/* Responsive Foreground Content Row */}
-      <div className="relative z-10 max-w-[1440px] mx-auto px-2.5 sm:px-6 min-h-[46px] sm:min-h-[54px] py-1.5 flex items-center justify-between gap-2 sm:gap-4">
-        {/* LEFT CHARACTER SLOT (Elf PNG goes here cleanly once supplied) */}
-        <div className="hidden sm:flex items-center shrink-0 min-w-[44px] lg:min-w-[84px] justify-start">
-          {topBanner.elfImageSrc ? (
-            <img
-              src={topBanner.elfImageSrc}
-              alt="Holiday Elf"
-              className="h-10 lg:h-11 w-auto object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]"
-            />
-          ) : (
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-300/30 text-emerald-200 text-[10px] font-bold tracking-wider uppercase">
-              <Gift className="w-3.5 h-3.5 text-rose-400" />
-              <span className="hidden xl:inline">Holiday Gifts</span>
+      {/* Fluid Responsive Bar Row */}
+      <div className="relative z-10 max-w-[1440px] mx-auto px-2.5 sm:px-6 h-[46px] sm:h-[54px] flex items-center justify-between gap-2 sm:gap-4">
+        {/* LEFT CHARACTER: Holiday Elf PNG */}
+        <div className="flex items-center shrink-0">
+          {topBanner.elfImageSrc && (
+            <div className="relative flex items-center justify-center">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-full bg-amber-200/15 blur-md"
+              />
+              <img
+                src={topBanner.elfImageSrc}
+                alt="Festive Elf"
+                width={468}
+                height={655}
+                draggable={false}
+                className="relative h-9 sm:h-11 lg:h-12 w-auto object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] group-hover:scale-105 transition-transform duration-300"
+              />
             </div>
           )}
         </div>
 
-        {/* CENTER CRISP OFFER COPY & CTA */}
-        <div className="flex-1 min-w-0 flex items-center justify-center gap-2 sm:gap-3.5 md:gap-4 overflow-hidden">
-          <span className="inline-flex items-center gap-1 shrink-0">
-            <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-            <span className="font-serif italic font-bold text-[15px] sm:text-[18px] md:text-[20px] leading-none bg-gradient-to-r from-[#fef08a] via-[#f59e0b] to-[#fde68a] bg-clip-text text-transparent drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]">
-              {topBanner.highlight}
-            </span>
+        {/* CENTER: Sleek 2026 Minimalist Typography + Crisp Pill */}
+        <div className="flex-1 min-w-0 flex items-center justify-center gap-2 sm:gap-3 md:gap-4 overflow-hidden font-sans">
+          <span className="hidden lg:inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.22em] uppercase text-amber-200/90 whitespace-nowrap shrink-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-amber-300 shadow-[0_0_6px_rgba(252,211,77,0.8)]" />
+            <span>{topBanner.highlight}</span>
           </span>
 
-          <span className="text-sky-200/35 font-light" aria-hidden="true">
-            |
-          </span>
+          <span className="hidden lg:block w-px h-3.5 bg-white/15 shrink-0" aria-hidden="true" />
 
-          <span className="truncate font-sans font-semibold text-white text-[11px] sm:text-[13px] md:text-sm tracking-tight">
+          <span className="truncate text-[11.5px] sm:text-[13px] font-medium text-white tracking-[-0.01em]">
             {topBanner.message}
           </span>
 
           {topBanner.dateRange && (
-            <span className="hidden md:inline-flex items-center px-3 py-0.5 rounded-full bg-white/10 border border-sky-200/25 text-sky-100 text-[11px] font-medium whitespace-nowrap backdrop-blur-xs shadow-inner">
-              {topBanner.dateRange}
-            </span>
+            <>
+              <span className="hidden md:block w-px h-3.5 bg-white/15 shrink-0" aria-hidden="true" />
+              <span className="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/[0.07] border border-white/15 text-slate-200 text-[11px] font-normal tracking-wide whitespace-nowrap backdrop-blur-xs">
+                {topBanner.dateRange}
+              </span>
+            </>
           )}
 
-          <span className="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1 rounded-full bg-gradient-to-b from-[#e11d48] via-[#dc2626] to-[#991b1b] border border-amber-300/80 text-white text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider whitespace-nowrap shrink-0 shadow-[0_0_14px_rgba(245,158,11,0.3)] group-hover:brightness-110 transition-all">
+          {/* 2026 Sleek Matte-White Action Pill */}
+          <span className="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1 rounded-full bg-white text-slate-950 text-[10.5px] sm:text-[11.5px] font-semibold tracking-tight whitespace-nowrap shrink-0 shadow-[0_1px_12px_rgba(255,255,255,0.2)] group-hover:bg-sky-50 transition-all">
             <span>{topBanner.ctaLabel}</span>
-            <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+            <ArrowRight className="w-3 h-3 text-[#0284C7] group-hover:translate-x-0.5 transition-transform" />
           </span>
         </div>
 
-        {/* RIGHT CHARACTER SLOT (Santa Sleigh PNG goes here cleanly once supplied) */}
-        <div className="hidden sm:flex items-center shrink-0 min-w-[44px] lg:min-w-[84px] justify-end relative">
-          {topBanner.sleighImageSrc ? (
-            <img
-              src={topBanner.sleighImageSrc}
-              alt="Santa Sleigh"
-              className="h-10 lg:h-11 w-auto object-contain drop-shadow-[0_2px_8px_rgba(251,191,36,0.35)]"
-            />
-          ) : (
-            <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-300/10 border border-amber-300/30 text-amber-200 text-[10px] font-semibold tracking-wide">
-              <span className="hidden xl:inline">Marrakech</span>
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+        {/* RIGHT CHARACTER: Santa Sleigh + Reindeer PNG */}
+        <div className="hidden min-[380px]:flex items-center shrink-0 relative">
+          {topBanner.sleighImageSrc && (
+            <div className="relative flex items-center justify-center">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-1 rounded-full bg-amber-300/15 blur-md"
+              />
+              <img
+                src={topBanner.sleighImageSrc}
+                alt="Santa Sleigh and Reindeer"
+                width={920}
+                height={953}
+                draggable={false}
+                className="relative h-9 sm:h-11 lg:h-12 w-auto object-contain drop-shadow-[0_2px_8px_rgba(253,224,71,0.25)] group-hover:-translate-x-0.5 transition-transform duration-300"
+              />
             </div>
           )}
         </div>
