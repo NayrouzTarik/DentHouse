@@ -396,7 +396,7 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
       >
         <div>
           {/* Christmas Watercolor Header Region */}
-          <div className="relative pt-5 sm:pt-6 px-4 sm:px-6 pb-[68px] sm:pb-[76px] bg-gradient-to-b from-[#ede3cf]/90 via-[#f6f1e4]/95 to-[#fcfbf8] overflow-hidden">
+          <div className="relative pt-5 sm:pt-6 px-4 sm:px-6 pb-8 sm:pb-9 bg-gradient-to-b from-[#ede3cf]/85 via-[#f6f1e4]/92 to-[#fcfbf8] overflow-hidden">
             {/* Layer 1: Subtle warm glow, slow CSS snowflakes & tiny gold stars */}
             <div
               aria-hidden="true"
@@ -438,46 +438,20 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
               ))}
             </div>
 
-            {/* Layer 2: Santa & Reindeer flying in upper-right Christmas sky */}
+            {/* Layer 2: Santa & Reindeer flying cleanly in upper-right sky */}
             <img
               src="/images/christmas/santa-sleigh.png"
               alt=""
               aria-hidden="true"
-              className="pointer-events-none select-none hidden min-[420px]:block absolute top-11 right-10 sm:top-10 sm:right-14 w-20 sm:w-28 md:w-32 h-auto object-contain z-10 opacity-95 dh-sleigh-float drop-shadow-[0_2px_6px_rgba(120,85,20,0.16)]"
+              className="pointer-events-none select-none hidden sm:block absolute top-10 right-12 w-24 md:w-28 h-auto object-contain z-10 opacity-95 dh-sleigh-float drop-shadow-[0_2px_6px_rgba(120,85,20,0.16)]"
             />
 
-            {/* Layer 2b: Warm fairy lights tucked directly behind/along the pine garland */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute -bottom-1.5 right-0 sm:right-2 w-44 sm:w-52 md:w-60 h-14 sm:h-16 overflow-hidden -rotate-2 z-10"
-              style={{
-                maskImage:
-                  'linear-gradient(to right, transparent 0%, black 18%, black 88%, transparent 100%)',
-                WebkitMaskImage:
-                  'linear-gradient(to right, transparent 0%, black 18%, black 88%, transparent 100%)',
-              }}
-            >
-              <img
-                src="/images/christmas/chrismats_lights.webp"
-                alt=""
-                className="w-full h-auto block opacity-75 drop-shadow-[0_0_8px_rgba(245,158,11,0.45)]"
-              />
-            </div>
-
-            {/* Layer 3a: Pine garland resting along the snow-covered divider */}
-            <img
-              src="/images/christmas/christmas-pine-garland.png"
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute right-4 sm:right-7 -bottom-5 sm:-bottom-6 w-36 sm:w-44 md:w-48 h-auto object-contain z-[15] -rotate-2 drop-shadow-[0_3px_5px_rgba(15,23,42,0.14)]"
-            />
-
-            {/* Layer 3b: Soft irregular snow-covered divider */}
+            {/* Layer 2b: Soft irregular snow-covered divider behind foreground decorations */}
             <svg
               aria-hidden="true"
               viewBox="0 0 1200 72"
               preserveAspectRatio="none"
-              className="pointer-events-none select-none absolute bottom-0 left-0 right-0 w-full h-7 sm:h-8 z-[18]"
+              className="pointer-events-none select-none absolute bottom-0 left-0 right-0 w-full h-5 sm:h-6 z-[12]"
             >
               <path
                 d="M0,44 C110,18 220,48 340,32 C460,16 580,48 700,30 C830,12 960,44 1090,22 C1145,13 1178,18 1200,26 L1200,72 L0,72 Z"
@@ -490,11 +464,37 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
               />
             </svg>
 
+            {/* Layer 3a: Soft subtle warm fairy glow behind the pine garland */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none select-none hidden sm:block absolute bottom-1 right-12 w-36 md:w-44 h-11 overflow-hidden -rotate-2 z-[15]"
+              style={{
+                maskImage:
+                  'radial-gradient(ellipse 85% 75% at 50% 45%, black 35%, transparent 95%)',
+                WebkitMaskImage:
+                  'radial-gradient(ellipse 85% 75% at 50% 45%, black 35%, transparent 95%)',
+              }}
+            >
+              <img
+                src="/images/christmas/chrismats_lights.webp"
+                alt=""
+                className="w-full h-auto block opacity-60 blur-[0.3px]"
+              />
+            </div>
+
+            {/* Layer 3b: Intact pine garland resting ON the snowy divider */}
+            <img
+              src="/images/christmas/christmas-pine-garland.png"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none select-none hidden sm:block absolute right-14 -bottom-1 w-32 md:w-36 h-auto object-contain z-[16] -rotate-2 drop-shadow-[0_3px_5px_rgba(15,23,42,0.14)]"
+            />
+
             {/* Layer 4a: Sitting Elf on the right end of the snowy border */}
             <img
               src="/images/christmas/elf_sitting.png"
               alt="Festive Christmas elf"
-              className="pointer-events-none select-none absolute right-1 sm:right-2 -bottom-1 w-14 sm:w-[68px] md:w-[74px] h-auto object-contain z-20 drop-shadow-[0_4px_8px_rgba(15,23,42,0.18)]"
+              className="pointer-events-none select-none absolute right-1.5 -bottom-0.5 w-12 sm:w-16 md:w-[68px] h-auto object-contain z-20 drop-shadow-[0_4px_8px_rgba(15,23,42,0.18)]"
             />
 
             {/* Content Layer: Badges, Ribbon, Party label & Title */}
@@ -564,7 +564,7 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
                 </span>
               </div>
 
-              <div className="mt-3 pr-20 sm:pr-32">
+              <div className="mt-3 pr-14 sm:pr-44 md:pr-48">
                 <h3 className="text-xl font-serif font-bold text-slate-900 leading-snug">
                   {loc.name}
                 </h3>
@@ -630,21 +630,20 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
                 </div>
               )}
 
-              {/* Seasonal Deadline & Clinical Disclaimer */}
-              <div className="mt-2.5 rounded-lg border border-amber-200/80 bg-[#fcfaf2] px-3 py-2 text-[11px] leading-snug">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                  <span className="font-extrabold uppercase tracking-wider text-[#854d0e]">
+              {/* Seasonal Deadline & Clinical Disclaimer (clean compact editorial styling) */}
+              <div className="mt-2.5 pt-2 border-t border-slate-100 text-[11px] leading-snug space-y-1">
+                <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-slate-700">
+                  <span className="font-extrabold uppercase tracking-wider text-[10px] text-[#854d0e] bg-amber-100/80 px-1.5 py-0.5 rounded">
                     CHRISTMAS OFFER
                   </span>
-                  <span className="text-amber-300">·</span>
                   <span className="font-semibold text-slate-800">
                     {CHRISTMAS_BOOKING_DEADLINE}
                   </span>
+                  <span className="text-slate-600">
+                    {CHRISTMAS_OFFER_PERIOD_RULE}
+                  </span>
                 </div>
-                <p className="mt-1 font-medium text-slate-700">
-                  {CHRISTMAS_OFFER_PERIOD_RULE}
-                </p>
-                <p className="mt-1 text-slate-500">
+                <p className="text-slate-500">
                   {CHRISTMAS_CLINICAL_DISCLAIMER}
                 </p>
               </div>
