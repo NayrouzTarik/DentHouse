@@ -267,14 +267,6 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
               ))}
             </div>
 
-            {/* Subtle flying Santa & sleigh in the right upper sky */}
-            <img
-              src="/images/christmas/santa-sleigh.png"
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none select-none hidden md:block absolute top-1.5 right-52 lg:right-60 w-14 h-auto object-contain z-10 opacity-90 dh-sleigh-float drop-shadow-[0_2px_5px_rgba(120,85,20,0.18)]"
-            />
-
             {/* Whisper-soft snow line along bottom */}
             <svg
               aria-hidden="true"
@@ -336,14 +328,21 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                 </div>
               </div>
 
-              <Link
-                to="/packages"
-                className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#071830] via-[#102b4f] to-[#081a34] hover:from-[#0b2345] hover:via-[#153766] hover:to-[#0b2345] text-white text-xs font-bold shadow-md transition-all whitespace-nowrap border border-amber-300/25"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                <span>{tr('View Christmas Offers', 'Zobacz Oferty Świąteczne', 'Voir les Offres de Noël', 'Ver Ofertas de Navidad')}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+              <div className="shrink-0 flex items-center justify-between md:justify-end gap-4">
+                <Link
+                  to="/packages"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#071830] via-[#102b4f] to-[#081a34] hover:from-[#0b2345] hover:via-[#153766] hover:to-[#0b2345] text-white text-xs font-bold shadow-md transition-all whitespace-nowrap border border-amber-300/25"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                  <span>{tr('View Christmas Offers', 'Zobacz Oferty Świąteczne', 'Voir les Offres de Noël', 'Ver Ofertas de Navidad')}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <img
+                  src="/images/christmas/elf-toothbrush.png"
+                  alt="Festive dental elf"
+                  className="pointer-events-none select-none w-14 sm:w-16 lg:w-20 h-auto -my-3 sm:-mb-5 object-contain shrink-0 drop-shadow-[0_4px_8px_rgba(15,23,42,0.2)]"
+                />
+              </div>
             </div>
           </div>
         )}
