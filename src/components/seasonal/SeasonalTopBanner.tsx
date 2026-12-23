@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, X } from 'lucide-react';
+import { ArrowRight, Gift, Sparkles } from 'lucide-react';
 import { useSeasonalTheme } from '../../config/seasonalTheme';
-import { getWhatsAppUrl } from '../../data/dentHouseData';
 
 const HIDDEN_BANNER_PATHS = new Set([
   '/consultation',
@@ -19,101 +18,65 @@ const HIDDEN_BANNER_PATHS = new Set([
 ]);
 
 /**
- * Responsive seasonal top banner layered cleanly above Navbar.
- * - Preserves full 2000x250 (8:1) banner uncropped across laptops, ultrawide monitors, and zoom levels
- * - Pairs the uncropped visual strip with a crisp, thumb-friendly text & CTA bar on small phones (<640px)
- * - Automatically hidden on distraction-free form, legal, conversion, and internal routes
+ * Ultra-slim (~38-42px) seasonal top announcement bar inspired by clean e-commerce headers.
+ * - No close button (always visible across discovery pages)
+ * - Clicking anywhere navigates directly to /packages
+ * - Fully fluid across phones (320px+), laptops, ultrawide monitors, and browser zoom levels
  */
 export const SeasonalTopBanner: React.FC = () => {
   const seasonal = useSeasonalTheme();
   const { pathname } = useLocation();
-  const [dismissed, setDismissed] = useState(false);
 
   const { topBanner } = seasonal;
   const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
 
-  if (!topBanner.enabled || dismissed || HIDDEN_BANNER_PATHS.has(normalizedPath)) {
+  if (!topBanner.enabled || HIDDEN_BANNER_PATHS.has(normalizedPath)) {
     return null;
   }
 
-  const isOnPackages = normalizedPath === '/packages';
-  const targetHref = getWhatsAppUrl(topBanner.whatsappMessage);
-
-  const renderBannerLink = (children: React.ReactNode, className: string) =>
-    isOnPackages ? (
-      <a
-        href={targetHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={className}
-        aria-label={`${topBanner.highlight} — ${topBanner.message} (${topBanner.dateRange || ''})`}
-      >
-        {children}
-      </a>
-    ) : (
-      <Link
-        to={topBanner.ctaTo}
-        className={className}
-        aria-label={`${topBanner.highlight} — ${topBanner.message} (${topBanner.dateRange || ''})`}
-      >
-        {children}
-      </Link>
-    );
-
   return (
-    <aside
-      aria-label="Seasonal Christmas Promotion"
-      className="relative z-50 w-full overflow-hidden bg-gradient-to-r from-[#07182d] via-[#0b2340] to-[#07182d] border-b border-amber-300/25 select-none"
+    <Link
+      to={topBanner.ctaTo || '/packages'}
+      aria-label={`${topBanner.highlight} — ${topBanner.message} (${topBanner.dateRange || ''})`}
+      className="group relative z-50 block w-full bg-gradient-to-r from-[#07182d] via-[#0d2746] to-[#07182d] hover:via-[#113157] text-white border-b border-amber-300/30 transition-colors select-none cursor-pointer"
     >
-      {/* Subtle seamless edge vignette matching the artwork edges on ultrawide screens */}
-      <div className="relative max-w-[1360px] mx-auto">
-        {topBanner.imageSrc &&
-          renderBannerLink(
-            <div className="relative w-full aspect-[8/1] flex items-center justify-center overflow-hidden">
-              <img
-                src={topBanner.imageSrc}
-                alt={topBanner.imageAlt || topBanner.highlight}
-                width={2000}
-                height={250}
-                draggable={false}
-                loading="eager"
-                decoding="async"
-                className="w-full h-full object-contain object-center pointer-events-none"
-              />
-            </div>,
-            'block w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300'
-          )}
+      <div className="max-w-[1460px] mx-auto px-3 sm:px-6 min-h-[38px] sm:min-h-[40px] py-1.5 flex items-center justify-center gap-2 sm:gap-4 text-[11px] sm:text-xs leading-tight overflow-hidden">
+        {/* Part 1: Christmas Highlight */}
+        <span className="inline-flex items-center gap-1.5 shrink-0 font-semibold text-amber-200">
+          <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+          <span className="font-serif italic tracking-wide text-[12px] sm:text-[13px]">
+            {topBanner.highlight}
+          </span>
+        </span>
 
-        {/* Mobile & compact tablet (<768px) crisp action bar so dates & CTA stay large, sharp, and easy to tap */}
-        <div className="md:hidden px-3 py-2 bg-[#07182d]/95 border-t border-amber-300/15 flex items-center justify-between gap-2">
-          <div className="min-w-0 leading-tight">
-            <p className="text-[11px] font-bold text-amber-200 truncate">
-              {topBanner.message}
-            </p>
-            {topBanner.dateRange && (
-              <p className="text-[10px] text-slate-300 truncate">{topBanner.dateRange}</p>
-            )}
-          </div>
+        <span className="text-slate-500/70 font-light" aria-hidden="true">
+          |
+        </span>
 
-          {renderBannerLink(
-            <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-b from-[#dc2626] to-[#991b1b] border border-amber-300/70 text-white text-[10px] font-bold tracking-wide uppercase shadow-xs whitespace-nowrap shrink-0">
-              <span>{topBanner.ctaLabel}</span>
-              <ArrowRight className="w-3 h-3" />
-            </span>,
-            'shrink-0'
-          )}
-        </div>
+        {/* Part 2: Offer Message */}
+        <span className="inline-flex items-center gap-1.5 truncate font-medium text-slate-100">
+          <Gift className="w-3.5 h-3.5 text-rose-400 shrink-0 hidden min-[400px]:inline" />
+          <span className="truncate">{topBanner.message}</span>
+        </span>
 
-        {/* Subtle Dismiss Button (top-right, safe touch spacing on all viewports) */}
-        <button
-          type="button"
-          onClick={() => setDismissed(true)}
-          aria-label="Close seasonal announcement banner"
-          className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2.5 w-6 h-6 rounded-full bg-slate-950/65 hover:bg-slate-950/90 text-slate-200 hover:text-white border border-white/15 flex items-center justify-center transition-colors cursor-pointer z-10"
-        >
-          <X className="w-3.5 h-3.5" />
-        </button>
+        {/* Part 3: Date Range (hidden cleanly only on ultra-narrow <640px phones so nothing wraps awkwardly) */}
+        {topBanner.dateRange && (
+          <>
+            <span className="hidden md:inline text-slate-500/70 font-light" aria-hidden="true">
+              |
+            </span>
+            <span className="hidden md:inline text-[11px] font-medium text-sky-200/90 whitespace-nowrap">
+              {topBanner.dateRange}
+            </span>
+          </>
+        )}
+
+        {/* Part 4: Compact Action Pill */}
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gradient-to-b from-[#dc2626] to-[#991b1b] border border-amber-300/60 text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-wider whitespace-nowrap shrink-0 shadow-2xs group-hover:brightness-110 transition-all">
+          <span>{topBanner.ctaLabel}</span>
+          <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+        </span>
       </div>
-    </aside>
+    </Link>
   );
 };
