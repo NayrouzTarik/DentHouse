@@ -509,17 +509,38 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
                     </span>
                   </div>
 
-                  {/* Gold CHRISTMAS EXCLUSIVE ribbon */}
-                  <div className="relative inline-flex items-center justify-center px-10 sm:px-12 pt-1 pb-2 min-h-[33px] sm:min-h-[35px]">
-                    <img
-                      src="/images/christmas/ribbon.png"
-                      alt=""
-                      aria-hidden="true"
-                      className="pointer-events-none select-none absolute inset-0 w-full h-full object-fill drop-shadow-[0_2px_4px_rgba(120,85,20,0.22)]"
-                    />
-                    <span className="relative z-10 text-[8.5px] sm:text-[9.5px] font-bold uppercase tracking-[0.06em] text-[#2d1b00] leading-none whitespace-nowrap [text-shadow:0_1px_0_rgba(255,248,220,0.45)]">
-                      CHRISTMAS EXCLUSIVE
-                    </span>
+                  {/* Bespoke champagne-gold notched CHRISTMAS EXCLUSIVE ribbon */}
+                  <div className="inline-flex drop-shadow-[0_2px_4px_rgba(146,108,36,0.2)]">
+                    <div
+                      className="relative inline-flex items-center gap-1.5 pl-2.5 pr-4 py-[5px] text-[#4a3208]"
+                      style={{
+                        background:
+                          'linear-gradient(105deg, #f8ecc4 0%, #edd48f 42%, #f4e4b3 68%, #dfc070 100%)',
+                        clipPath:
+                          'polygon(0% 0%, 100% 0%, calc(100% - 7px) 50%, 100% 100%, 0% 100%)',
+                        borderRadius: '4px 0 0 4px',
+                      }}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-white/65"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-[1px] bg-[#b68f3c]/45"
+                      />
+                      <svg
+                        viewBox="0 0 16 16"
+                        aria-hidden="true"
+                        className="w-3 h-3 shrink-0 text-[#2b5b3b]"
+                        fill="currentColor"
+                      >
+                        <path d="M8 1.2L4.2 6h2.1L3.2 10.2h2.4L2.8 13.5h4.4V15h1.6v-1.5h4.4l-2.8-3.3h2.4L9.7 6h2.1L8 1.2z" />
+                      </svg>
+                      <span className="relative z-10 text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-[0.08em] leading-none whitespace-nowrap">
+                        CHRISTMAS EXCLUSIVE
+                      </span>
+                    </div>
                   </div>
                 </div>
 
