@@ -46,3 +46,51 @@
     opacity: 0 !important;
   }
 }
+
+@keyframes dh-twinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes dh-snowfall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(8px, 60px, 0);
+    opacity: 0;
+  }
+}
+
+.dh-twinkle-a {
+  animation: dh-twinkle 2.6s ease-in-out infinite;
+}
+
+.dh-twinkle-b {
+  animation: dh-twinkle 3.2s ease-in-out 0.9s infinite;
+}
+
+.dh-snowflake {
+  animation: dh-snowfall linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dh-twinkle-a,
+  .dh-twinkle-b,
+  .dh-snowflake {
+    animation: none !important;
+  }
+}

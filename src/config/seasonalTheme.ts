@@ -15,6 +15,8 @@ export interface SeasonalThemeConfig {
     enabled: boolean;
     imageSrc?: string;
     imageAlt?: string;
+    elfImageSrc?: string;
+    sleighImageSrc?: string;
     badge?: string;
     message: string;
     highlight: string;
