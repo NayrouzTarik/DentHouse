@@ -10,6 +10,8 @@ import {
 } from '../data/dentHouseData';
 import { useCurrency, CURRENCIES, formatCurrencyAmount } from '../contexts/CurrencyContext';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useSeasonalTheme } from '../config/seasonalTheme';
+import { getChristmasPackagePricing } from '../config/christmasOffers';
 import { getTranslatedExtra, getTranslatedPackageSummary, trPackageText } from '../contexts/siteLocales';
 import {
   Users,
@@ -42,6 +44,8 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
 
   const { currency, setCurrency, formatPrice } = useCurrency();
   const { lang, t, tr } = useLanguage();
+  const seasonal = useSeasonalTheme();
+  const isChristmas = seasonal.id === 'christmas';
 
   const partyCount = partyType === 'solo' ? 1 : partyType === 'duo' ? 2 : 3;
   const isBonding = treatmentId === 'bonding';
@@ -57,6 +61,9 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
   const activeStdPkg = findPackage(partyType, 'treatment_only');
   const activeFullPkg = findPackage(partyType, 'with_stay');
   const activePkg = isFullPackage ? activeFullPkg : activeStdPkg;
+  const activeChristmasOffer = isChristmas
+    ? getChristmasPackagePricing(activePkg, currency)
+    : null;
 
   const baseNights = isBonding ? 2 : 4;
   const totalNights = isFullPackage ? baseNights + extraNights : 0;
@@ -212,6 +219,42 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
             ))}
           </div>
         </div>
+
+        {/* Plan C Seasonal Clarity Strip (Only shown in Christmas Mode) */}
+        {isChristmas && (
+          <div className="mt-5 rounded-2xl border border-[#e3d2ab] bg-gradient-to-r from-[#fbf7ec] via-white to-[#fbf7ec] px-4 sm:px-5 py-3.5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-[#5b3d0c] bg-amber-100/90 border border-amber-300/80 px-2.5 py-0.5 rounded-full">
+                  CHRISTMAS OFFER · 23 Dec 2026 – 31 Jan 2027
+                </span>
+                <span className="text-xs font-bold text-slate-900">
+                  {tr(
+                    'Calculator shows standard year-round prices',
+                    'Kalkulator pokazuje standardowe ceny całoroczne',
+                    'Le calculateur affiche les tarifs standards à l’année',
+                    'La calculadora muestra tarifas estándar todo el año'
+                  )}
+                </span>
+              </div>
+              <p className="text-xs text-slate-600 leading-snug">
+                {tr(
+                  'Visiting Marrakech between 23 Dec 2026 and 31 Jan 2027? Seasonal Christmas savings apply when both booking and clinic treatment take place within this window — original prices apply after 31 January 2027.',
+                  'Odwiedzasz Marrakesz między 23 gru 2026 a 31 sty 2027? Świąteczne zniżki obowiązują wyłącznie dla rezerwacji i leczenia w tym terminie — po 31 stycznia 2027 obowiązują ceny standardowe.',
+                  'Vous venez à Marrakech entre le 23 déc. 2026 et le 31 janv. 2027 ? Les tarifs de Noël s’appliquent si la réservation et les soins ont lieu durant cette période — les tarifs habituels s’appliquent ensuite.',
+                  '¿Visitas Marrakech entre el 23 dic 2026 y el 31 ene 2027? Los descuentos navideños aplican solo si reserva y tratamiento se realizan en esas fechas — después rige el precio habitual.'
+                )}
+              </p>
+            </div>
+            <Link
+              to="/packages"
+              className="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#0a1c36] hover:bg-[#132f54] text-white text-xs font-bold shadow-xs transition-colors whitespace-nowrap"
+            >
+              <span>{tr('View Christmas Offers', 'Zobacz Oferty Świąteczne', 'Voir les Offres de Noël', 'Ver Ofertas de Navidad')}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        )}
 
         {/* 4-Step Custom Plan Builder */}
         <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
@@ -811,6 +854,37 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                   <span className="font-extrabold text-emerald-300">
                     {tr('Save', 'Oszczędzasz', 'Économie', 'Ahorra')} {formatPrice(groupSavings)}
                   </span>
+                </div>
+              )}
+
+              {/* Plan C Seasonal Note Inside Summary Card (Only in Christmas Mode) */}
+              {isChristmas && activeChristmasOffer && (
+                <div className="mt-3.5 p-3 rounded-xl bg-amber-400/10 border border-amber-300/30 text-[11px] leading-snug relative z-10 space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-extrabold uppercase tracking-wider text-amber-300 text-[10px]">
+                      Christmas Offer (23 Dec – 31 Jan)
+                    </span>
+                    <span className="font-bold text-emerald-300 shrink-0">
+                      Save {formatPrice(activeChristmasOffer.savingsAmount)}
+                    </span>
+                  </div>
+                  <p className="text-slate-300">
+                    {tr(
+                      `For clinic visits completed between 23 Dec 2026 – 31 Jan 2027, this base package is ${formatPrice(activeChristmasOffer.christmasTotal)} on `,
+                      `Dla wizyt zrealizowanych między 23 gru 2026 a 31 sty 2027 ten pakiet bazowy kosztuje ${formatPrice(activeChristmasOffer.christmasTotal)} w zakładce `,
+                      `Pour une visite effectuée entre le 23 déc. 2026 et le 31 janv. 2027, ce forfait de base passe à ${formatPrice(activeChristmasOffer.christmasTotal)} sur `,
+                      `Para visitas realizadas entre el 23 dic 2026 y el 31 ene 2027, este paquete base es de ${formatPrice(activeChristmasOffer.christmasTotal)} en `
+                    )}
+                    <Link to="/packages" className="font-bold text-amber-300 hover:text-amber-200 underline">
+                      Packages
+                    </Link>
+                    {tr(
+                      ' (visits after 31 Jan remain at standard rates above).',
+                      ' (po 31 sty obowiązują powyższe ceny standardowe).',
+                      ' (après le 31 janv., les tarifs standards ci-dessus s’appliquent).',
+                      ' (después del 31 ene aplican las tarifas estándar).'
+                    )}
+                  </p>
                 </div>
               )}
 
