@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import { useSeasonalTheme } from '../../config/seasonalTheme';
 
 const HIDDEN_BANNER_PATHS = new Set([
@@ -17,42 +17,49 @@ const HIDDEN_BANNER_PATHS = new Set([
   '/clinic-inbox',
 ]);
 
-const LIGHT_BULBS = [
-  { x: 4, y: 10, delay: 'a' },
-  { x: 10, y: 16, delay: 'b' },
-  { x: 17, y: 11, delay: 'a' },
-  { x: 24, y: 7, delay: 'b' },
-  { x: 31, y: 14, delay: 'a' },
-  { x: 39, y: 9, delay: 'b' },
-  { x: 47, y: 7, delay: 'a' },
-  { x: 55, y: 13, delay: 'b' },
-  { x: 63, y: 8, delay: 'a' },
-  { x: 71, y: 14, delay: 'b' },
-  { x: 79, y: 8, delay: 'a' },
-  { x: 86, y: 15, delay: 'b' },
-  { x: 92, y: 10, delay: 'a' },
-  { x: 97, y: 14, delay: 'b' },
+const FAIRY_LIGHTS = [
+  { x: 3, y: 7, color: 'bg-amber-200', glow: 'shadow-[0_0_9px_2px_rgba(253,224,71,0.85)]', delay: 'a' },
+  { x: 9, y: 14, color: 'bg-rose-300', glow: 'shadow-[0_0_8px_2px_rgba(253,164,175,0.7)]', delay: 'b' },
+  { x: 15, y: 9, color: 'bg-amber-200', glow: 'shadow-[0_0_10px_2px_rgba(251,191,36,0.9)]', delay: 'a' },
+  { x: 22, y: 5, color: 'bg-sky-200', glow: 'shadow-[0_0_8px_2px_rgba(125,211,252,0.75)]', delay: 'b' },
+  { x: 29, y: 12, color: 'bg-amber-200', glow: 'shadow-[0_0_9px_2px_rgba(253,224,71,0.85)]', delay: 'a' },
+  { x: 36, y: 7, color: 'bg-emerald-200', glow: 'shadow-[0_0_8px_2px_rgba(110,231,183,0.65)]', delay: 'b' },
+  { x: 43, y: 12, color: 'bg-amber-200', glow: 'shadow-[0_0_10px_2px_rgba(251,191,36,0.9)]', delay: 'a' },
+  { x: 51, y: 6, color: 'bg-amber-100', glow: 'shadow-[0_0_9px_2px_rgba(254,240,138,0.85)]', delay: 'b' },
+  { x: 58, y: 13, color: 'bg-rose-300', glow: 'shadow-[0_0_8px_2px_rgba(253,164,175,0.7)]', delay: 'a' },
+  { x: 65, y: 7, color: 'bg-amber-200', glow: 'shadow-[0_0_9px_2px_rgba(253,224,71,0.85)]', delay: 'b' },
+  { x: 72, y: 12, color: 'bg-sky-200', glow: 'shadow-[0_0_8px_2px_rgba(125,211,252,0.75)]', delay: 'a' },
+  { x: 79, y: 6, color: 'bg-amber-200', glow: 'shadow-[0_0_10px_2px_rgba(251,191,36,0.9)]', delay: 'b' },
+  { x: 86, y: 13, color: 'bg-emerald-200', glow: 'shadow-[0_0_8px_2px_rgba(110,231,183,0.65)]', delay: 'a' },
+  { x: 92, y: 8, color: 'bg-amber-200', glow: 'shadow-[0_0_9px_2px_rgba(253,224,71,0.85)]', delay: 'b' },
+  { x: 97, y: 12, color: 'bg-rose-300', glow: 'shadow-[0_0_8px_2px_rgba(253,164,175,0.7)]', delay: 'a' },
 ] as const;
 
-const SNOWFLAKES = [
-  { left: '5%', size: 3, duration: '4.8s', delay: '0s' },
-  { left: '14%', size: 2.5, duration: '5.6s', delay: '1.1s' },
-  { left: '23%', size: 4, duration: '4.9s', delay: '0.4s' },
-  { left: '34%', size: 2.5, duration: '6.2s', delay: '1.7s' },
-  { left: '44%', size: 3.5, duration: '5.1s', delay: '0.6s' },
-  { left: '56%', size: 2.5, duration: '5.9s', delay: '2.0s' },
-  { left: '67%', size: 4, duration: '4.7s', delay: '0.3s' },
-  { left: '78%', size: 3, duration: '5.4s', delay: '1.4s' },
-  { left: '88%', size: 3.5, duration: '5.0s', delay: '0.9s' },
-  { left: '95%', size: 3, duration: '5.7s', delay: '2.3s' },
+const CRYSTALS = [
+  { left: '6%', size: 11, duration: '4.8s', delay: '0s', opacity: 0.7 },
+  { left: '16%', size: 8, duration: '5.8s', delay: '1.2s', opacity: 0.5 },
+  { left: '26%', size: 12, duration: '5.1s', delay: '0.4s', opacity: 0.65 },
+  { left: '37%', size: 9, duration: '6.2s', delay: '1.9s', opacity: 0.45 },
+  { left: '48%', size: 10, duration: '5.3s', delay: '0.7s', opacity: 0.55 },
+  { left: '59%', size: 8, duration: '5.9s', delay: '2.2s', opacity: 0.5 },
+  { left: '69%', size: 12, duration: '4.9s', delay: '0.2s', opacity: 0.7 },
+  { left: '79%', size: 9, duration: '5.6s', delay: '1.5s', opacity: 0.55 },
+  { left: '89%', size: 11, duration: '5.0s', delay: '0.9s', opacity: 0.65 },
+  { left: '96%', size: 8, duration: '6.0s', delay: '2.4s', opacity: 0.5 },
 ] as const;
+
+const SnowflakeIcon: React.FC<{ size: number }> = ({ size }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+    <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
+  </svg>
+);
 
 /**
- * 2026 Minimalist Luxury Christmas Announcement Bar:
- * - Clean geometric typography (Plus Jakarta Sans, zero retro cursive) + crisp matte-white CTA pill
- * - Isolated transparent Elf (left) & Santa Sleigh (right) PNGs framed smoothly in midnight sky
- * - Subtle draped gold string lights + soft falling CSS snowflakes across all screen widths & zoom levels
- * - Zero close button; clicking anywhere opens /packages
+ * Lively, 2026-modern Christmas top announcement bar:
+ * - Rich winter sapphire-to-twilight sky with aurora center glow + crisp drifting SVG crystal snowflakes
+ * - Warm colorful fairy lights draping along top edge & subtle snowy hill accents
+ * - Tighter centered framing (`max-w-5xl`) so Elf (walking on snow bank) and floating Santa Sleigh (with gold stardust trail) frame the offer with zero dead gaps
+ * - Crisp 2026 typography + shimmering sky-blue CTA pill; zero close button; clicking opens /packages
  */
 export const SeasonalTopBanner: React.FC = () => {
   const seasonal = useSeasonalTheme();
@@ -69,125 +76,150 @@ export const SeasonalTopBanner: React.FC = () => {
     <Link
       to={topBanner.ctaTo || '/packages'}
       aria-label={`${topBanner.highlight} — ${topBanner.message} (${topBanner.dateRange || ''})`}
-      className="group relative z-50 block w-full overflow-hidden bg-[linear-gradient(90deg,#05101f_0%,#091c36_22%,#0e294d_50%,#091c36_78%,#05101f_100%)] border-b border-white/15 select-none cursor-pointer"
+      className="group relative z-50 block w-full overflow-hidden bg-[linear-gradient(100deg,#06152b_0%,#0c2b52_28%,#124073_50%,#0c2b52_72%,#06152b_100%)] border-b border-sky-300/25 select-none cursor-pointer"
     >
-      {/* Draped Minimal Gold String Light Wire */}
+      {/* Warm Festive Aurora Backlights (gives depth & life behind characters & center CTA) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_38%_140%_at_50%_50%,rgba(56,189,248,0.22),transparent_70%),radial-gradient(circle_at_15%_75%,rgba(251,191,36,0.16),transparent_42%),radial-gradient(circle_at_85%_45%,rgba(251,191,36,0.2),transparent_45%)]"
+      />
+
+      {/* Draped Evergreen Garland Cable + Glowing Fairy Lights */}
       <svg
-        viewBox="0 0 1000 24"
+        viewBox="0 0 1200 26"
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 w-full h-5 opacity-75"
+        className="pointer-events-none absolute inset-x-0 top-0 w-full h-5 opacity-95"
       >
         <path
-          d="M0,3 Q95,19 200,5 T400,6 T600,6 T800,6 T1000,4"
+          d="M0,4 Q90,21 190,6 T390,7 T590,6 T790,7 T990,6 T1200,4"
           fill="none"
-          stroke="rgba(253, 230, 138, 0.24)"
-          strokeWidth="1"
+          stroke="rgba(253, 230, 138, 0.38)"
+          strokeWidth="1.2"
         />
       </svg>
 
-      {/* Soft Warm Champagne Micro-Bulbs */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-5">
-        {LIGHT_BULBS.map((bulb, idx) => (
+        {FAIRY_LIGHTS.map((bulb, idx) => (
           <span
             key={idx}
             style={{ left: `${bulb.x}%`, top: `${bulb.y}px` }}
-            className={`absolute w-1.5 h-1.5 rounded-full bg-amber-200/90 shadow-[0_0_7px_1.5px_rgba(253,224,71,0.55)] ${
+            className={`absolute w-1.5 h-1.5 rounded-full ${bulb.color} ${bulb.glow} ${
               bulb.delay === 'a' ? 'dh-twinkle-a' : 'dh-twinkle-b'
             }`}
           />
         ))}
       </div>
 
-      {/* Delicate Falling Snow Particles */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        {SNOWFLAKES.map((flake, idx) => (
+      {/* Crisp Crystalline Drifting Snowflakes */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden text-white/85">
+        {CRYSTALS.map((flake, idx) => (
           <span
             key={idx}
             style={{
               left: flake.left,
-              width: `${flake.size}px`,
-              height: `${flake.size}px`,
+              opacity: flake.opacity,
               animationDuration: flake.duration,
               animationDelay: flake.delay,
             }}
-            className="dh-snowflake absolute -top-2 rounded-full bg-white/75 shadow-[0_0_4px_rgba(255,255,255,0.6)]"
-          />
+            className="dh-snowflake absolute -top-3"
+          >
+            <SnowflakeIcon size={flake.size} />
+          </span>
         ))}
       </div>
 
-      {/* Subtle Edge Horizon Accent */}
+      {/* Soft Frost Horizon Snow Glow along bottom edge */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-amber-200/35 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-2 bg-gradient-to-t from-sky-100/15 to-transparent"
       />
 
-      {/* Fluid Responsive Bar Row */}
-      <div className="relative z-10 max-w-[1440px] mx-auto px-2.5 sm:px-6 h-[46px] sm:h-[54px] flex items-center justify-between gap-2 sm:gap-4">
-        {/* LEFT CHARACTER: Holiday Elf PNG */}
-        <div className="flex items-center shrink-0">
+      {/* Tight Centered Content Container (zero empty void between Elf, Offer, and Santa Sleigh) */}
+      <div className="relative z-10 max-w-5xl mx-auto px-2.5 sm:px-5 h-[50px] sm:h-[58px] flex items-center justify-between gap-2 sm:gap-4">
+        {/* LEFT CHARACTER: Elf on subtle snow mound */}
+        <div className="flex items-end shrink-0 h-full pb-0.5 relative">
           {topBanner.elfImageSrc && (
-            <div className="relative flex items-center justify-center">
+            <div className="relative flex items-end">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-full bg-amber-200/15 blur-md"
+                className="pointer-events-none absolute -bottom-1 -left-2 -right-2 h-3 rounded-full bg-white/30 blur-[5px]"
               />
               <img
                 src={topBanner.elfImageSrc}
-                alt="Festive Elf"
+                alt="Festive Elf bringing holiday gifts"
                 width={468}
                 height={655}
                 draggable={false}
-                className="relative h-9 sm:h-11 lg:h-12 w-auto object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] group-hover:scale-105 transition-transform duration-300"
+                className="relative h-10 sm:h-[50px] w-auto object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] group-hover:scale-105 transition-transform duration-300"
               />
             </div>
           )}
         </div>
 
-        {/* CENTER: Sleek 2026 Minimalist Typography + Crisp Pill */}
-        <div className="flex-1 min-w-0 flex items-center justify-center gap-2 sm:gap-3 md:gap-4 overflow-hidden font-sans">
-          <span className="hidden lg:inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.22em] uppercase text-amber-200/90 whitespace-nowrap shrink-0">
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-300 shadow-[0_0_6px_rgba(252,211,77,0.8)]" />
+        {/* CENTER: Lively 2026 Typography + Frosted Date Pill + Animated Shimmer CTA */}
+        <div className="flex-1 min-w-0 flex items-center justify-center gap-2 sm:gap-3 overflow-hidden font-sans">
+          <span className="hidden lg:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-300/15 border border-amber-300/35 text-amber-200 text-[10px] font-bold tracking-[0.16em] uppercase whitespace-nowrap shrink-0">
+            <Sparkles className="w-3 h-3 text-amber-300" />
             <span>{topBanner.highlight}</span>
           </span>
 
-          <span className="hidden lg:block w-px h-3.5 bg-white/15 shrink-0" aria-hidden="true" />
-
-          <span className="truncate text-[11.5px] sm:text-[13px] font-medium text-white tracking-[-0.01em]">
+          <span className="truncate text-[12px] sm:text-sm font-semibold text-white tracking-[-0.01em] drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)]">
             {topBanner.message}
           </span>
 
           {topBanner.dateRange && (
-            <>
-              <span className="hidden md:block w-px h-3.5 bg-white/15 shrink-0" aria-hidden="true" />
-              <span className="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/[0.07] border border-white/15 text-slate-200 text-[11px] font-normal tracking-wide whitespace-nowrap backdrop-blur-xs">
-                {topBanner.dateRange}
-              </span>
-            </>
+            <span className="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 text-sky-100 text-[11px] font-medium whitespace-nowrap backdrop-blur-xs">
+              {topBanner.dateRange}
+            </span>
           )}
 
-          {/* 2026 Sleek Matte-White Action Pill */}
-          <span className="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1 rounded-full bg-white text-slate-950 text-[10.5px] sm:text-[11.5px] font-semibold tracking-tight whitespace-nowrap shrink-0 shadow-[0_1px_12px_rgba(255,255,255,0.2)] group-hover:bg-sky-50 transition-all">
-            <span>{topBanner.ctaLabel}</span>
-            <ArrowRight className="w-3 h-3 text-[#0284C7] group-hover:translate-x-0.5 transition-transform" />
+          {/* 2026 Electric Sky-Blue Shimmer CTA Pill (matches Dent House brand + lively sheen) */}
+          <span className="relative overflow-hidden inline-flex items-center gap-1 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-gradient-to-r from-[#0284C7] via-[#0ea5e9] to-[#0284C7] border border-sky-300/60 text-white text-[10.5px] sm:text-xs font-bold tracking-tight whitespace-nowrap shrink-0 shadow-[0_0_16px_rgba(14,165,233,0.45)] group-hover:brightness-110 transition-all">
+            <span
+              aria-hidden="true"
+              className="dh-shimmer-sweep pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent"
+            />
+            <span className="relative z-10">{topBanner.ctaLabel}</span>
+            <ArrowRight className="relative z-10 w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
           </span>
         </div>
 
-        {/* RIGHT CHARACTER: Santa Sleigh + Reindeer PNG */}
-        <div className="hidden min-[380px]:flex items-center shrink-0 relative">
+        {/* RIGHT CHARACTER: Floating Santa Sleigh + Golden Comet Stardust Trail */}
+        <div className="hidden min-[390px]:flex items-center shrink-0 relative pr-1">
           {topBanner.sleighImageSrc && (
-            <div className="relative flex items-center justify-center">
-              <span
+            <div className="relative flex items-center">
+              {/* Sweeping Golden Stardust Trail behind the sleigh */}
+              <svg
+                viewBox="0 0 120 40"
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-1 rounded-full bg-amber-300/15 blur-md"
-              />
+                className="pointer-events-none hidden sm:block w-14 h-9 -mr-4 opacity-90"
+              >
+                <defs>
+                  <linearGradient id="dh-gold-trail" x1="0%" y1="50%" x2="100%" y2="50%">
+                    <stop offset="0%" stopColor="rgba(253, 224, 71, 0)" />
+                    <stop offset="100%" stopColor="rgba(253, 224, 71, 0.75)" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M4,30 Q55,34 114,18"
+                  fill="none"
+                  stroke="url(#dh-gold-trail)"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                />
+                <circle cx="48" cy="29" r="1.4" fill="#fef08a" />
+                <circle cx="72" cy="26" r="1.8" fill="#fde047" />
+                <circle cx="94" cy="21" r="1.3" fill="#fff" />
+              </svg>
+
               <img
                 src={topBanner.sleighImageSrc}
                 alt="Santa Sleigh and Reindeer"
                 width={920}
                 height={953}
                 draggable={false}
-                className="relative h-9 sm:h-11 lg:h-12 w-auto object-contain drop-shadow-[0_2px_8px_rgba(253,224,71,0.25)] group-hover:-translate-x-0.5 transition-transform duration-300"
+                className="dh-sleigh-float relative h-11 sm:h-[52px] w-auto object-contain drop-shadow-[0_2px_10px_rgba(253,224,71,0.35)]"
               />
             </div>
           )}
