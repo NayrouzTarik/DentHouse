@@ -220,78 +220,73 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
           </div>
         </div>
 
-        {/* Plan C Seasonal Clarity Invite (Only shown in Christmas Mode) */}
-        {isChristmas && (
-          <div className="mt-5 relative rounded-2xl border border-[#d6c294] bg-gradient-to-r from-[#ede3cf]/85 via-[#f8f3e7] to-[#ede3cf]/85 px-4 sm:px-6 py-4 sm:py-5 shadow-sm overflow-hidden">
-            {/* Subtle snowfall + twinkling stars */}
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-              {[
-                { left: '12%', size: 2.5, duration: '11s', delay: '0s' },
-                { left: '28%', size: 3, duration: '13s', delay: '2s' },
-                { left: '54%', size: 2.5, duration: '10.5s', delay: '1.2s' },
-                { left: '76%', size: 3, duration: '12.5s', delay: '3s' },
-                { left: '91%', size: 2, duration: '11.5s', delay: '0.6s' },
-              ].map((flake, idx) => (
-                <span
-                  key={idx}
-                  className="dh-card-snow absolute -top-2 rounded-full bg-white/90 shadow-[0_0_4px_rgba(255,255,255,0.9)]"
-                  style={{
-                    left: flake.left,
-                    width: `${flake.size}px`,
-                    height: `${flake.size}px`,
-                    animationDuration: flake.duration,
-                    animationDelay: flake.delay,
-                  }}
-                />
-              ))}
-              {[
-                { top: '20%', left: '66%', size: 8, delay: '0s' },
-                { top: '65%', left: '72%', size: 7, delay: '1.1s' },
-                { top: '24%', left: '94%', size: 8, delay: '0.6s' },
-              ].map((star, idx) => (
+        {/* 4-Step Custom Plan Builder */}
+        <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          {/* Steps Column (7 Cols) */}
+          <div className="lg:col-span-7 space-y-5">
+            {/* Plan C Seasonal Clarity Card (Matches Steps Column Width — Only shown in Christmas Mode) */}
+            {isChristmas && (
+              <div className="relative rounded-2xl border border-[#d6c294] bg-gradient-to-br from-[#ede3cf]/90 via-[#f8f3e7] to-[#f3ead6] px-4 sm:px-6 pt-4 sm:pt-5 pb-5 shadow-sm overflow-hidden">
+                {/* Subtle snowfall + twinkling stars */}
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+                  {[
+                    { left: '14%', size: 2.5, duration: '11s', delay: '0s' },
+                    { left: '38%', size: 3, duration: '13s', delay: '2s' },
+                    { left: '66%', size: 2.5, duration: '10.5s', delay: '1.2s' },
+                    { left: '84%', size: 3, duration: '12.5s', delay: '2.8s' },
+                  ].map((flake, idx) => (
+                    <span
+                      key={idx}
+                      className="dh-card-snow absolute -top-2 rounded-full bg-white/90 shadow-[0_0_4px_rgba(255,255,255,0.9)]"
+                      style={{
+                        left: flake.left,
+                        width: `${flake.size}px`,
+                        height: `${flake.size}px`,
+                        animationDuration: flake.duration,
+                        animationDelay: flake.delay,
+                      }}
+                    />
+                  ))}
+                  {[
+                    { top: '16%', left: '72%', size: 8, delay: '0s' },
+                    { top: '34%', left: '92%', size: 7, delay: '0.8s' },
+                  ].map((star, idx) => (
+                    <svg
+                      key={idx}
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      className="dh-star-pulse absolute text-amber-400/80 drop-shadow-[0_0_4px_rgba(245,158,11,0.45)]"
+                      style={{
+                        top: star.top,
+                        left: star.left,
+                        width: `${star.size}px`,
+                        height: `${star.size}px`,
+                        animationDelay: star.delay,
+                      }}
+                    >
+                      <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z" />
+                    </svg>
+                  ))}
+                </div>
+
+                {/* Whisper-soft snow wave along bottom */}
                 <svg
-                  key={idx}
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  className="dh-star-pulse absolute text-amber-400/80 drop-shadow-[0_0_4px_rgba(245,158,11,0.45)]"
-                  style={{
-                    top: star.top,
-                    left: star.left,
-                    width: `${star.size}px`,
-                    height: `${star.size}px`,
-                    animationDelay: star.delay,
-                  }}
+                  aria-hidden="true"
+                  viewBox="0 0 1200 40"
+                  preserveAspectRatio="none"
+                  className="pointer-events-none select-none absolute bottom-0 inset-x-0 w-full h-4 z-10 opacity-95"
                 >
-                  <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z" />
+                  <path
+                    d="M0,24 C180,8 360,32 540,18 C720,4 920,30 1080,14 C1140,8 1175,12 1200,18 L1200,40 L0,40 Z"
+                    fill="#ffffff"
+                  />
                 </svg>
-              ))}
-            </div>
 
-            {/* Whisper-soft snow line along bottom */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 1200 32"
-              preserveAspectRatio="none"
-              className="pointer-events-none select-none absolute bottom-0 inset-x-0 w-full h-3 z-10 opacity-90"
-            >
-              <path
-                d="M0,18 C160,6 320,26 480,14 C660,2 840,24 1020,12 C1110,6 1160,10 1200,14 L1200,32 L0,32 Z"
-                fill="#ffffff"
-              />
-            </svg>
-
-            <div className="relative z-20 flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="flex items-start sm:items-center gap-3.5 max-w-2xl">
-                <img
-                  src="/images/christmas/gift_watercolored.png"
-                  alt="Christmas gift"
-                  className="pointer-events-none select-none w-11 sm:w-14 h-auto object-contain shrink-0 drop-shadow-[0_4px_8px_rgba(120,85,20,0.22)]"
-                />
-                <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2">
+                <div className="relative z-20 flex items-end justify-between gap-3 sm:gap-5">
+                  <div className="space-y-2.5 flex-1 min-w-0">
                     <div className="inline-flex drop-shadow-[0_2px_4px_rgba(146,108,36,0.2)]">
                       <div
-                        className="relative inline-flex items-center gap-1.5 pl-2.5 pr-4 py-[4px] text-[#4a3208]"
+                        className="relative inline-flex items-center gap-1.5 pl-2.5 pr-4 py-[5px] text-[#4a3208]"
                         style={{
                           background:
                             'linear-gradient(105deg, #f8ecc4 0%, #edd48f 42%, #f4e4b3 68%, #dfc070 100%)',
@@ -308,49 +303,54 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                         </span>
                       </div>
                     </div>
-                    <span className="text-xs sm:text-sm font-serif font-bold text-slate-900">
-                      {tr(
-                        'Calculator estimates reflect standard year-round pricing',
-                        'Kalkulator pokazuje standardowe ceny całoroczne',
-                        'Le calculateur affiche les tarifs standards à l’année',
-                        'La calculadora muestra tarifas estándar todo el año'
-                      )}
-                    </span>
+
+                    <div>
+                      <h3 className="text-base sm:text-lg font-serif font-bold text-slate-900 leading-snug">
+                        {tr(
+                          'Calculator estimates reflect standard year-round pricing',
+                          'Kalkulator pokazuje standardowe ceny całoroczne',
+                          'Le calculateur affiche les tarifs standards à l’année',
+                          'La calculadora muestra tarifas estándar todo el año'
+                        )}
+                      </h3>
+                      <p className="mt-1 text-xs text-slate-600 leading-relaxed">
+                        {tr(
+                          'Visiting Marrakech between 23 Dec 2026 and 31 Jan 2027? Seasonal Christmas savings apply when both booking and clinic treatment take place within this period — original prices apply after 31 January 2027.',
+                          'Odwiedzasz Marrakesz między 23 gru 2026 a 31 sty 2027? Świąteczne zniżki obowiązują wyłącznie dla rezerwacji i leczenia w tym terminie — po 31 stycznia 2027 obowiązują ceny standardowe.',
+                          'Vous venez à Marrakech entre le 23 déc. 2026 et le 31 janv. 2027 ? Les tarifs de Noël s’appliquent si la réservation et les soins ont lieu durant cette période — les tarifs habituels s’appliquent ensuite.',
+                          '¿Visitas Marrakech entre el 23 dic 2026 y el 31 ene 2027? Los descuentos navideños aplican solo si reserva y tratamiento se realizan en esas fechas — después rige el precio habitual.'
+                        )}
+                      </p>
+                    </div>
+
+                    <div className="pt-0.5 flex flex-wrap items-center gap-3">
+                      <Link
+                        to="/packages"
+                        className="relative inline-flex items-center justify-center gap-2 pl-10 pr-4 py-2.5 rounded-xl bg-gradient-to-r from-[#071830] via-[#102b4f] to-[#081a34] hover:from-[#0b2345] hover:via-[#153766] hover:to-[#0b2345] text-white text-xs font-bold shadow-md transition-all whitespace-nowrap border border-amber-300/25"
+                      >
+                        <img
+                          src="/images/christmas/gift_watercolored.png"
+                          alt=""
+                          aria-hidden="true"
+                          className="pointer-events-none select-none absolute -left-1.5 -bottom-1 w-9 h-auto object-contain drop-shadow-[0_3px_5px_rgba(0,0,0,0.35)]"
+                        />
+                        <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                        <span>{tr('View Christmas Offers', 'Zobacz Oferty Świąteczne', 'Voir les Offres de Noël', 'Ver Ofertas de Navidad')}</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
                   </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    {tr(
-                      'Visiting Marrakech between 23 Dec 2026 and 31 Jan 2027? Seasonal Christmas savings apply when both booking and clinic treatment take place within this period — original prices apply after 31 January 2027.',
-                      'Odwiedzasz Marrakesz między 23 gru 2026 a 31 sty 2027? Świąteczne zniżki obowiązują wyłącznie dla rezerwacji i leczenia w tym terminie — po 31 stycznia 2027 obowiązują ceny standardowe.',
-                      'Vous venez à Marrakech entre le 23 déc. 2026 et le 31 janv. 2027 ? Les tarifs de Noël s’appliquent si la réservation et les soins ont lieu durant cette période — les tarifs habituels s’appliquent ensuite.',
-                      '¿Visitas Marrakech entre el 23 dic 2026 y el 31 ene 2027? Los descuentos navideños aplican solo si reserva y tratamiento se realizan en esas fechas — después rige el precio habitual.'
-                    )}
-                  </p>
+
+                  {/* Toothbrush Elf neatly framed on the right snow bank */}
+                  <img
+                    src="/images/christmas/elf-toothbrush.png"
+                    alt="Festive dental elf with candy-cane toothbrush"
+                    className="pointer-events-none select-none w-20 sm:w-28 md:w-32 h-auto -mb-3 sm:-mb-4 scale-[1.08] origin-bottom object-contain shrink-0 drop-shadow-[0_6px_10px_rgba(15,23,42,0.2)]"
+                  />
                 </div>
               </div>
+            )}
 
-              <div className="shrink-0 flex items-center justify-between md:justify-end gap-4">
-                <Link
-                  to="/packages"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#071830] via-[#102b4f] to-[#081a34] hover:from-[#0b2345] hover:via-[#153766] hover:to-[#0b2345] text-white text-xs font-bold shadow-md transition-all whitespace-nowrap border border-amber-300/25"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                  <span>{tr('View Christmas Offers', 'Zobacz Oferty Świąteczne', 'Voir les Offres de Noël', 'Ver Ofertas de Navidad')}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-                <img
-                  src="/images/christmas/elf-toothbrush.png"
-                  alt="Festive dental elf"
-                  className="pointer-events-none select-none w-14 sm:w-16 lg:w-20 h-auto -my-3 sm:-mb-5 object-contain shrink-0 drop-shadow-[0_4px_8px_rgba(15,23,42,0.2)]"
-                />
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* 4-Step Custom Plan Builder */}
-        <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          {/* Steps Column (7 Cols) */}
-          <div className="lg:col-span-7 space-y-5">
             {/* STEP 1: Select Treatment */}
             <div className="p-4 sm:p-5 rounded-2xl border border-slate-200/90 bg-white shadow-xs">
               <div className="flex items-center justify-between gap-2">
