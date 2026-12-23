@@ -3,8 +3,6 @@ import { Check, X, ShieldCheck, Sparkles, MessageCircle, ArrowRight, Award, Cale
 import { getWhatsAppUrl } from '../data/dentHouseData';
 import { SEOHead } from '../components/SEOHead';
 import { useLanguage } from '../contexts/LanguageContext';
-import { useSeasonalTheme } from '../config/seasonalTheme';
-import { SeasonalEditionPill } from '../components/seasonal/SeasonalSubtleAccent';
 
 interface AftercarePageProps {
   onOpenConsultation: () => void;
@@ -12,24 +10,15 @@ interface AftercarePageProps {
 
 export const AftercarePage: React.FC<AftercarePageProps> = () => {
   const { t, tr } = useLanguage();
-  const seasonal = useSeasonalTheme();
-  const isChristmas = seasonal.id === 'christmas';
   return (
     <div className="pt-6">
       <SEOHead routePath="/aftercare" />
 
       {/* Page Header */}
-      <div
-        className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-center max-w-4xl ${
-          isChristmas ? 'rounded-b-3xl bg-gradient-to-b from-[#fbf7ec]/85 to-white' : ''
-        }`}
-      >
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-1">
-          <span className="text-xs font-bold tracking-widest text-[#0284C7] uppercase font-sans">
-            {t('aftercare.eyebrow')}
-          </span>
-          {isChristmas && <SeasonalEditionPill />}
-        </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-center max-w-4xl">
+        <span className="text-xs font-bold tracking-widest text-[#0284C7] uppercase font-sans">
+          {t('aftercare.eyebrow')}
+        </span>
         <h1 className="text-3xl sm:text-5xl font-serif font-bold text-slate-900 mt-2 tracking-tight">
           {t('aftercare.title')}
         </h1>
@@ -508,9 +497,7 @@ export const AftercarePage: React.FC<AftercarePageProps> = () => {
                 href={getWhatsAppUrl("Hello, I would like to ask a question regarding your warranty and aftercare policy.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 py-3 px-5 rounded-xl text-xs sm:text-sm font-bold text-white transition-all shadow-xs ${
-                  isChristmas ? 'bg-[#0a1c36] hover:bg-[#132f54]' : 'bg-[#0284C7] hover:bg-[#0369A1]'
-                }`}
+                className="inline-flex items-center gap-2 py-3 px-5 rounded-xl text-xs sm:text-sm font-bold bg-[#0284C7] hover:bg-[#0369A1] text-white transition-all shadow-xs"
               >
                 <MessageCircle className="w-4 h-4 fill-white/20" />
                 <span>{tr('Ask Clinical Team on WhatsApp', 'Zapytaj Zespół na WhatsApp', 'Contacter l’Équipe sur WhatsApp', 'Consultar por WhatsApp')}</span>

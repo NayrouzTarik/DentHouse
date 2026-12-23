@@ -5,7 +5,6 @@ import { SEOHead } from '../components/SEOHead';
 import { ProtectedPdfModal, type DossierId } from '../components/ProtectedPdfModal';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useSeasonalTheme } from '../config/seasonalTheme';
-import { SeasonalEditionPill } from '../components/seasonal/SeasonalSubtleAccent';
 import {
   ShieldCheck,
   Sparkles,
@@ -125,17 +124,10 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
       <SEOHead routePath="/treatments" />
 
       {/* Page Header */}
-      <div
-        className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-center max-w-4xl ${
-          isChristmas ? 'rounded-b-3xl bg-gradient-to-b from-[#fbf7ec]/85 to-white' : ''
-        }`}
-      >
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-1">
-          <span className="text-xs font-bold tracking-widest text-[#0284C7] uppercase font-sans">
-            {t('treatments.eyebrow')}
-          </span>
-          {isChristmas && <SeasonalEditionPill />}
-        </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-center max-w-4xl">
+        <span className="text-xs font-bold tracking-widest text-[#0284C7] uppercase font-sans">
+          {t('treatments.eyebrow')}
+        </span>
         <h1 className="text-3xl sm:text-5xl font-serif font-bold text-slate-900 mt-2 tracking-tight">
           {t('treatments.title')}
         </h1>
@@ -167,7 +159,7 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
       </div>
 
       {/* Main Treatments Cards — Both Permanently Rendered in DOM */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 ${isChristmas ? 'pt-6 sm:pt-8' : ''}`}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
           {/* Card 1: Composite Bonding */}
           <section
@@ -175,21 +167,14 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
             className="scroll-mt-24 rounded-2xl border-2 border-[#0284C7] bg-gradient-to-b from-sky-50/40 via-white to-white p-8 shadow-xs flex flex-col justify-between"
           >
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#0284C7] text-white">
                   {tr('Minimally Invasive Glow', 'Bez Inwazyjnego Szlifowania', 'Soin Ultra-Doux Sans Fraisage', 'Estética Mínimamente Invasiva')}
                 </span>
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  {isChristmas && (
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#f8ecc4] text-[#4a3208] border border-[#d6b970]/70">
-                      Christmas Offer · 23 Dec – 31 Jan
-                    </span>
-                  )}
-                  <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full flex items-center gap-1">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    {tr('1 Visit · Direct Sculpt', '1 Wizyta · Modelowanie', '1 Séance · Sculpture Directe', '1 Visita · Esculpido Directo')}
-                  </span>
-                </div>
+                <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  {tr('1 Visit · Direct Sculpt', '1 Wizyta · Modelowanie', '1 Séance · Sculpture Directe', '1 Visita · Esculpido Directo')}
+                </span>
               </div>
 
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mt-4 leading-tight">
@@ -250,9 +235,7 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link
                   to="/packages"
-                  className={`flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-white shadow-xs transition-all flex items-center justify-center gap-2 ${
-                    isChristmas ? 'bg-[#0a1c36] hover:bg-[#132f54]' : 'bg-[#0284C7] hover:bg-[#0369A1]'
-                  }`}
+                  className="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-[#0284C7] hover:bg-[#0369A1] text-white shadow-xs transition-all flex items-center justify-center gap-2"
                 >
                   <span>{t('treatments.checkPackages')}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -279,24 +262,26 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
           {/* Card 2: E.max Veneers */}
           <section
             id="emax-veneers"
-            className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-8 shadow-xs flex flex-col justify-between"
+            className={`relative scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-8 shadow-xs flex flex-col justify-between ${
+              isChristmas ? 'mt-12 md:mt-0' : ''
+            }`}
           >
+            {isChristmas && (
+              <img
+                src="/images/christmas/elf_sitting.png"
+                alt="Festive Christmas elf"
+                className="pointer-events-none select-none absolute -top-[68px] sm:-top-[76px] right-6 sm:right-10 w-16 sm:w-[74px] h-auto object-contain z-20 drop-shadow-[0_4px_8px_rgba(15,23,42,0.18)]"
+              />
+            )}
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-800">
                   {tr('Top Choice Worldwide', 'Wybór Numer 1 na Świecie', 'Choix N°1 International', 'Opción Favorita Internacional')}
                 </span>
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  {isChristmas && (
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#f8ecc4] text-[#4a3208] border border-[#d6b970]/70">
-                      Christmas Offer · 23 Dec – 31 Jan
-                    </span>
-                  )}
-                  <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5" />
-                    {tr('E.max Porcelain', 'Porcelana E.max', 'Porcelaine E.max', 'Porcelana E.max')}
-                  </span>
-                </div>
+                <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  {tr('E.max Porcelain', 'Porcelana E.max', 'Porcelaine E.max', 'Porcelana E.max')}
+                </span>
               </div>
 
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mt-4 leading-tight">
@@ -357,9 +342,7 @@ export const TreatmentsPage: React.FC<TreatmentsPageProps> = () => {
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link
                   to="/packages"
-                  className={`flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-white shadow-xs transition-all flex items-center justify-center gap-2 ${
-                    isChristmas ? 'bg-[#0a1c36] hover:bg-[#132f54]' : 'bg-slate-900 hover:bg-slate-800'
-                  }`}
+                  className="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-xs transition-all flex items-center justify-center gap-2"
                 >
                   <span>{t('treatments.checkPackages')}</span>
                   <ArrowRight className="w-4 h-4" />

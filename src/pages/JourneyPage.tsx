@@ -5,11 +5,6 @@ import { getWhatsAppUrl } from '../data/dentHouseData';
 import { SEOHead } from '../components/SEOHead';
 import { ProtectedImage } from '../components/ProtectedImage';
 import { useLanguage } from '../contexts/LanguageContext';
-import { useSeasonalTheme } from '../config/seasonalTheme';
-import {
-  SeasonalEditionPill,
-  SeasonalEditorialCallout,
-} from '../components/seasonal/SeasonalSubtleAccent';
 
 interface JourneyPageProps {
   onOpenConsultation: () => void;
@@ -17,8 +12,6 @@ interface JourneyPageProps {
 
 export const JourneyPage: React.FC<JourneyPageProps> = () => {
   const { t, tr } = useLanguage();
-  const seasonal = useSeasonalTheme();
-  const isChristmas = seasonal.id === 'christmas';
   const journeySteps = [
     {
       step: '01',
@@ -142,17 +135,10 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
       <SEOHead routePath="/journey" />
 
       {/* Header */}
-      <div
-        className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center max-w-4xl ${
-          isChristmas ? 'rounded-b-3xl bg-gradient-to-b from-[#fbf7ec]/85 to-white' : ''
-        }`}
-      >
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-1">
-          <span className="text-xs font-bold tracking-widest text-[#0284C7] uppercase font-sans">
-            {t('journey.eyebrow')}
-          </span>
-          {isChristmas && <SeasonalEditionPill />}
-        </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center max-w-4xl">
+        <span className="text-xs font-bold tracking-widest text-[#0284C7] uppercase font-sans">
+          {t('journey.eyebrow')}
+        </span>
         <h1 className="text-3xl sm:text-5xl font-serif font-bold text-slate-900 mt-1.5 tracking-tight">
           {t('journey.title')}
         </h1>
@@ -184,25 +170,13 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
               return (
                 <div
                   key={idx}
-                  className={`p-6 rounded-2xl bg-white border shadow-xs flex flex-col justify-between relative overflow-hidden ${
-                    isChristmas ? 'border-[#e3d2ab]' : 'border-slate-200'
-                  }`}
+                  className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between relative overflow-hidden"
                 >
                   <div className="flex items-center justify-between mb-4">
-                    <span
-                      className={`text-2xl font-serif font-extrabold ${
-                        isChristmas ? 'text-[#b68f3c]/70' : 'text-[#0284C7]/30'
-                      }`}
-                    >
+                    <span className="text-2xl font-serif font-extrabold text-[#0284C7]/30">
                       {item.step}
                     </span>
-                    <span
-                      className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
-                        isChristmas
-                          ? 'bg-[#f8ecc4] text-[#4a3208] border border-[#d6b970]/60'
-                          : 'bg-sky-50 text-[#0284C7]'
-                      }`}
-                    >
+                    <span className="text-[10px] font-bold uppercase tracking-wider bg-sky-50 text-[#0284C7] px-2.5 py-0.5 rounded-full">
                       {item.tag}
                     </span>
                   </div>
@@ -219,27 +193,6 @@ export const JourneyPage: React.FC<JourneyPageProps> = () => {
               );
             })}
           </div>
-
-          {isChristmas && (
-            <div className="mt-6">
-              <SeasonalEditorialCallout
-                compact={true}
-                title={tr(
-                  'Winter Sun & Holiday Hospitality in Marrakech',
-                  'Zimowe Słońce i Świąteczna Gościnność w Marrakeszu',
-                  'Soleil d’Hiver & Hospitalité de Noël à Marrakech',
-                  'Sol de Invierno y Hospitalidad Navideña en Marrakech'
-                )}
-                description={tr(
-                  'Escape bleak winter weather with private Mercedes airport transfers and calm central Marrakech suites — holiday seasonal package savings apply to visits completed between 23 Dec 2026 and 31 Jan 2027.',
-                  'Ucieknij przed zimą dzięki prywatnym transferom Mercedesem i komfortowym apartamentom w centrum Marrakeszu — świąteczne rabaty dotyczą wizyt między 23 gru 2026 a 31 sty 2027.',
-                  'Échappez à l’hiver grâce à nos transferts privés en Mercedes et nos résidences calmes en centre-ville — les offres de Noël s’appliquent aux visites du 23 déc. 2026 au 31 janv. 2027.',
-                  'Escapa del frío invierno con traslados privados en Mercedes y alojamientos tranquilos — los descuentos navideños aplican a visitas del 23 dic 2026 al 31 ene 2027.'
-                )}
-                ctaLabel={tr('Explore Christmas Packages', 'Zobacz Pakiety Świąteczne', 'Voir les Forfaits Noël', 'Ver Paquetes Navidad')}
-              />
-            </div>
-          )}
         </div>
 
         {/* 2. Meet Our Team Section - Alternating Experience Showcase */}

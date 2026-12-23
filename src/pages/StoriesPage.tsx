@@ -5,11 +5,6 @@ import { BeforeAfterSlider } from '../components/BeforeAfterSlider';
 import { ProtectedImage } from '../components/ProtectedImage';
 import { SEOHead } from '../components/SEOHead';
 import { useLanguage } from '../contexts/LanguageContext';
-import { useSeasonalTheme } from '../config/seasonalTheme';
-import {
-  SeasonalEditionPill,
-  SeasonalEditorialCallout,
-} from '../components/seasonal/SeasonalSubtleAccent';
 import { MessageCircle, ArrowRight, SlidersHorizontal } from 'lucide-react';
 
 interface StoriesPageProps {
@@ -18,8 +13,6 @@ interface StoriesPageProps {
 
 export const StoriesPage: React.FC<StoriesPageProps> = () => {
   const { t, tr } = useLanguage();
-  const seasonal = useSeasonalTheme();
-  const isChristmas = seasonal.id === 'christmas';
 
   const beforeAfterCases = [
     {
@@ -101,17 +94,10 @@ export const StoriesPage: React.FC<StoriesPageProps> = () => {
       <SEOHead routePath="/stories" />
 
       {/* Header */}
-      <div
-        className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-center max-w-4xl ${
-          isChristmas ? 'rounded-b-3xl bg-gradient-to-b from-[#fbf7ec]/85 to-white' : ''
-        }`}
-      >
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-1">
-          <span className="text-xs font-bold tracking-widest text-[#0284C7] uppercase font-sans">
-            {t('stories.eyebrow')}
-          </span>
-          {isChristmas && <SeasonalEditionPill />}
-        </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-center max-w-4xl">
+        <span className="text-xs font-bold tracking-widest text-[#0284C7] uppercase font-sans">
+          {t('stories.eyebrow')}
+        </span>
         <h1 className="text-3xl sm:text-5xl font-serif font-bold text-slate-900 mt-2 tracking-tight">
           {t('stories.title')}
         </h1>
@@ -197,9 +183,7 @@ export const StoriesPage: React.FC<StoriesPageProps> = () => {
             {clinicalResultsGallery.map((item, idx) => (
               <div
                 key={idx}
-                className={`group rounded-2xl border bg-white overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between ${
-                  isChristmas ? 'border-[#e5dec9]' : 'border-slate-200'
-                }`}
+                className="group rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="aspect-[16/15] w-full overflow-hidden bg-slate-100">
@@ -250,26 +234,6 @@ export const StoriesPage: React.FC<StoriesPageProps> = () => {
           <GoogleReviewsSection showFilters={true} />
         </div>
 
-        {/* Seasonal Holiday Invitation above Bottom Assessment Banner (Christmas Mode only) */}
-        {isChristmas && (
-          <SeasonalEditorialCallout
-            showGift={true}
-            title={tr(
-              'New Year, New Smile in Marrakech',
-              'Nowy Rok, Nowy Uśmiech w Marrakeszu',
-              'Nouvelle Année, Nouveau Sourire à Marrakech',
-              'Año Nuevo, Nueva Sonrisa en Marrakech'
-            )}
-            description={tr(
-              'Visiting Marrakech between 23 Dec 2026 and 31 Jan 2027? Seasonal Christmas savings are open when both booking and clinic treatment take place within this period.',
-              'Planujesz pobyt w Marrakeszu między 23 gru 2026 a 31 sty 2027? Skorzystaj ze świątecznych rabatów przy rezerwacji i wizycie w tym terminie.',
-              'Vous venez à Marrakech entre le 23 déc. 2026 et le 31 janv. 2027 ? Nos avantages de Noël s’appliquent si la réservation et les soins ont lieu durant cette période.',
-              '¿Viajas a Marrakech entre el 23 dic 2026 y el 31 ene 2027? Aprovecha los precios navideños realizando tu reserva y visita dentro de estas fechas.'
-            )}
-            ctaLabel={tr('See Christmas Packages', 'Zobacz Pakiety Świąteczne', 'Voir les Forfaits Noël', 'Ver Paquetes Navidad')}
-          />
-        )}
-
         {/* Minimal WhatsApp Assessment Banner */}
         <div className="p-8 sm:p-10 rounded-3xl bg-slate-900 text-white text-center max-w-4xl mx-auto shadow-xl">
           <span className="text-xs font-bold tracking-widest text-sky-400 uppercase">
@@ -291,11 +255,7 @@ export const StoriesPage: React.FC<StoriesPageProps> = () => {
               href={getWhatsAppUrl("Hello, I would like to request a free photo assessment for a smile transformation at Dent House Marrakech.")}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-white transition-all cursor-pointer shadow-md text-xs sm:text-sm ${
-                isChristmas
-                  ? 'bg-[#0a1c36] hover:bg-[#132f54] border border-amber-300/35'
-                  : 'bg-[#0284C7] hover:bg-[#0369A1]'
-              }`}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-white bg-[#0284C7] hover:bg-[#0369A1] transition-all cursor-pointer shadow-md text-xs sm:text-sm"
             >
               <MessageCircle className="w-4 h-4 fill-white/20" />
               <span>{tr('Send Photos on WhatsApp', 'Wyślij Zdjęcia na WhatsApp', 'Envoyer Photos sur WhatsApp', 'Enviar Fotos por WhatsApp')} ({CLINIC_WHATSAPP_DISPLAY})</span>
