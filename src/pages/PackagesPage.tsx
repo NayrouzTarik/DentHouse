@@ -464,25 +464,7 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
               />
             </svg>
 
-            {/* Layer 3a: Soft warm fairy lights peeking around the pine garland */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none select-none hidden sm:block absolute bottom-1.5 right-9 w-44 md:w-52 h-11 overflow-hidden -rotate-2 z-[15]"
-              style={{
-                maskImage:
-                  'linear-gradient(to right, transparent 0%, black 18%, black 85%, transparent 100%)',
-                WebkitMaskImage:
-                  'linear-gradient(to right, transparent 0%, black 18%, black 85%, transparent 100%)',
-              }}
-            >
-              <img
-                src="/images/christmas/chrismats_lights.webp"
-                alt=""
-                className="w-full h-auto block opacity-75 drop-shadow-[0_0_6px_rgba(245,158,11,0.45)]"
-              />
-            </div>
-
-            {/* Layer 3b: Intact pine garland resting ON the snowy divider */}
+            {/* Layer 3: Intact pine garland resting ON the snowy divider */}
             <img
               src="/images/christmas/christmas-pine-garland.png"
               alt=""
