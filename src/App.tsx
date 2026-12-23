@@ -15,6 +15,7 @@ import { EnquiryTrackingProvider } from './components/EnquiryTrackingProvider';
 import { ImageProtectionProvider } from './components/ImageProtectionProvider';
 import { CurrencyProvider } from './contexts/CurrencyContext';
 import { LanguageProvider } from './contexts/LanguageContext';
+import { useSeasonalTheme } from './config/seasonalTheme';
 import { trackBookingClick, initClarity, syncEnhancedConversionUserData } from './utils/analytics';
 import { MessageCircle } from 'lucide-react';
 import { getWhatsAppUrl } from './data/dentHouseData';
@@ -36,6 +37,8 @@ import { ClinicInboxPage } from './pages/ClinicInboxPage';
 
 export function AppContent() {
   const location = useLocation();
+  const seasonal = useSeasonalTheme();
+  const isChristmas = seasonal.id === 'christmas';
   const isInternalStandalone =
     location.pathname === '/share-review' ||
     location.pathname === '/share-review/' ||
@@ -183,18 +186,28 @@ export function AppContent() {
         {/* Floating Quick WhatsApp Action */}
         {!isInternalStandalone && (
           <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40">
-            <a
-              href={getWhatsAppUrl("Hello, I would like to request a free consultation at Dent House Marrakech.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 p-3.5 sm:px-4 sm:py-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold rounded-full shadow-xl hover:shadow-2xl transition-all cursor-pointer active:scale-95 group"
-              aria-label="Chat with Concierge on WhatsApp"
-            >
-              <MessageCircle className="w-5 h-5 fill-white/20 shrink-0" />
-              <span className="hidden sm:inline text-xs sm:text-sm font-bold pr-1">
-                {`Chat on WhatsApp`}
-              </span>
-            </a>
+            <div className="relative inline-flex items-center">
+              {isChristmas && (
+                <img
+                  src="/images/christmas/elf-whatsapp.webp"
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none select-none absolute bottom-[calc(100%-8px)] right-0 sm:bottom-[calc(100%-10px)] sm:right-3 w-[62px] sm:w-[86px] h-auto object-contain z-10"
+                />
+              )}
+              <a
+                href={getWhatsAppUrl("Hello, I would like to request a free consultation at Dent House Marrakech.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative flex items-center gap-2 p-3.5 sm:px-4 sm:py-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold rounded-full shadow-xl hover:shadow-2xl transition-all cursor-pointer active:scale-95 group"
+                aria-label="Chat with Concierge on WhatsApp"
+              >
+                <MessageCircle className="w-5 h-5 fill-white/20 shrink-0" />
+                <span className="hidden sm:inline text-xs sm:text-sm font-bold pr-1">
+                  {`Chat on WhatsApp`}
+                </span>
+              </a>
+            </div>
           </div>
         )}
       </div>
