@@ -396,7 +396,7 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
       >
         <div>
           {/* Christmas Watercolor Header Region */}
-          <div className="relative pt-5 sm:pt-6 px-4 sm:px-6 pb-8 sm:pb-9 bg-gradient-to-b from-[#ede3cf]/85 via-[#f6f1e4]/92 to-[#fcfbf8] overflow-hidden">
+          <div className="relative pt-5 sm:pt-6 px-4 sm:px-6 pb-9 sm:pb-10 bg-gradient-to-b from-[#ede3cf]/85 via-[#f6f1e4]/92 to-[#fcfbf8] overflow-hidden">
             {/* Layer 1: Subtle warm glow, slow CSS snowflakes & tiny gold stars */}
             <div
               aria-hidden="true"
@@ -438,12 +438,12 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
               ))}
             </div>
 
-            {/* Layer 2: Santa & Reindeer flying cleanly in upper-right sky */}
+            {/* Layer 2: Santa & Reindeer flying cleanly in upper-right sky above garland */}
             <img
               src="/images/christmas/santa-sleigh.png"
               alt=""
               aria-hidden="true"
-              className="pointer-events-none select-none hidden sm:block absolute top-10 right-12 w-24 md:w-28 h-auto object-contain z-10 opacity-95 dh-sleigh-float drop-shadow-[0_2px_6px_rgba(120,85,20,0.16)]"
+              className="pointer-events-none select-none hidden sm:block absolute top-8 right-12 md:right-14 w-[60px] md:w-[68px] h-auto object-contain z-10 opacity-95 dh-sleigh-float drop-shadow-[0_2px_6px_rgba(120,85,20,0.16)]"
             />
 
             {/* Layer 2b: Soft irregular snow-covered divider behind foreground decorations */}
@@ -464,21 +464,21 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
               />
             </svg>
 
-            {/* Layer 3a: Soft subtle warm fairy glow behind the pine garland */}
+            {/* Layer 3a: Soft warm fairy lights peeking around the pine garland */}
             <div
               aria-hidden="true"
-              className="pointer-events-none select-none hidden sm:block absolute bottom-1 right-12 w-36 md:w-44 h-11 overflow-hidden -rotate-2 z-[15]"
+              className="pointer-events-none select-none hidden sm:block absolute bottom-1.5 right-9 w-44 md:w-52 h-11 overflow-hidden -rotate-2 z-[15]"
               style={{
                 maskImage:
-                  'radial-gradient(ellipse 85% 75% at 50% 45%, black 35%, transparent 95%)',
+                  'linear-gradient(to right, transparent 0%, black 18%, black 85%, transparent 100%)',
                 WebkitMaskImage:
-                  'radial-gradient(ellipse 85% 75% at 50% 45%, black 35%, transparent 95%)',
+                  'linear-gradient(to right, transparent 0%, black 18%, black 85%, transparent 100%)',
               }}
             >
               <img
                 src="/images/christmas/chrismats_lights.webp"
                 alt=""
-                className="w-full h-auto block opacity-60 blur-[0.3px]"
+                className="w-full h-auto block opacity-75 drop-shadow-[0_0_6px_rgba(245,158,11,0.45)]"
               />
             </div>
 
@@ -487,7 +487,7 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
               src="/images/christmas/christmas-pine-garland.png"
               alt=""
               aria-hidden="true"
-              className="pointer-events-none select-none hidden sm:block absolute right-14 -bottom-1 w-32 md:w-36 h-auto object-contain z-[16] -rotate-2 drop-shadow-[0_3px_5px_rgba(15,23,42,0.14)]"
+              className="pointer-events-none select-none hidden sm:block absolute right-14 -bottom-1 w-28 md:w-32 h-auto object-contain z-[16] -rotate-2 drop-shadow-[0_3px_5px_rgba(15,23,42,0.14)]"
             />
 
             {/* Layer 4a: Sitting Elf on the right end of the snowy border */}
