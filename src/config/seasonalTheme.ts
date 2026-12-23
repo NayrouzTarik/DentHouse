@@ -13,10 +13,14 @@ export interface SeasonalThemeConfig {
   id: SeasonalThemeId;
   topBanner: {
     enabled: boolean;
+    imageSrc?: string;
+    imageAlt?: string;
     badge?: string;
     message: string;
     highlight: string;
+    dateRange?: string;
     ctaLabel: string;
+    ctaTo: string;
     whatsappMessage: string;
   };
   hero: {
@@ -45,6 +49,7 @@ const DEFAULT_THEME_CONFIG: SeasonalThemeConfig = {
     message: '',
     highlight: '',
     ctaLabel: '',
+    ctaTo: '/packages',
     whatsappMessage: '',
   },
   hero: {
@@ -71,12 +76,16 @@ const CHRISTMAS_THEME_CONFIG: SeasonalThemeConfig = {
   id: 'christmas',
   topBanner: {
     enabled: true,
-    badge: 'CHRISTMAS 2026',
-    message: 'Christmas in Marrakech:',
-    highlight: 'Complimentary Luxury Night Upgrade + Priority Digital Smile Design',
-    ctaLabel: 'Claim Holiday Offer',
+    imageSrc: '/images/christmas/christmas-top-banner.webp',
+    imageAlt: 'Christmas is here — Gifts & Reductions from 23 Dec 2026 to 31 Jan 2027 at Dent House Marrakech',
+    badge: 'Christmas Offer',
+    message: 'Gifts & Reductions',
+    highlight: 'Christmas is here',
+    dateRange: '23 Dec 2026 – 31 Jan 2027',
+    ctaLabel: 'Get the Offer',
+    ctaTo: '/packages',
     whatsappMessage:
-      'Hello, I would like to enquire about the Christmas in Marrakech Smile Offer and tailored quote.',
+      'Hello, I saw the Christmas Gifts & Reductions offer (23 Dec 2026 – 31 Jan 2027) and would like a tailored smile quote.',
   },
   hero: {
     // Swap to '/images/christmas/hero-christmas.webp' once your custom hero image is added
