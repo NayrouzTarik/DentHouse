@@ -7,7 +7,7 @@ export type SeasonalThemeId = 'default' | 'christmas';
  * - 'default'   -> Normal year-round Dent House Marrakech website (100% original assets & layout)
  * - 'christmas' -> Activates the seasonal Christmas layer on top without touching original files
  */
-export const ACTIVE_SEASONAL_THEME: SeasonalThemeId = 'default';
+export const ACTIVE_SEASONAL_THEME: SeasonalThemeId = 'christmas';
 
 export interface SeasonalThemeConfig {
   id: SeasonalThemeId;
