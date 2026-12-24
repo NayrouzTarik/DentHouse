@@ -30,3 +30,13 @@
 /clinic-inbox
   X-Robots-Tag: noindex, nofollow
 
+# Ensure removed legacy clinic photos are dropped by search engines
+/images/denthouse-clinic-og.jpg
+  X-Robots-Tag: noindex, noimageindex
+
+/images/cabinet/background_website.webp
+  X-Robots-Tag: noindex, noimageindex
+
+/images/cabinet/background_website.png
+  X-Robots-Tag: noindex, noimageindex
+

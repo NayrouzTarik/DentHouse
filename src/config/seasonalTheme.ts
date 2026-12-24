@@ -70,12 +70,12 @@ const DEFAULT_THEME_CONFIG: SeasonalThemeConfig = {
     whatsappMessage: '',
   },
   hero: {
-    imageSrc: '/images/cabinet/background_website.webp',
-    imageAlt: 'Dent House Marrakech cosmetic dentistry clinic suite in Morocco',
-    imageWidth: 1720,
-    imageHeight: 968,
+    imageSrc: '/images/cabinet/hero-suite.jpg',
+    imageAlt: 'Dent House Marrakech sunlit cosmetic dental suite with clinic logo and treatment chair',
+    imageWidth: 1344,
+    imageHeight: 756,
     imageClassName:
-      'w-full h-full object-cover object-[28%_8%] lg:object-[center_8%] blur-[1.2px] scale-[1.015] pointer-events-none select-none',
+      'w-full h-full object-cover object-[68%_28%] sm:object-[62%_25%] lg:object-center blur-[1.2px] scale-[1.015] pointer-events-none select-none',
     baseOverlayClassName: 'bg-slate-950/50',
     overlayClassName: 'bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-slate-950/60',
   },
