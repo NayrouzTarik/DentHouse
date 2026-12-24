@@ -441,8 +441,7 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
             {/* Layer 2: Santa & Reindeer flying cleanly in upper-right sky above garland */}
             <img
               src="/images/christmas/santa-sleigh.png"
-              alt=""
-              aria-hidden="true"
+              alt="Santa Claus and reindeer sleigh"
               className="pointer-events-none select-none hidden sm:block absolute top-8 right-12 md:right-14 w-[60px] md:w-[68px] h-auto object-contain z-10 opacity-95 dh-sleigh-float drop-shadow-[0_2px_6px_rgba(120,85,20,0.16)]"
             />
 
@@ -467,8 +466,7 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
             {/* Layer 3: Intact pine garland resting ON the snowy divider */}
             <img
               src="/images/christmas/christmas-pine-garland.png"
-              alt=""
-              aria-hidden="true"
+              alt="Festive Christmas pine garland"
               className="pointer-events-none select-none hidden sm:block absolute right-14 -bottom-1 w-28 md:w-32 h-auto object-contain z-[16] -rotate-2 drop-shadow-[0_3px_5px_rgba(15,23,42,0.14)]"
             />
 
@@ -491,7 +489,7 @@ const PackageCard: React.FC<{ pkg: SmilePackage }> = ({ pkg }) => {
                     >
                       <img
                         src="/images/christmas/logo-christmas.webp"
-                        alt=""
+                        alt="Christmas Santa hat accent"
                         className="max-w-none w-[235px] h-auto select-none drop-shadow-[0_2px_3px_rgba(0,0,0,0.2)]"
                       />
                     </div>

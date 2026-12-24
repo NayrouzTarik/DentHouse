@@ -330,8 +330,7 @@ export const PlanCalculator: React.FC<PlanCalculatorProps> = ({
                       >
                         <img
                           src="/images/christmas/gift_watercolored.png"
-                          alt=""
-                          aria-hidden="true"
+                          alt="Dent House Marrakech Christmas gift icon"
                           className="pointer-events-none select-none absolute -left-1.5 -bottom-1 w-9 h-auto object-contain drop-shadow-[0_3px_5px_rgba(0,0,0,0.35)]"
                         />
                         <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />

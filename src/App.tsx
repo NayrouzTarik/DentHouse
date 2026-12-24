@@ -190,8 +190,7 @@ export function AppContent() {
               {isChristmas && (
                 <img
                   src="/images/christmas/elf-whatsapp.webp"
-                  alt=""
-                  aria-hidden="true"
+                  alt="Dent House Marrakech Christmas elf WhatsApp concierge accent"
                   className="pointer-events-none select-none absolute bottom-[calc(100%-8px)] right-0 sm:bottom-[calc(100%-10px)] sm:right-3 w-[62px] sm:w-[86px] h-auto object-contain z-10"
                 />
               )}
